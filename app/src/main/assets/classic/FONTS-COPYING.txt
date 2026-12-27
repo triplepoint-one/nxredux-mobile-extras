@@ -1,0 +1,40 @@
+Licenses for the fonts Trimpod ships.  Three faces are distributed: ChicagoFLF
+(the UI font, as 18/20/24px Rockbox .fnt rasterizations), the PixelMplus
+Japanese glyphs merged into all three .fnt sizes, and Schumacher Clean (the
+fallback system font, compiled into the binary from 08-Schumacher-Clean.bdf).
+
+----- ChicagoFLF (18/20/24-ChicagoFLF.fnt) ----
+
+ChicagoFLF by Robin Casady, a reproduction of Susan Kare's Chicago.
+Released by the author into the public domain.
+
+----- PixelMplus (Japanese glyphs merged into the ChicagoFLF .fnt files) ----
+
+The Japanese (kana/kanji/fullwidth) glyphs in the .fnt files are rasterized
+from PixelMplus12-Regular by Itou Hiroki (https://github.com/itouhiro/PixelMplus),
+a pixel-style outline conversion of the M+ bitmap fonts.
+Copyright (C) 2013 M+ Font Project.  Distributed under the M+ FONT LICENSE:
+
+M+ FONTS                                Copyright (C) 2002-2013 M+ FONTS PROJECT
+
+These fonts are free software.
+Unlimited permission is granted to use, copy, and distribute them, with
+or without modification, either commercially or noncommercially.
+THESE FONTS ARE PROVIDED "AS IS" WITHOUT WARRANTY.
+
+http://mplus-fonts.sourceforge.jp/mplus-outline-fonts/
+
+----- Schumacher Clean (built-in system font) ----
+
+Copyright 1989 Dale Schumacher, dal@syntel.mn.org
+
+Permission to use, copy, modify, and distribute this software and
+its documentation for any purpose and without fee is hereby
+granted, provided that the above copyright notice appear in all
+copies and that both that copyright notice and this permission
+notice appear in supporting documentation, and that the name of
+Dale Schumacher not be used in advertising or publicity pertaining to
+distribution of the software without specific, written prior
+permission.  Dale Schumacher makes no representations about the
+suitability of this software for any purpose.  It is provided "as
+is" without express or implied warranty.

@@ -1,0 +1,8 @@
+# Every button sends the letter that is printed on it.
+type OVERLAY
+
+# bottom, right, left, top
+map key 304 BUTTON_B
+map key 305 BUTTON_A
+map key 307 BUTTON_Y
+map key 308 BUTTON_X

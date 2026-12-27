@@ -1,0 +1,25 @@
+NX Extras
+Copyright 2026 Rohan Vimal, Triple Point
+
+Made by Triple Point, https://triplepoint.one
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3. The full text is in the LICENSE file.
+
+Reader is SDLReader with a layer for Android. It links MuPDF and is under the
+GNU Affero General Public License, version 3. The full text is in
+app/src/main/assets/reader/LICENSE-SDLReader.txt. Section 13 of both licences
+allows the two to be combined in one app.
+
+The names and logos of NX Extras, the Roe tools and Triple Point are not
+covered by these licences.
+
+Each app follows a program that somebody else made: NX Redux's music player,
+Trimpod Classic, SideB, RaceSlate, Nimbus, NextFeed, NothingClock, Speed and
+SDLReader. The details, and the licences of the fonts, pictures and libraries,
+are in THIRD_PARTY_NOTICES.md.
+
+This software is based in part on the work of the Independent JPEG Group.
+Portions of this software are copyright The FreeType Project
+(www.freetype.org). All rights reserved.

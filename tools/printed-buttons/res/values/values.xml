@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Printed Buttons</string>
+    <string name="layout">Printed Buttons (A on the right, B at the bottom)</string>
+    <!-- Stand-ins for Android's own productId and vendorId, which the SDK hides. build.sh puts the real numbers in. -->
+    <attr name="padProduct" format="integer" />
+    <attr name="padVendor" format="integer" />
+</resources>

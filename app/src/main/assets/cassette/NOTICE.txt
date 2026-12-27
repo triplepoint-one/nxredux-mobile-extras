@@ -1,0 +1,10 @@
+Cassette player style for NX Extras.
+
+Images (tapeBase, tapeA, taperoll, wheel, cover_mask and the status icons) come from SideB v1.2.2
+by CharlexH (https://github.com/CharlexH/SideB), Apache License 2.0 (LICENSE-SideB-Apache-2.0.txt).
+The layout, colours and controls follow SideB's spotify-ui-rs sources (constants.rs, render.rs,
+playlist_view.rs, input.rs). Changes: redrawn with Android's Canvas; Spotify Connect and the YouTube
+download pipeline are left out; the FAV LIST lists the music on the SD card.
+
+JetBrainsMono-Regular.ttf: JetBrains Mono 2.304, SIL Open Font License 1.1 (shipped with SideB as
+font_mono_bak.ttf).

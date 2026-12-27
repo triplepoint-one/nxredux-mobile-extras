@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Printed Buttons: a key map for the buttons of the TrimUI Brick Hammer Pro U. No code and no permissions. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.nxextras.printedbuttons" android:versionCode="1" android:versionName="1.0.0-beta.1">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="35" />
+    <application android:label="@string/app" android:hasCode="false" android:allowBackup="false">
+        <!-- Android looks for receivers with this action and reads the key maps they name -->
+        <receiver android:name=".Layouts" android:exported="true" android:label="@string/app">
+            <intent-filter>
+                <action android:name="android.hardware.input.action.QUERY_KEYBOARD_LAYOUTS" />
+            </intent-filter>
+            <meta-data android:name="android.hardware.input.metadata.KEYBOARD_LAYOUTS"
+                android:resource="@xml/layouts" />
+        </receiver>
+    </application>
+</manifest>

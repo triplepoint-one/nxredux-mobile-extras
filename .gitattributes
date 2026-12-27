@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.gif binary
+*.webp binary
+*.bmp binary
+*.fnt binary
+*.ttf binary
+*.jar binary
+docs/** linguist-documentation
+app/src/main/assets/** linguist-vendored

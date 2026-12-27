@@ -1,0 +1,19 @@
+.DS_Store
+.gradle/
+.idea/
+.kotlin/
+build/
+app/build/
+app/.cxx/
+local.properties
+
+# built by tools/reader-deps.sh
+third_party/
+
+# fetched by tools/fetch-fonts.sh, see THIRD_PARTY_NOTICES.md
+app/src/main/assets/fonts/MiSans-Semibold.ttf
+
+# the key that signs a release stays at home
+keystore.properties
+*.jks
+*.keystore
