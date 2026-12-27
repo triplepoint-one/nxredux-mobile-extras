@@ -131,7 +131,7 @@ I carried the boxes. These people made what's in them. If you like an app in her
 | [@evolver79](https://github.com/evolver79) | [Speed](https://github.com/evolver79/nextui-speed-pak), and the way it judges Wi-Fi |
 | Kevin Vranken ([@Helaas](https://github.com/Helaas)) | [SDLReader](https://github.com/Helaas/SDLReader-brick), which is Reader |
 | [F1DB](https://github.com/f1db/f1db), [Jolpica](https://github.com/jolpica/jolpica-f1), [Open-Meteo](https://open-meteo.com), [LRCLIB](https://lrclib.net), [Radio Browser](https://www.radio-browser.info) and [LibreSpeed](https://librespeed.org) | The tracks, results, forecasts, lyrics, stations and test servers |
-| [Adin Walls](https://www.youtube.com/@adinwalls) on YouTube | [The video](https://youtu.be/xA9XntRZfr4) that got me hooked. Not to blame for anything that came after |
+| Adin Walls ([@adinwalls](https://github.com/adinwalls)) on [YouTube](https://www.youtube.com/@adinwalls) | [The video](https://youtu.be/xA9XntRZfr4) that got me hooked. Not to blame for anything that came after |
 | Alfredo Marco Pradil ([@marcologous](https://github.com/marcologous)) | [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), the lettering in the banner |
 
 There are many more, with versions and licences: [third-party notices](THIRD_PARTY_NOTICES.md).
