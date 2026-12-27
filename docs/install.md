@@ -109,7 +109,7 @@ Run the installer with the new file. Settings, places and subscriptions stay, an
 |---|---|---|
 | "adb is missing" | The computer doesn't have Android's platform tools | Install them, or put the path of `adb` in front: `ADB=/path/to/adb bash install.sh` |
 | "No device found" | The cable only charges, or USB debugging is off | Try another cable, then step 2. If the computer shows the console's storage and nothing else, switch USB debugging off and on with the cable in |
-| The console disappears while something large is copied | `adb` 37.0.3 can lose it | Pull the cable and plug it in again |
+| The console disappears while something large is copied | `adb` 37.0.3 can lose it, and so can a bad cable | Pull the cable and plug it in again. If it keeps happening, try another cable |
 | "The console is asking for permission" | The question is waiting on its screen | Wake it, say Allow, run the installer again |
 | "signed with another key" | There's an NX Extras on it from somebody else's build, or from an earlier key | Uninstall that one first. Its settings go with it |
 | Music is empty, or new songs are missing | Android hasn't noticed the files yet, or the app may not read them | In Music, open Settings, Rescan library. If it still says 0 songs, allow music in Settings, Apps, NX Extras, Permissions and rescan. Songs that came over the cable may need [one more push](#songs-that-came-over-the-cable) |

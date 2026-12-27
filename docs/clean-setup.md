@@ -47,6 +47,8 @@ Put `NXReduxMobile-v0.9.0.apk`, the two apps from here and `install.sh` into one
 bash install.sh --nx NXReduxMobile-v0.9.0.apk
 ```
 
+If the computer doesn't find the console, or loses it halfway, try another cable before you blame anything else. Ask me how I know.
+
 Now open NX Redux Mobile on the console. Allow it to see all files and pick the folder it should call home. I'd take the card, because then everything moves along with it. It makes a folder for every console in there, and that's where your games go.
 
 ## 3. Make it the home screen
@@ -61,15 +63,17 @@ This is the big one. In Tools, NX Settings, Layouts:
 
 | Page | Set this |
 |---|---|
-| Home | Visible off |
-| Games | Layout to List, then Visible off |
-| Consoles | Layout to List. Under Page title, Name and Count off |
-| Collections | The same |
-| Tools | The same |
+| Home | Layout to List |
+| Games | Layout to List |
+| Consoles | Layout to List, and Background to None |
+| Collections | Layout to Minimal |
+| Tools | Layout to List |
 
 To change a layout, press A on it, go left or right, and press B.
 
-What's left is a list with your consoles, and L1 and R1 take you to your collections and the tools. There's a faint drawing of each console behind the list. If you want it even emptier, set Background to None under Consoles. "Reset to defaults" at the bottom of Layouts brings all of it back.
+What's left is five pages of plain words, and L1 and R1 take you from one to the next. That's what you see in the film. When nobody's filming, my Consoles page is on Carousel, with a drawing of each console.
+
+Still too much? Switch Visible off for Home and Games, and Name and Count off under Page title. "Reset to defaults" at the bottom of Layouts brings all of it back.
 
 ## 5. Put the tools in the list
 
@@ -111,7 +115,8 @@ Switch the console off and on. You should see TrimUI's logo, your animation, a b
 
 | Step | State | Where |
 |---|---|---|
-| The names of the pages and switches in steps 3, 4, 5 and 6 | Bench only | NX Redux Mobile 0.9.0 in an Android 15 emulator, 27 December 2026 |
+| The five layouts in step 4 | Tested | My Hammer Pro U, NX Redux Mobile 0.9.0, 28 December 2026. They're the ones in the film |
+| Hiding pages in step 4, and the names of the pages and switches in steps 3, 5 and 6 | Bench only | NX Redux Mobile 0.9.0 in an Android 15 emulator, 27 December 2026 |
 | TrimUI Station, the black wallpaper, the start into NX Redux Mobile | Tested | My Hammer Pro U, 27 December 2026 |
 | Boot Animation | Tested | [Its list](https://github.com/triplepoint-one/hammer-boot-animation/blob/main/docs/limits.md) |
 | All seven steps in one go, on a console fresh from the box | Not tested yet | |

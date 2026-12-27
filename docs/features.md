@@ -87,7 +87,7 @@ Books and comics: PDF, EPUB and CBZ. L1 and R1 turn the page, L2 and R2 jump ten
 | ![A page of a book called The Manual Nobody Read](media/11-book-page.png) | ![The settings of the reader with font family, font size and reading style](media/12-reading-style.png) |
 | People who have done this before are quicker at taking things apart. | It has settings for people who care about fonts. |
 
-The first time, it opens its manual. After that it opens your files. This one is [SDLReader](https://github.com/Helaas/SDLReader-brick) itself, built for Android, so the manual fits too.
+The first time, it opens its manual. After that it opens your files: the ones on the card if there's a card in, and the console's own storage if there isn't. This one is [SDLReader](https://github.com/Helaas/SDLReader-brick) itself, built for Android, so the manual fits too.
 
 It runs on my Hammer. The details are Bench only, checked on a computer, with a PDF, an EPUB and a CBZ made for the test. A thick PDF is Not tested yet.
 

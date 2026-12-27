@@ -84,9 +84,10 @@ On the radio, Up and Down go through your stations. In a podcast, Left goes back
 | Weather | Y | Celsius or Fahrenheit |
 | Weather | A | Ask again |
 | Timer | D-pad | Set the time |
-| Timer | A, B | Start or pause, and back to zero |
+| Timer | A | Start or pause |
+| Timer | B | Back to zero, while it's running |
 | Stopwatch | A, B | Start or stop, and a lap |
-| Stopwatch | Y | Back to zero |
+| Stopwatch | Y | Back to zero, once it's stopped |
 
 ## Feeds
 
