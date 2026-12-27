@@ -35,7 +35,7 @@ Set aside an evening. Most of it is copying games.
 ## 1. Tell Android to keep it down
 
 1. Go through Android's first start. For the screen lock, choose None. Nobody wants to type a PIN before every game.
-2. TrimUI Station says hello at every start. Switch off "Run Trimui Station when startup" and it waits until it's asked.
+2. TrimUI Station says hello at every start. Open it, go to the Homepage tab, and switch off "Run Trimui Station when startup". Now it waits until it's asked.
 3. Choose a black wallpaper. You'll see it for two or three seconds before the launcher appears, and black looks as if you meant it.
 4. Switch on USB debugging, as in [the first two steps here](install.md#install).
 
@@ -107,7 +107,7 @@ Switch the console off and on. You should see TrimUI's logo, your animation, a b
 | The buttons | `bash install.sh --factory-buttons`, with the one from here |
 | The lists | NX Settings, Layouts, Reset to defaults |
 | The home screen | Switch off "Use as home screen" |
-| TrimUI Station | Switch "Run Trimui Station when startup" on again |
+| TrimUI Station | In its Homepage tab, switch "Run Trimui Station when startup" on again |
 | The screen lock, the wallpaper, USB debugging | Android's Settings, where you changed them |
 | The apps | Android's Settings, Apps, Uninstall |
 
