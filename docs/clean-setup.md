@@ -4,6 +4,10 @@ No bloat, no ugly menus, nothing on the screen you didn't ask for. You press pow
 
 It feels like a different system. It isn't one. Underneath is the same Android the console came with, straight from TrimUI: no root, no other firmware, none of its files replaced or deleted. You add a few apps and flip a few switches, and [you can flip them all back](#take-it-back).
 
+This is mine, from the start animation to the last tool:
+
+https://github.com/user-attachments/assets/570b9931-10bc-4e9c-97ca-844b4c6ab323
+
 Set aside an evening. Most of it is copying games.
 
 ## What changes, and what doesn't

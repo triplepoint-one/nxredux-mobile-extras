@@ -14,7 +14,7 @@ I have two handhelds. One runs Linux and has a drawer full of lovely little apps
 |---|---|---|---|---|
 | 1.0.0-beta.1, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
 
-https://github.com/user-attachments/assets/11e955f2-97d4-4a09-b487-ced8deff45dd
+https://github.com/user-attachments/assets/570b9931-10bc-4e9c-97ca-844b4c6ab323
 
 <p align="center">
   <img src="docs/media/01-seven-apps.gif" alt="Seven screens one after the other: a song with its lyrics, the next race, the weather in Reykjavik, a clock made of dots, an article about a lost socket, a page of a book, and the result of a Wi-Fi test" width="880">
@@ -44,6 +44,18 @@ https://github.com/user-attachments/assets/11e955f2-97d4-4a09-b487-ced8deff45dd
 
 One app at a time, with pictures: [features](docs/features.md).
 
+## How we got here
+
+The short version: I liked one thing, found another that fit both of my handhelds, and then couldn't leave it alone.
+
+The thing I liked was [NextUI](https://github.com/LoveRetro/NextUI). [This video by Adin Walls](https://youtu.be/xA9XntRZfr4) got me hooked on it, and on all of this, really. If you have 38 minutes, spend them there. But NextUI is for the Linux ones, and the Hammer is Android: icons everywhere, and about as charming as a settings menu.
+
+[NX Redux](https://nxredux.com) runs on both. It grew out of NextUI, and it shows. Now the two look alike and feel alike, and they can [pass their saves to each other](https://nxredux.com/mobile/device-sync/), by cable or over Wi-Fi.
+
+The Hammer just had fewer toys. No music player, no weather, no clock. So I brought those, and then I kept going: [an animation when it starts](https://github.com/triplepoint-one/hammer-boot-animation), buttons that do what's printed on them, [one plain list](docs/clean-setup.md) and nothing else. I stopped when nothing felt missing.
+
+The Brick Pro had the opposite problem. It had all the toys, and some of them wouldn't open. That's [the other half of the story](https://github.com/triplepoint-one/nxredux-compat-pak#how-we-got-here).
+
 ## Get it running
 
 You need a computer for this part, and only once. A Mac or a Linux one, a USB cable that carries data, and [Android's platform tools](https://developer.android.com/tools/releases/platform-tools), the little kit that lets the two talk to each other.
@@ -57,6 +69,8 @@ You need a computer for this part, and only once. A Mac or a Linux one, a USB ca
 Never opened a terminal in your life? The [long version](docs/install.md) goes slower, works without a computer too, and says how to undo it all.
 
 And if you'd like the whole console to be this tidy, there's a guide for that: [the clean setup](docs/clean-setup.md). No bloat, no ugly menus, just your games and your tools. Underneath, it's still the Android it came with.
+
+Playing something heavy? [These settings](docs/heavy-games.md) got two PS2 racing games running smoothly on mine.
 
 ## Try these first
 
@@ -105,6 +119,7 @@ I carried the boxes. These people made what's in them. If you like an app in her
 | Who | What for |
 |---|---|
 | Mohammad Syuhada ([@mohammadsyuhada](https://github.com/mohammadsyuhada)) and everybody behind [NX Redux](https://github.com/nx-redux) | The launcher all of this lives in, and the NX look of Music |
+| [LoveRetro](https://github.com/LoveRetro) and everybody behind [NextUI](https://github.com/LoveRetro/NextUI) | Where it all began, and the home of most of the apps in here |
 | Werewolf Camp ([@tyrannotorus](https://github.com/tyrannotorus)), [Rockbox](https://www.rockbox.org), and Monica G. for the theme [1ST_GEN_REMIX](https://themes.rockbox.org/index.php?themeid=3958) | [Trimpod Classic](https://github.com/tyrannotorus/c-trimui-trimpod-classic-pak), the Classic look of Music |
 | Charlex ([@CharlexH](https://github.com/CharlexH)) | [SideB](https://github.com/CharlexH/SideB), the cassette |
 | [@Lin0u0](https://github.com/Lin0u0) | [RaceSlate](https://github.com/Lin0u0/nextui-raceslate-pak) and [NothingClock](https://github.com/Lin0u0/NextUI-NothingClock-Pak), which became Racing and Clock |
@@ -112,6 +127,7 @@ I carried the boxes. These people made what's in them. If you like an app in her
 | [@evolver79](https://github.com/evolver79) | [Speed](https://github.com/evolver79/nextui-speed-pak), and the way it judges Wi-Fi |
 | Kevin Vranken ([@Helaas](https://github.com/Helaas)) | [SDLReader](https://github.com/Helaas/SDLReader-brick), which is Reader |
 | [F1DB](https://github.com/f1db/f1db), [Jolpica](https://github.com/jolpica/jolpica-f1), [Open-Meteo](https://open-meteo.com), [LRCLIB](https://lrclib.net), [Radio Browser](https://www.radio-browser.info) and [LibreSpeed](https://librespeed.org) | The tracks, results, forecasts, lyrics, stations and test servers |
+| [Adin Walls](https://www.youtube.com/@adinwalls) on YouTube | [The video](https://youtu.be/xA9XntRZfr4) that got me hooked. Not to blame for anything that came after |
 | Alfredo Marco Pradil ([@marcologous](https://github.com/marcologous)) | [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), the lettering in the banner |
 
 There are many more, with versions and licences: [third-party notices](THIRD_PARTY_NOTICES.md).
