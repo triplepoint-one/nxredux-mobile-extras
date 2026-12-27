@@ -14,6 +14,8 @@ I have two handhelds. One runs Linux and has a drawer full of lovely little apps
 |---|---|---|---|---|
 | 1.0.0-beta.1, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
 
+https://github.com/user-attachments/assets/11e955f2-97d4-4a09-b487-ced8deff45dd
+
 <p align="center">
   <img src="docs/media/01-seven-apps.gif" alt="Seven screens one after the other: a song with its lyrics, the next race, the weather in Reykjavik, a clock made of dots, an article about a lost socket, a page of a book, and the result of a Wi-Fi test" width="880">
 </p>
