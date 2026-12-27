@@ -52,6 +52,10 @@ The thing I liked was [NextUI](https://github.com/LoveRetro/NextUI). [This video
 
 [NX Redux](https://nxredux.com) runs on both. It grew out of NextUI, and it shows. Now the two look alike and feel alike, and they can [pass their saves to each other](https://nxredux.com/mobile/device-sync/), by cable or over Wi-Fi.
 
+All this trouble has a reason: the Hammer is my endgame device. It's literally a tank. It looks stunning, the LEDs are cool, and it feels like the good old Game Boys with a modern take. So I put the work in to make it my end-all machine.
+
+Disclaimer: I do have Nintendo Switches for the powerful stuff of today. I just wanted the retro feel and the simplicity of yesteryear, like many of us. This is one happy owner's opinion, and nobody pays me for it.
+
 The Hammer just had fewer toys. No music player, no weather, no clock. So I brought those, and then I kept going: [an animation when it starts](https://github.com/triplepoint-one/hammer-boot-animation), buttons that do what's printed on them, [one plain list](docs/clean-setup.md) and nothing else. I stopped when nothing felt missing.
 
 The Brick Pro had the opposite problem. It had all the toys, and some of them wouldn't open. That's [the other half of the story](https://github.com/triplepoint-one/nxredux-compat-pak#how-we-got-here).
