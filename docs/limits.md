@@ -45,7 +45,7 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 | Reader with a thick PDF | Not tested yet | | |
 | Speed: over the internet, home server, walk mode, history | Bench only | The emulator, which has no real Wi-Fi | 1.0.0-beta.1, 23 December 2026 |
 | All 15 buttons | Tested | The Hammer Pro U, with the button check. All arrive | 1.0.0-beta.1, 27 December 2026 |
-| Printed buttons, switched on | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0. A arrives as A. [More about it](printed-buttons.md#tested-where) | 1.0.0-beta.1, 28 December 2026 |
+| Printed buttons, switched on | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0: in an app, in TrimUI's settings, in one Game Boy game and in one PlayStation game. [More about it](printed-buttons.md#tested-where) | 1.0.0-beta.1, 28 December 2026 |
 | Printed buttons, switched off again | Bench only | The emulator, with NX Redux Mobile 0.9.0 | 1.0.0-beta.1, 27 December 2026 |
 | Building the app | Tested | macOS 27.3 with the libraries for Reader built before. The full download from nothing hasn't been run in one go | 1.0.0-beta.1, 23 December 2026 |
 | Any other console | Not tested yet | | |
@@ -58,7 +58,7 @@ These are the questions for the real Hammer Pro U, and what it has answered so f
 |---|---|
 | Does the installer get through? | Yes, from a Mac |
 | Do all 15 buttons arrive? | Yes. MENU is a button like the others. A and B are swapped, and so are X and Y |
-| Do the printed buttons go on and off with this installer? | On, yes. Off is Not tested yet |
+| Do the printed buttons go on and off with this installer? | On, yes, and they were right in an app, in TrimUI's settings and in two games. Off is Not tested yet |
 | Is the text the right size, in all seven apps? | Not tested yet |
 | Does the music go on for an hour behind a game, and with the screen off? | Not tested yet |
 | Does it pause when the headphones come out? | Not tested yet |

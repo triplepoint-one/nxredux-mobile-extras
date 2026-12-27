@@ -57,8 +57,9 @@ The four lines are the ones NX Redux Mobile writes itself when you change the bu
 | What | State | On what | Version and day |
 |---|---|---|---|
 | The key map: A arrives as A | Tested | The Hammer Pro U, switched on with this installer. B, X and Y come from the same map, and an emulator with pretend buttons got them right | 1.0.0-beta.1, 28 December 2026 |
-| TrimUI's own menus | Not tested yet | The setting was changed on a Hammer Pro U by hand, not by this installer | |
-| Games keep their buttons in place | Bench only | The Button Mapping page of NX Redux Mobile 0.9.0 in the emulator, for both Mega Drive emulators. The other 22 get the same four lines | 1.0.0-beta.1, 27 December 2026 |
+| TrimUI's own menus | Tested | The Hammer Pro U, in TrimUI's settings | 1.0.0-beta.1, 28 December 2026 |
+| In a game | Tested | The Hammer Pro U with NX Redux Mobile 0.9.0: one Game Boy game, which goes by letter, and one PlayStation game, which goes by place | 1.0.0-beta.1, 28 December 2026 |
+| In games for the other consoles | Bench only | The Button Mapping page of NX Redux Mobile 0.9.0 in the emulator, for both Mega Drive emulators. The rest get the same four lines | 1.0.0-beta.1, 27 December 2026 |
 | Switching it on | Tested | A Mac and the Hammer Pro U. Its 24 sets of game settings had the four lines already, and the installer left them alone | 1.0.0-beta.1, 28 December 2026 |
 | Switching it off | Bench only | The emulator, and 24 checks on a pretend console: `bash tests/test-install.sh` | 1.0.0-beta.1, 27 December 2026 |
 
