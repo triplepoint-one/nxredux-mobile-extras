@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="helper_name">NX Extras helper</string>
+    <string name="helper_summary">Runs Shortcuts, and keeps Lights in step</string>
+    <string name="helper_about">Listens for F1, F2 and Fn so that your shortcuts work everywhere, games included, and keeps the lights in step with the battery, the screen and your music. It doesn\'t read what\'s on the screen. Only when you let the lights follow the picture does it take in the screen\'s colours, and it keeps none of it. Nothing leaves your console.</string>
+</resources>

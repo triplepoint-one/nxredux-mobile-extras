@@ -165,6 +165,7 @@ class ClockActivity : ToolActivity() {
                 val total = cdH * 3600 + cdM * 60 + cdS
                 if (total > 0) { cdTotal = total; cdTarget = ticks() + total * 1000L; cdRunning = true; cdFinished = false; hapticConfirm() }
             }
+            Pad.B -> if (cdH + cdM + cdS > 0) { cdH = 0; cdM = 0; cdS = 0; cdTotal = 0; hapticNav() }   // paused, or still being set
             else -> {}
         }
     }

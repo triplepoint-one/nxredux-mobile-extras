@@ -1,5 +1,6 @@
 package com.nxextras.core
 
+import android.os.SystemClock
 import android.util.Log
 import android.view.InputDevice
 import android.view.KeyEvent
@@ -44,6 +45,8 @@ class PadCheckActivity : ToolActivity() {
     private val others = mutableStateListOf<String>()
     private var device by mutableStateOf("")
     private var sticks by mutableStateOf("")
+    /** How long the last presses took from the button to here, in milliseconds. */
+    private var late by mutableStateOf(emptyList<Long>())
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,11 +66,12 @@ class PadCheckActivity : ToolActivity() {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
             val name = KeyEvent.keyCodeToString(event.keyCode)
+            late = (late + (SystemClock.uptimeMillis() - event.eventTime)).takeLast(20)
             device = event.device?.name ?: ""
             val p = Pad.from(event.keyCode)
             if (p != null) seen[p] = name.removePrefix("KEYCODE_")
             else if (name !in others) others.add(0, name)
-            Log.i(TAG, "raw $name -> ${p ?: "unused"} scan=${event.scanCode} dev='${device}'")
+            Log.i(TAG, "raw $name -> ${p ?: "unused"} scan=${event.scanCode} dev='${device}' late=${late.last()}")
         }
         return super.dispatchKeyEvent(event)
     }
@@ -92,14 +96,13 @@ class PadCheckActivity : ToolActivity() {
         )
         NxPage("Button check", listOf("START" to "+", "SELECT" to "hold both to finish"), right = "${seen.size} of ${Pad.entries.size}") {
             Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Press every button once. Each lights up while held; a grey one hasn't been pressed yet.",
-                    color = NxColors.hint, fontSize = 13.sp)
+                Text("Press every button once. The ones you've pressed turn white.", color = NxColors.hint, fontSize = 13.sp)
                 for (r in rows) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (p in r) Tile(p, Modifier.weight(1f))
                     repeat(4 - r.size) { Spacer(Modifier.weight(1f)) }
                 }
                 Spacer(Modifier.height(4.dp))
-                Text(if (device.isEmpty()) "Controller: (press a button)" else "Controller: $device", color = NxColors.hint, fontSize = 12.sp)
+                Text(if (device.isEmpty()) "Controller: (press a button)" else "Controller: $device. A press gets here in %.0f ms".format(late.average()), color = NxColors.hint, fontSize = 12.sp)
                 Text(if (others.isEmpty()) "Other keys: none" else "Other keys (not used by the tools): " + others.joinToString("  ") { it.removePrefix("KEYCODE_") },
                     color = NxColors.hint, fontSize = 12.sp, maxLines = 2)
                 if (sticks.isNotEmpty()) Text(sticks, color = NxColors.hint, fontSize = 12.sp)

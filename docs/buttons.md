@@ -85,7 +85,7 @@ On the radio, Up and Down go through your stations. In a podcast, Left goes back
 | Weather | A | Ask again |
 | Timer | D-pad | Set the time |
 | Timer | A | Start or pause |
-| Timer | B | Back to zero, while it's running |
+| Timer | B | Back to zero |
 | Stopwatch | A, B | Start or stop, and a lap |
 | Stopwatch | Y | Back to zero, once it's stopped |
 
@@ -122,6 +122,30 @@ On the radio, Up and Down go through your stations. In a podcast, Left goes back
 | Up, Down | Another server on the internet |
 | X | Walk mode, with a home server |
 | Y | The last 100 tests |
+
+## Lights
+
+| Button | What it does |
+|---|---|
+| Left, Right | Change this line. On Look: flip through all of them |
+| A | Choose, or open |
+| X | Rename, duplicate or delete a look |
+| L1, R1 | In Colours and effects: the light before, the next light |
+| Y | In Colours and effects: make all lights like this one |
+| B | Back |
+| MENU | Leave |
+
+## Shortcuts
+
+| Button | What it does |
+|---|---|
+| F1, F2 | Jump to its page |
+| L1, R1 | From F1 to F2 and back |
+| A | Choose what it does |
+| X | Take the job away again |
+| Left, Right | On the page for Fn: more or less |
+| B | Back |
+| MENU | Leave |
 
 ## On a keyboard
 

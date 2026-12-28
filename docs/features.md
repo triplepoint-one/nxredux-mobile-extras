@@ -32,7 +32,7 @@ The player has three looks, under Settings, Player style. The song doesn't notic
 |---|---|
 | ![Two podcasts, The Spare Screw and Warranty Void, each with a mark for one new episode](media/07-podcasts.png) | ![The radio plays the station Radio Workbench and shows the name of the song](media/08-radio.png) |
 
-It runs on my Hammer. The details are Bench only, checked on a computer. The pause when the headphones come out and an hour behind a game are Not tested yet.
+Tested on my Hammer: folders, playing, pausing and the NX look. The rest is Bench only, checked on a computer. The pause when the headphones come out and an hour behind a game are Not tested yet.
 
 ## Racing
 
@@ -56,7 +56,7 @@ Up to ten places, and four pages for each: now, three days, the next 24 hours, a
 
 The forecast comes from [Open-Meteo](https://open-meteo.com) and needs no account. If you have a key for WeatherAPI.com, it takes that too. You type it on your phone: the console shows a QR code and the phone does the typing. Without Wi-Fi it shows the last forecast and says when it's from.
 
-It runs on my Hammer. The details are Bench only, checked on a computer. The key and the QR code are Not tested yet.
+Tested on my Hammer, all four pages. Keeping several places is Bench only, checked on a computer. The key and the QR code are Not tested yet.
 
 ## Clock
 
@@ -66,7 +66,7 @@ A clock, the weather, a timer and a stopwatch, drawn in dots, dark or light. The
 
 Its weather starts out in Taipei, as in the original. Press X on the weather page to pick your city.
 
-It runs on my Hammer. The details are Bench only, checked on a computer.
+Tested on my Hammer, all four pages.
 
 ## Feeds
 
@@ -76,7 +76,7 @@ The news from the sites you choose, up to 64 of them, with 32 articles each. It 
 
 It shows what the site puts into its feed: a headline, a picture, and a few lines or the whole story. What it has fetched stays for when the Wi-Fi is gone.
 
-It runs on my Hammer. The details are Bench only, checked on a computer.
+Tested on my Hammer: reading, with pictures. Adding and sorting feeds is Bench only, checked on a computer.
 
 ## Reader
 
@@ -89,7 +89,7 @@ Books and comics: PDF, EPUB and CBZ. L1 and R1 turn the page, L2 and R2 jump ten
 
 The first time, it opens its manual. After that it opens your files: the ones on the card if there's a card in, and the console's own storage if there isn't. This one is [SDLReader](https://github.com/Helaas/SDLReader-brick) itself, built for Android, so the manual fits too.
 
-It runs on my Hammer. The details are Bench only, checked on a computer, with a PDF, an EPUB and a CBZ made for the test. A thick PDF is Not tested yet.
+Tested on my Hammer with a short PDF. EPUB, CBZ and the settings are Bench only, checked on a computer with files made for the test. A thick PDF is Not tested yet.
 
 ## Speed
 
@@ -107,7 +107,73 @@ With that server there's also a walk mode. It measures for as long as you like w
 
 ![The walk mode shows the speed now, the slowest moment of the last minute and the signal](media/13-walk-through-the-house.png)
 
-It runs on my Hammer. The details are Bench only, checked on a computer, against a real LibreSpeed server and a home server that was told to wobble. On the console, the home server and the walk mode are Not tested yet.
+Tested on my Hammer over the internet. The home server and the walk mode are Bench only, checked on a computer with a server that was told to wobble. On the console, those two are Not tested yet.
+
+## Lights
+
+The Hammer Pro U glows in five places: around the sticks, at the triggers, behind SELECT and START, and in a bar on its back. This page runs all of them. Until you switch on My lights, TrimUI's own look stays, and it comes back the moment you switch it off.
+
+There are nine looks to start from:
+
+| Look | What it's like |
+|---|---|
+| Reading lamp | Warm and quiet |
+| Green screen | The green of a very old handheld |
+| Campfire | It breathes, and it doesn't smoke |
+| Deep end | Slow blue, like the far side of the pool |
+| Arcade | Pink sticks, yellow triggers, a blue back. Insert coin |
+| Bubble gum | Pink and blue, no apologies |
+| Traffic light | START is red. I thought about it, and I'm keeping it |
+| Night shift | A faint red, for when somebody next to you is asleep |
+| Just the back | One warm bar behind the console and nothing in your eyes |
+
+**Make your own.** Colours and effects has a page for each light, with seven effects, twelve colours or one you mix yourself, speed and brightness. Change anything and the look is yours, with a name you can choose. It never gets brighter than TrimUI lets it.
+
+**Follow the picture.** The lights take their colours from the game, or from whatever else is on the screen. A race through a sunset looks expensive.
+
+**Follow Music.** Your look, to the beat of the song.
+
+**Keep an eye on the battery.** The lights breathe green while the console charges and go steady when it's full. Under 20 percent they turn orange, under 10 red. You can switch each of these off, and choose whether anything glows while the screen sleeps.
+
+Looks work by themselves and come back after a restart. Following something, and the battery, need [the helper](#the-helper).
+
+![The Lights page with a drawing of the five lights, a look called Arcade and the switches under it](media/15-lights.png)
+
+Tested on my Hammer: all five lights, the looks, charging, a low battery, sleeping, two restarts, and TrimUI's own lights coming back exactly. The lights followed the picture behind a PlayStation 2 race, too. Following Music is Bench only, checked on a computer.
+
+## Shortcuts
+
+Out of the box, F1 and F2 don't do much. Here, each of them gets up to nine jobs: one for a press, one for holding it, one for pressing it twice, and six more together with A, B, X, Y, L1 or R1. They work on the home screen, in apps, and in the middle of a game.
+
+| Kind | What you can choose |
+|---|---|
+| Apps | Any app on the console |
+| Lights | On or off, the next look |
+| Music | Play or pause, the next song, the one before |
+| Sound | Louder, quieter, mute |
+| Screen | Brighter, darker, night mode, a screenshot, screen off |
+| Android | Home, recent apps, quick settings, notifications |
+
+Press F1 or F2 while the page is open and it jumps to the right line.
+
+![The page for F1: a press switches the lights, holding it opens Music, pressing it twice brings the next look](media/16-shortcuts.png)
+
+**Fn is the night shift.** Choose what the switch changes: volume, lights, brightness, a warmer screen, or all of it. Flip it and the console whispers. Flip it back and everything is as it was.
+
+**Save with MENU and F1, load with MENU and F2.** While you hold MENU, F1 and F2 belong to NX Redux Mobile, which can save, load, fast forward or rewind with them. You set that up once:
+
+1. Switch on the [printed buttons](printed-buttons.md). They give F1 and F2 a name, and without one NX Redux Mobile can't tell them apart.
+2. In NX Redux Mobile, open Tools, NX Settings, Controls, Shortcuts.
+3. On Save State, press A, then hold MENU and press F1.
+4. Do the same on Load State, with F2.
+
+**Your games won't notice.** With the helper on, a press takes a millisecond or two longer, and a PlayStation 2 race ran just as smoothly as without. If you'd still rather keep it out of your games, switch off Work in games.
+
+Tested on my Hammer: F1 and F2 pressed, held and pressed twice, Fn, night mode, brighter and darker, saving and loading with MENU, and the PlayStation 2 race. The other jobs are Bench only, checked on a computer.
+
+## The helper
+
+Shortcuts, and the lights that follow something, need a small program that runs in the background. Android calls it an accessibility service. It's off until you switch it on, at the bottom of Lights or Shortcuts, or with `bash install.sh --helper`. What it sees, and what it does with that, is on [the privacy page](privacy.md#the-helper).
 
 ## Made for buttons
 

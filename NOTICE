@@ -17,7 +17,8 @@ covered by these licences.
 
 Each app follows a program that somebody else made: NX Redux's music player,
 Trimpod Classic, SideB, RaceSlate, Nimbus, NextFeed, NothingClock, Speed and
-SDLReader. The details, and the licences of the fonts, pictures and libraries,
+SDLReader. Lights and Shortcuts are modelled on NX Redux's pages for the
+Brick Pro. The details, and the licences of the fonts, pictures and libraries,
 are in THIRD_PARTY_NOTICES.md.
 
 This software is based in part on the work of the Independent JPEG Group.

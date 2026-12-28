@@ -29,6 +29,7 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.nxextras.core.Shared
 import com.nxextras.core.Storage
 import java.io.File
 
@@ -61,12 +62,17 @@ class PlaybackService : MediaSessionService() {
             .setHandleAudioBecomingNoisy(true)
             .setWakeMode(C.WAKE_MODE_NETWORK)
             .build()
+        SpectrumTap.lights = Shared.levels(this)?.apply { playing(false, SystemClock.uptimeMillis()); clear() }
         Podcasts.init(this)
         scrobbler = Scrobbler(File(Storage.sdRoot(this), ".scrobbler.log"), getSharedPreferences("skins", MODE_PRIVATE))
         player.addAnalyticsListener(object : AnalyticsListener {
             override fun onAudioInputFormatChanged(t: AnalyticsListener.EventTime, f: Format, d: DecoderReuseEvaluation?) {
                 val b = listOf(f.averageBitrate, f.bitrate, f.peakBitrate).firstOrNull { it > 0 } ?: 0
                 if (b > 0) Live.kbps = b / 1000
+            }
+            override fun onAudioTrackInitialized(t: AnalyticsListener.EventTime, c: AudioSink.AudioTrackConfig) {
+                val frame = 2 * Integer.bitCount(c.channelConfig)       // the sink always plays 16 bit
+                if (frame > 0 && c.sampleRate > 0) SpectrumTap.aheadMs = (c.bufferSize * 1000L / (frame * c.sampleRate)).toInt()
             }
             override fun onMetadata(t: AnalyticsListener.EventTime, m: Metadata) {
                 for (i in 0 until m.length()) (m.get(i) as? IcyHeaders)?.let { h -> if (h.bitrate > 0 && Live.kbps == 0) Live.kbps = if (h.bitrate >= 1000) h.bitrate / 1000 else h.bitrate }
@@ -86,7 +92,10 @@ class PlaybackService : MediaSessionService() {
                 if (!tracks.containsType(C.TRACK_TYPE_AUDIO)) return
                 if (tracks.isTypeSupported(C.TRACK_TYPE_AUDIO)) skipped = 0 else skipSong()
             }
-            override fun onIsPlayingChanged(isPlaying: Boolean) { if (!isPlaying) savePodcast(player, force = true) }
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                SpectrumTap.lights?.playing(isPlaying, SystemClock.uptimeMillis())
+                if (!isPlaying) savePodcast(player, force = true)
+            }
             override fun onPlaybackStateChanged(state: Int) {
                 // A finished episode is marked played and leaves Continue Listening.
                 if (state == Player.STATE_ENDED) podcastOf(player)?.let { (f, g) -> Podcasts.setPlayed(f, g, true) }
@@ -145,6 +154,8 @@ class PlaybackService : MediaSessionService() {
         handler.removeCallbacksAndMessages(null)
         session?.run { savePodcast(player, force = true); player.release(); release() }
         session = null
+        SpectrumTap.lights?.playing(false, SystemClock.uptimeMillis())
+        SpectrumTap.lights = null
         super.onDestroy()
     }
 }

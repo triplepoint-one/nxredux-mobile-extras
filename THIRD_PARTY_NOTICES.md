@@ -6,7 +6,7 @@ NX Extras stands on these. "Yes" in the last column means it's in this repositor
 
 | Name | Version | Licence | Used for | Here? |
 |---|---|---|---|---|
-| [NX Redux](https://github.com/nx-redux/nx-handheld) | 2.5.1 | [GPL-3.0](LICENSE) | The NX look of Music, its bars, and ten icons | Yes, rewritten in Kotlin. The icons are the originals |
+| [NX Redux](https://github.com/nx-redux/nx-handheld) | 2.5.1 | [GPL-3.0](LICENSE) | The NX look of Music, its bars, and ten icons. The pages LED Control, FN Switch and F1/F2 Keys were the model for Lights and Shortcuts | Yes, rewritten in Kotlin. The icons are the originals |
 | [Trimpod Classic](https://github.com/tyrannotorus/c-trimui-trimpod-classic-pak) by Werewolf Camp (tyrannotorus), on top of [Rockbox](https://www.rockbox.org) | 1.1.1 | GPL-2.0 or later | The Classic look of Music | Yes, rewritten. Five small pictures and three fonts are the originals |
 | The theme [1ST_GEN_REMIX](https://themes.rockbox.org/index.php?themeid=3958) by Monica G. | | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | The pictures of the Classic look | Yes, unchanged |
 | [SideB](https://github.com/CharlexH/SideB) by CharlexH | 1.2.2 | [Apache-2.0](app/src/main/assets/cassette/LICENSE-SideB-Apache-2.0.txt) | The Cassette look of Music | Yes, rewritten. The pictures are the originals. [What was changed](app/src/main/assets/cassette/NOTICE.txt) |
@@ -16,6 +16,7 @@ NX Extras stands on these. "Yes" in the last column means it's in this repositor
 | [NothingClock](https://github.com/Lin0u0/NextUI-NothingClock-Pak) by Lin0u0 | 0.1.1 | [MIT](app/src/main/assets/licences/NothingClock-MIT.txt) | Clock | Yes, rewritten |
 | [Speed](https://github.com/evolver79/nextui-speed-pak) by evolver79 | 1.2.0 | [MIT](app/src/main/assets/speed/LICENSE-Speed.txt) | Speed | Yes, rewritten |
 | [SDLReader](https://github.com/Helaas/SDLReader-brick) by Kevin Vranken (Helaas) | 2.5.3, commit bf4f0f7 | [AGPL-3.0](app/src/main/assets/reader/LICENSE-SDLReader.txt) | Reader | Its fonts and its manual. The build fetches the code |
+| [ROCKNIX](https://github.com/ROCKNIX/distribution) | | GPL-2.0 | Its light driver for the Hammer Pro U shows where the 24 lights are | No, it was only read |
 
 ## The toolkits they draw with
 
@@ -45,7 +46,7 @@ NX Extras stands on these. "Yes" in the last column means it's in this repositor
 
 | Name | Licence | Used for | Here? |
 |---|---|---|---|
-| MiSans by Xiaomi. This app uses the MiSans font | [Xiaomi's terms](https://hyperos.mi.com/font/en/). It may sit in an app, but not be handed out by itself | Music, the NX look | In the app. `tools/fetch-fonts.sh` fetches it from Xiaomi |
+| MiSans by Xiaomi. This app uses the MiSans font | [Xiaomi's terms](https://hyperos.mi.com/font/en/). It may sit in an app, but not be handed out by itself | Music, the NX look. Lights and Shortcuts | In the app. `tools/fetch-fonts.sh` fetches it from Xiaomi |
 | Rounded M+ 1c with the Nerd Fonts symbols | [M+ and SIL OFL 1.1](app/src/main/assets/fonts/RoundedMplus1cNerdFont-Bold.LICENSE.txt) | Weather, Feeds | Yes |
 | [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) by Alfredo Marco Pradil | SIL OFL 1.1 | The lettering in the banner | No, only the picture |
 | Doto, Geist, Geist Mono | SIL OFL 1.1: [Doto](app/src/main/assets/fonts/LICENSE-Doto.txt), [Geist](app/src/main/assets/fonts/LICENSE-Geist.txt) | Clock, Speed | Yes |

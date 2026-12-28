@@ -1,4 +1,4 @@
-NX Extras 1.0.0-beta.1
+NX Extras 1.0.0
 
 Made by Rohan Vimal at Triple Point.
 Free software under the GNU General Public License, version 3. Reader is under the GNU Affero General Public License, version 3. No warranty of any kind.
@@ -17,8 +17,10 @@ Feeds: NextFeed by Eric Reinsmidt. MIT
 Clock: NothingClock by Lin0u0. MIT
 Racing: RaceSlate by Lin0u0. GPL-3.0
 Speed: Speed by evolver79. MIT
+Lights and Shortcuts: modelled on the pages LED Control, FN Switch and F1/F2 Keys that NX Redux has on the Brick Pro. Written from scratch
+Where the lights of the Hammer Pro U are: ROCKNIX and its light driver
 
-They made these for NextUI. Any fault in this version is ours, so please don't send it to them.
+Most of them were made for NextUI. Any fault in this version is ours, so please don't send it to them.
 
 
 WHAT THEY DRAW WITH

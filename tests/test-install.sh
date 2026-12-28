@@ -1,5 +1,6 @@
 #!/bin/bash
-# Checks what tools/install.sh does for the printed buttons, on a pretend console in a temporary folder.
+# Checks which files tools/install.sh takes, and what it does for the printed buttons and the helper, on a pretend
+# console in a temporary folder.
 # Needs no console and no adb:   bash tests/test-install.sh
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -18,7 +19,12 @@ have() { grep -qx "$1" "$ROOT/packages"; }
 case "$1" in
   start-server) ;;
   devices) printf 'List of devices attached\nPRETEND\tdevice\n';;
-  install) case "$*" in *Printed-Buttons*) echo com.nxextras.printedbuttons >> "$ROOT/packages";; esac; echo Success;;
+  # Android reads a key map when its app is new. After an update the old one stays in force until the next start.
+  install) F="$*"
+    case "$F" in *Printed-Buttons*)
+      [ "$(cat "$ROOT/takes")" = yes ] || { echo Failure; exit 1; }
+      have com.nxextras.printedbuttons || { echo com.nxextras.printedbuttons >> "$ROOT/packages"; echo "${F##*Printed-Buttons-}" > "$ROOT/map"; };;
+    esac; echo Success;;
   uninstall) if have "$2"; then grep -vx "$2" "$ROOT/packages" > "$ROOT/p"; mv "$ROOT/p" "$ROOT/packages"; echo Success; else echo Failure; fi;;
   logcat) [ "$2" = -c ] || { have com.nxextras.printedbuttons && [ "$(cat "$ROOT/knows")" = yes ] && L=A || L=B
             [ "$(cat "$ROOT/presses")" = yes ] && echo "I NXX-pad : raw KEYCODE_BUTTON_$L -> $L scan=305 dev='pad'"; };;
@@ -31,6 +37,18 @@ case "$1" in
       "getprop persist.vendor.trimui.system.input_confirm_key") cat "$ROOT/confirm";;
       "setprop persist.vendor.trimui.system.input_confirm_key "*) echo "${C##* }" > "$ROOT/confirm";;
       "pm path "*) have "${C##* }";;
+      "pm grant "*) grep -qx "${C##* }" "$ROOT/granted" || echo "${C##* }" >> "$ROOT/granted";;
+      "pm revoke "*) grep -vx "${C##* }" "$ROOT/granted" > "$ROOT/p"; mv "$ROOT/p" "$ROOT/granted";;
+      "dumpsys package com.nxextras") sed 's/$/: granted=true/' "$ROOT/granted";;
+      "appops set com.nxextras WRITE_SETTINGS "*) echo "${C##* }" > "$ROOT/writes";;
+      "appops get com.nxextras WRITE_SETTINGS") echo "WRITE_SETTINGS: $(cat "$ROOT/writes")";;
+      "settings get secure enabled_accessibility_services") cat "$ROOT/services";;
+      "settings get secure accessibility_enabled") cat "$ROOT/access";;
+      "settings put secure "*) eval "set -- $C"; [ $# = 5 ] || exit 1
+        case "$4" in enabled_accessibility_services) echo "$5" > "$ROOT/services";; accessibility_enabled) echo "$5" > "$ROOT/access";; esac;;
+      # Android strikes a stopped app's services off the list, as long as nobody puts them back.
+      "am force-stop com.nxextras") sed 's#com.nxextras/[^:]*##; s#::*#:#; s#^:##; s#:$##' "$ROOT/services" > "$ROOT/p"; mv "$ROOT/p" "$ROOT/services";;
+      "ps -A -o NAME") [ "$(cat "$ROOT/access")" = 1 ] && grep -q 'com.nxextras/.*HelperService' "$ROOT/services" && echo com.nxextras:helper;;
       "sh -s "*) sed "s#/storage/#$ROOT/storage/#g" | eval "sh -s ${C#sh -s }";;
     esac;;
 esac
@@ -41,7 +59,8 @@ printf '#!/bin/bash\nexit 0\n' > "$T/sleep"; chmod +x "$T/sleep"   # nobody has 
 fresh() {
   rm -rf "$ROOT"; CARD="$ROOT/storage/1234-ABCD/NXRedux"; SET="$CARD/.userdata/android"; mkdir -p "$SET"
   echo com.nxredux.mobile > "$ROOT/packages"; echo 1 > "$ROOT/confirm"; echo TG4070 > "$ROOT/model"
-  echo yes > "$ROOT/presses"; echo yes > "$ROOT/knows"
+  echo yes > "$ROOT/presses"; echo yes > "$ROOT/knows"; echo yes > "$ROOT/takes"
+  : > "$ROOT/granted"; echo default > "$ROOT/writes"; echo null > "$ROOT/services"; echo 0 > "$ROOT/access"
 }
 run() { OUT="$(cd "$T/kit" && PATH="$T:$PATH" ADB="$T/adb" bash install.sh "$@" 2>&1)"; }
 state() { (cd "$CARD" && find . -type f | sort | while read -r f; do echo "$f"; cat "$f"; done; find . -type d | sort) | shasum; }
@@ -99,7 +118,59 @@ fresh; mv "$CARD" "$ROOT/storage/1234-ABCD/My games"; CARD="$ROOT/storage/1234-A
 is "a home folder with another name: said" 1 "$(echo "$OUT" | grep -c "home folder wasn't found")"
 run --printed-buttons --nx-home "$CARD"
 is "a home folder with another name: --nx-home" 24 "$(maps)"
+fresh; run --printed-buttons; BEFORE="$(state)"; mv "$T/kit/Printed-Buttons-1.0.0.apk" "$T/kit/Printed-Buttons-1.0.1.apk"; run --printed-buttons
+is "an update of the small app counts at once" "1.0.1.apk" "$(cat "$ROOT/map")"
+is "an update of the small app leaves the rest alone" "$BEFORE 0" "$(state) $(cat "$ROOT/confirm")"
+mv "$T/kit/Printed-Buttons-1.0.1.apk" "$T/kit/Printed-Buttons-1.0.0.apk"
+echo no > "$ROOT/takes"; run --printed-buttons
+is "an update that doesn't go on: all undone, and said" "1 0 0 1" "$(cat "$ROOT/confirm") $(grep -c printedbuttons "$ROOT/packages") $(maps) $(echo "$OUT" | grep -c 'did not install')"
+fresh; echo no > "$ROOT/takes"; mkdir -p "$SET/PS2-armsx2"; echo "$LINES" > "$SET/PS2-armsx2/minarch.cfg"; BEFORE="$(state)"; run --printed-buttons
+is "it doesn't go on the first time: nothing is changed" "$BEFORE 1" "$(state) $(cat "$ROOT/confirm")"
 fresh; rm "$T/kit/Printed-Buttons-1.0.0.apk"; run --printed-buttons
 is "without the small app beside it, it stops first" 1 "$(echo "$OUT" | grep -c 'needs Printed-Buttons')"
+
+# The helper behind Lights and Shortcuts, which Android calls an accessibility service
+OURS=com.nxextras/com.nxextras.keys.HelperService
+helper() { echo "$(cat "$ROOT/services") $(cat "$ROOT/access") $(grep -c WRITE_SECURE_SETTINGS "$ROOT/granted") $(cat "$ROOT/writes")"; }
+fresh; run
+is "nobody asked for the helper: nothing is switched on" "null 0 0 default" "$(helper)"
+is "nobody asked for the helper: it says how" 1 "$(echo "$OUT" | grep -c -- '--helper')"
+run --helper
+is "helper: it's on, with its two permissions" "$OURS 1 1 allow" "$(helper)"
+is "helper: no complaints" 0 "$(echo "$OUT" | grep -A99 'Helper' | grep -c '!!')"
+run --helper
+is "helper twice changes nothing" "$OURS 1 1 allow" "$(helper)"
+run --no-helper
+is "no helper: all of it is taken back" " 0 0 default" "$(helper)"
+fresh; run --no-helper
+is "no helper where there never was one: nothing is touched" "null 0 0 default" "$(helper)"
+fresh; echo org.other/.Reads > "$ROOT/services"; echo 1 > "$ROOT/access"; run --helper
+is "helper: somebody else's service stays on" "org.other/.Reads:$OURS 1 1 allow" "$(helper)"
+run --no-helper
+is "no helper: somebody else's service still stays on" "org.other/.Reads 1 0 default" "$(helper)"
+fresh; echo com.nxextras/.keys.HelperService > "$ROOT/services"; echo 1 > "$ROOT/access"; run --helper
+is "helper: switched on by hand before, still only once in the list" "$OURS 1 1 allow" "$(helper)"
+
+touch "$T/kit/Printed-Buttons-1.0.0.apk"; fresh; run --helper --printed-buttons
+is "helper and printed buttons together: the helper is still on afterwards" "$OURS 1 1 allow" "$(helper)"
+is "helper and printed buttons together: the buttons are done too" 0 "$(cat "$ROOT/confirm")"
+run --printed-buttons
+is "printed buttons later on: the helper stays on" "$OURS 1 1 allow" "$(helper)"
+echo "org.other/.Reads:$OURS" > "$ROOT/services"; run --printed-buttons
+is "printed buttons later on: somebody else's service stays on too" "org.other/.Reads:$OURS 1 1 allow" "$(helper)"
+echo no > "$ROOT/presses"; run --printed-buttons
+is "nobody presses A: the helper stays on as well" "org.other/.Reads:$OURS 1 1 allow" "$(helper)"
+run --speed-server http://speed.example:8080
+is "Speed's home server: the helper stays on" "org.other/.Reads:$OURS 1 1 allow" "$(helper)"
+fresh; run --printed-buttons
+is "printed buttons without the helper: it stays off" "null 0 0 default" "$(helper)"
+
+# Which file it takes when several versions sit side by side: the older betas, then the finished one
+picks() { rm -f "$T/kit"/*.apk; for v in "$@"; do touch "$T/kit/NX-Extras-$v.apk" "$T/kit/Printed-Buttons-$v.apk"; done
+          fresh; run --printed-buttons; echo "$OUT" | sed -n 's/^== Install NX-Extras-//p; s/.*installed Printed-Buttons-//p' | sed 's/\.apk$//' | tr '\n' ' '; }
+is "1.0.0 is newer than its beta" "1.0.0 1.0.0 " "$(picks 1.0.0-beta.1 1.0.0)"
+is "a second beta is newer than the first" "1.0.0-beta.2 1.0.0-beta.2 " "$(picks 1.0.0-beta.1 1.0.0-beta.2)"
+is "a beta of the next version is newer still" "1.1.0-beta.1 1.1.0-beta.1 " "$(picks 1.0.0 1.0.0-beta.2 1.1.0-beta.1)"
+is "1.0.10 is newer than 1.0.9" "1.0.10 1.0.10 " "$(picks 1.0.9 1.0.10 1.0.0)"
 
 echo; if [ $FAIL = 0 ]; then echo "all $N passed"; else echo "something failed"; exit 1; fi

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Reader's file browser walks the SD card as on the Brick (granted by the install script) -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
@@ -17,6 +17,23 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Lights: your look comes back after a restart -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Shortcuts: screen brightness, and Android's Night Light for Fn. Both are off until the install script (or you) allows them -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Shortcuts lists the apps you can open, and needs to know which one is the home screen and whether the printed buttons are on -->
+    <queries>
+        <package android:name="com.nxextras.printedbuttons" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
 
     <application
         android:label="NX Extras"
@@ -116,6 +133,36 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".lights.LightsActivity"
+            android:label="Lights"
+            android:icon="@mipmap/ic_lights"
+            android:taskAffinity="com.nxextras.lights"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".keys.ShortcutsActivity"
+            android:label="Shortcuts"
+            android:icon="@mipmap/ic_shortcuts"
+            android:taskAffinity="com.nxextras.shortcuts"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- Button check: no launcher entry; the install script opens it with its check-buttons option -->
         <activity
             android:name=".core.PadCheckActivity"
@@ -151,5 +198,29 @@
                 <action android:name="androidx.media3.session.MediaSessionService" />
             </intent-filter>
         </service>
+
+        <!-- The helper behind Shortcuts and Lights, off until you switch it on. Its own process, so nothing the tools do can hold up a button -->
+        <service
+            android:name=".keys.HelperService"
+            android:label="@string/helper_name"
+            android:icon="@mipmap/ic_shortcuts"
+            android:process=":helper"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/helper" />
+        </service>
+
+        <receiver
+            android:name=".lights.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

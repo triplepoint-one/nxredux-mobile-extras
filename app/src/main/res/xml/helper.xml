@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Buttons are asked for only while a shortcut is set (HelperService.filter), so nothing is requested here. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRequestFilterKeyEvents="true"
+    android:canRetrieveWindowContent="false"
+    android:canTakeScreenshot="true"
+    android:description="@string/helper_about"
+    android:summary="@string/helper_summary"
+    android:notificationTimeout="0"
+    android:settingsActivity="com.nxextras.keys.ShortcutsActivity" />

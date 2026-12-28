@@ -8,20 +8,42 @@
 I have two handhelds. One runs Linux and has a drawer full of lovely little apps: a music player, a clock made of dots, the weather. The other runs Android and can have every app in the world, except those. I missed them. So I carried them over, one by one, and now both feel like mine when I press power.
 
 > [!IMPORTANT]
-> This is a beta, so be gentle. All seven apps run on my Hammer Pro U, but they've only just moved in. They haven't met headphones yet, or an hour of a real game. [What I tried, and what I didn't](docs/limits.md)
+> All nine apps run on my Hammer Pro U, but they've only just moved in. Music hasn't sat through an hour of a real game yet, or had its headphones pulled out. Racing, radio and podcasts have only run in an emulator, and nobody has thrown a thick PDF at Reader. [What I tried, and what I didn't](docs/limits.md)
 
 | Version | Runs on | Needs | Licence | State |
 |---|---|---|---|---|
-| 1.0.0-beta.1, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
+| 1.0.0, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
 
 https://github.com/user-attachments/assets/570b9931-10bc-4e9c-97ca-844b4c6ab323
 
+## Marquee features
+
+Nine apps, one install, no fingerprints on the screen. Every name leads to the long version.
+
 <p align="center">
-  <img src="docs/media/01-seven-apps.gif" alt="Seven screens one after the other: a song with its lyrics, the next race, the weather in Reykjavik, a clock made of dots, an article about a lost socket, a page of a book, and the result of a Wi-Fi test" width="880">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/15-lights.png">
+    <img src="docs/media/01-lights-nine-looks.webp" alt="The Lights page flips through its nine looks. A drawing of the console's lights changes with each one, from a warm Reading lamp and a breathing Campfire to Arcade in pink, blue and yellow" width="880">
+  </picture>
 </p>
-<p align="center"><em>Seven apps, one install, no fingerprints on the screen.</em></p>
+<p align="center"><strong><a href="docs/features.md#lights">Lights</a></strong>. Nine looks come with it, from Reading lamp to Traffic light. Picky? Mix your own.</p>
+
+| | |
+|---|---|
+| ![Pressing F1 opens its page. A press gets Lights on or off, holding it gets Play or pause, and pressing it twice gets Next look](docs/media/17-three-jobs-for-f1.gif) | ![The same song on a turning cassette, on a black screen with lyrics and rainbow bars, and on a small green screen with a progress bar](docs/media/02-one-song-three-looks.gif) |
+| **[Shortcuts](docs/features.md#shortcuts)**. F1 and F2 finally have a job. Up to nine each. | **[Music](docs/features.md#music)**. Same song, three outfits, and it doesn't stop to change. |
+| ![The racing app goes from the countdown to the next race through the calendar, a track, a result and the standings to one driver](docs/media/03-race-weekend.gif) | ![The speed test counts Mbit/s while dots fill a graph, white for download and blue for upload](docs/media/05-speed-second-by-second.gif) |
+| **[Racing](docs/features.md#racing)**. The season is invented, the tracks are real. The app gets you the real one. | **[Speed](docs/features.md#speed)**. For blaming the Wi-Fi with evidence. |
+| ![The weather app shows Reykjavik now, for three days and by the hour, then sunrise and sunset there, in Lisbon and in Wellington](docs/media/04-weather-in-three-places.gif) | ![The feed reader opens an invented newspaper, then an article about a man who found his 10 mm socket](docs/media/06-feeds-one-article.gif) |
+| **[Weather](docs/features.md#weather)**. No account, no adverts, ten places. | **[Feeds](docs/features.md#feeds)**. The news you picked, kept for the train. |
+| ![A clock in dotted digits, then a timer that starts to run, then a stopwatch that counts two laps](docs/media/18-clock-made-of-dots.gif) | ![A book called The Manual Nobody Read. Its pages are turned, made larger and moved about](docs/media/19-the-manual-nobody-read.gif) |
+| **[Clock](docs/features.md#clock)**. Better looking than a timer needs to be. | **[Reader](docs/features.md#reader)**. For the manual nobody read, and for actual books. |
 
 ## What it does
+
+**Lights in your colours.** The Hammer glows in five places. Pick a look or build your own, light by light. It can take its colours from your game, pulse with your music, or breathe green while it charges.
+
+**A job for F1 and F2.** Press them, hold them, press them twice, or press them with another button. Skip a song, open an app, take a screenshot, kill the lights, all without leaving the game. The Fn switch does nights: quieter, darker, warmer, and back to normal when you flip it again.
 
 **One song, three players.** There's the NX one, there's a little green one you may remember from 2005, and there's a cassette with the album cover on its label. Switch in the middle of a song and the song just carries on.
 
@@ -29,12 +51,7 @@ https://github.com/user-attachments/assets/570b9931-10bc-4e9c-97ca-844b4c6ab323
 
 **Racing, all of it.** It counts down to the next session in your time zone and tells you if it's going to rain at the track. Behind that sits every season since 1950, for settling arguments.
 
-| | |
-|---|---|
-| ![The same song on a turning cassette, on a black screen with lyrics and rainbow bars, and on a small green screen with a progress bar](docs/media/02-one-song-three-looks.gif) | ![The racing app goes from the countdown to the next race through the calendar, a track, a result and the standings to one driver](docs/media/03-race-weekend.gif) |
-| Same song, three outfits. | The season is invented, the tracks are real. The app gets you the real one. |
-
-**Weather and a clock that want nothing from you.** No account and no adverts. Weather keeps ten places and throws in the sun and the moon. Clock is made of dots, and better looking than a timer needs to be.
+**Weather and a clock that want nothing from you.** Weather keeps ten places and throws in the sun and the moon. Clock is made of dots and does a timer and a stopwatch too.
 
 **Something to read.** Feeds brings the news from the sites you pick and keeps it for the train. Reader does books and comics (PDF, EPUB and CBZ) and remembers your page, which is more than I do.
 
@@ -65,10 +82,11 @@ The Brick Pro had the opposite problem. It had all the toys, and some of them wo
 You need a computer for this part, and only once. A Mac or a Linux one, a USB cable that carries data, and [Android's platform tools](https://developer.android.com/tools/releases/platform-tools), the little kit that lets the two talk to each other.
 
 1. On the console, open Settings, About and tap "Build number" seven times. Yes, really. Then switch on USB debugging under System, Developer options.
-2. Download `NX-Extras-1.0.0-beta.1.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases). Put both in one folder.
+2. Download `NX-Extras-1.0.0.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases). Put both in one folder.
 3. Plug in the cable, run `bash install.sh` in that folder, and say yes when the console asks.
-4. In NX Redux Mobile, open Tools and All Apps. Press Menu on each of the seven, then Add to Tools.
+4. In NX Redux Mobile, open Tools and All Apps. Press Menu on each of the nine, then Add to Tools.
 5. Put some songs into a folder called `Music` on the card, and open Music.
+6. For F1, F2 and the cleverer lights, run it once more as `bash install.sh --helper`. That switches on [a small helper](docs/privacy.md#the-helper) in the background.
 
 Never opened a terminal in your life? The [long version](docs/install.md) goes slower, works without a computer too, and says how to undo it all.
 
@@ -82,15 +100,17 @@ Playing something heavy? [These settings](docs/heavy-games.md) got two PS2 racin
 |---|---|
 | Start a song, then Settings, Player style, Cassette | The same song on a turning tape. It didn't skip a beat |
 | Press SELECT while it plays | The screen goes to sleep and the music doesn't. SELECT and A together wake it |
+| Open Lights, switch on My lights, then go left and right on Look | Nine moods. One of them is a traffic light |
+| In Shortcuts, give F1 the job "Next song", then go and lose a race | A better soundtrack for it, without pausing |
 | Open Speed and press A, then carry the console to the worst corner of the house and press A again | Two graphs, and a new place for the router |
 
 ## The numbers
 
-Seven apps in one 67 MB download. 77 seasons of racing, seven kinds of music file, ten places for the weather, and no account anywhere. How each of those was counted, along with a few drier ones, is [over here](docs/how-it-works.md#the-numbers).
+Nine apps in one 67 MB download. 77 seasons of racing, seven kinds of music file, 18 shortcuts on two buttons, and no account anywhere. How each of those was counted, along with a few drier ones, is [over here](docs/how-it-works.md#the-numbers).
 
 ## What it can't do
 
-**It's new here.** It has spent one day on one console. All seven apps opened and did their job, and the small print of each was tried on a computer that was pretending to be a handheld.
+**It's new here.** It has spent two days on one console. All nine apps opened and did their job, and the small print of each was tried on a computer that was pretending to be a handheld.
 
 **It can't read your buttons.** The Hammer Pro U says B when you press A, and Y when you press X. So where this page says A, press B, or let the installer [talk some sense into it](docs/printed-buttons.md).
 
@@ -98,21 +118,25 @@ Seven apps in one 67 MB download. 77 seasons of racing, seven kinds of music fil
 
 **Feeds shows what a site gives away,** which is often two sentences and a picture. Reddit gives nothing at all these days.
 
+**Lights and Shortcuts are made for one console.** They know the lights, F1, F2 and Fn of the Hammer Pro U. Anywhere else, Lights tells you it can't find any.
+
 **Clock thinks you live in Taipei.** It's a lovely city. Press X on its weather page to move.
 
 What I tried on the real thing, and what I didn't: [the honest list](docs/limits.md).
 
 ## What it changes on your console
 
-You get one app that shows up as seven. NX Redux Mobile stays as it is, unless you ask for the [printed buttons](docs/printed-buttons.md).
+You get one app that shows up as nine. NX Redux Mobile stays as it is, unless you ask for the [printed buttons](docs/printed-buttons.md).
 
 It gets five permissions: your music, all files, notifications, location, and to play on when the battery saver would rather it didn't. Location sounds nosy. It's there because Android won't say which Wi-Fi box you're on without it.
 
-Six of the seven go online to fetch things, like the weather or the races. Nobody counts what you do, there's no account, and there are no adverts. Who gets asked for what: [privacy](docs/privacy.md).
+The helper behind F1, F2 and some of the lights stays off until you switch it on. Android shows it every button before your game gets it, which is the only way a shortcut can work in the middle of one. It remembers none of them. It also gets to change the brightness and the warmth of the screen, and [here's the rest of what it sees](docs/privacy.md#the-helper).
+
+Six of the nine go online to fetch things, like the weather or the races. Nobody counts what you do, there's no account, and there are no adverts. Who gets asked for what: [privacy](docs/privacy.md).
 
 ## How it's made
 
-Six of the apps are drawn by hand, pixel by pixel, to look like the ones I missed. Reader is the original itself, talked into running on Android. The insides are in [how it works](docs/how-it-works.md).
+Six of the apps are drawn by hand, pixel by pixel, to look like the ones I missed. Lights and Shortcuts dress like NX Redux's own settings. Reader is the original itself, talked into running on Android. The insides are in [how it works](docs/how-it-works.md).
 
 Made by Rohan Vimal at [Triple Point](https://triplepoint.one). The code was developed with Claude, who has never held a handheld and has opinions about shoulder buttons anyway.
 
@@ -122,7 +146,7 @@ I carried the boxes. These people made what's in them. If you like an app in her
 
 | Who | What for |
 |---|---|
-| Mohammad Syuhada ([@mohammadsyuhada](https://github.com/mohammadsyuhada)) and everybody behind [NX Redux](https://github.com/nx-redux) | The launcher all of this lives in, and the NX look of Music |
+| Mohammad Syuhada ([@mohammadsyuhada](https://github.com/mohammadsyuhada)) and everybody behind [NX Redux](https://github.com/nx-redux) | The launcher all of this lives in, and the NX look of Music. Lights and Shortcuts follow its LED Control, FN Switch and F1/F2 Keys pages on the Brick Pro |
 | [LoveRetro](https://github.com/LoveRetro) and everybody behind [NextUI](https://github.com/LoveRetro/NextUI) | Where it all began, and the home of most of the apps in here |
 | Werewolf Camp ([@tyrannotorus](https://github.com/tyrannotorus)), [Rockbox](https://www.rockbox.org), and Monica G. for the theme [1ST_GEN_REMIX](https://themes.rockbox.org/index.php?themeid=3958) | [Trimpod Classic](https://github.com/tyrannotorus/c-trimui-trimpod-classic-pak), the Classic look of Music |
 | Charlex ([@CharlexH](https://github.com/CharlexH)) | [SideB](https://github.com/CharlexH/SideB), the cassette |
@@ -130,6 +154,7 @@ I carried the boxes. These people made what's in them. If you like an app in her
 | Eric Reinsmidt ([@ericreinsmidt](https://github.com/ericreinsmidt)) | [Nimbus](https://github.com/ericreinsmidt/nextui-nimbus) and [NextFeed](https://github.com/ericreinsmidt/nextui-rss-reader), which became Weather and Feeds |
 | [@evolver79](https://github.com/evolver79) | [Speed](https://github.com/evolver79/nextui-speed-pak), and the way it judges Wi-Fi |
 | Kevin Vranken ([@Helaas](https://github.com/Helaas)) | [SDLReader](https://github.com/Helaas/SDLReader-brick), which is Reader |
+| Everybody behind [ROCKNIX](https://github.com/ROCKNIX/distribution) | Their light driver, which told me where the Hammer's lights are |
 | [F1DB](https://github.com/f1db/f1db), [Jolpica](https://github.com/jolpica/jolpica-f1), [Open-Meteo](https://open-meteo.com), [LRCLIB](https://lrclib.net), [Radio Browser](https://www.radio-browser.info) and [LibreSpeed](https://librespeed.org) | The tracks, results, forecasts, lyrics, stations and test servers |
 | Adin Walls ([@adinwalls](https://github.com/adinwalls)) on [YouTube](https://www.youtube.com/@adinwalls) | [The video](https://youtu.be/xA9XntRZfr4) that got me hooked. Not to blame for anything that came after |
 | Alfredo Marco Pradil ([@marcologous](https://github.com/marcologous)) | [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), the lettering in the banner |

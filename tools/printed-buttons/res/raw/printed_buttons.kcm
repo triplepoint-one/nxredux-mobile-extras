@@ -6,3 +6,7 @@ map key 304 BUTTON_B
 map key 305 BUTTON_A
 map key 307 BUTTON_Y
 map key 308 BUTTON_X
+
+# F1 and F2 have no name otherwise, and an app can't tell the one from the other
+map key 59 F1
+map key 60 F2

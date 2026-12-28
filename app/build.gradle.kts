@@ -23,8 +23,8 @@ android {
         applicationId = "com.nxextras"
         minSdk = 30
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.0-beta.1"
+        versionCode = 5
+        versionName = "1.0.0"
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild {
             cmake {
@@ -81,4 +81,5 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-hls:1.11.1")   // Online Radio: HLS (.m3u8) stations
     implementation("androidx.media3:media3-extractor:1.11.1")       // ICY headers (station bitrate)
     implementation("io.nayuki:qrcodegen:1.8.0")
+    testImplementation("junit:junit:4.13.2")
 }

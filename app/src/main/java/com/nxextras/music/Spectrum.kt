@@ -1,9 +1,12 @@
 package com.nxextras.music
 
+import android.os.SystemClock
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.audio.TeeAudioProcessor
+import com.nxextras.lights.Beat
+import com.nxextras.lights.Levels
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.PI
@@ -28,12 +31,19 @@ object SpectrumTap : TeeAudioProcessor.AudioBufferSink {
     private var encoding = C.ENCODING_PCM_16BIT
     @Volatile var stamp = 0L; private set
 
+    /** For lights that follow the music: gets the bass while the helper asks for it. [aheadMs]: how much sound waits in front of the speaker. */
+    @Volatile var lights: Levels? = null
+    @Volatile var aheadMs = 500
+    private val beat = Beat { level, ms -> lights?.write(level, ms, SystemClock.uptimeMillis(), aheadMs) }
+
     override fun flush(sampleRateHz: Int, channelCount: Int, encoding: Int) {
         sampleRate = sampleRateHz; channels = maxOf(1, channelCount); this.encoding = encoding
+        lights?.clear()
     }
 
     override fun handleBuffer(buffer: ByteBuffer) {
         val b = buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN)
+        listen = lights?.wanted(SystemClock.uptimeMillis()) == true
         synchronized(ring) {
             when (encoding) {
                 C.ENCODING_PCM_FLOAT -> while (b.remaining() >= 4 * channels) {
@@ -48,7 +58,8 @@ object SpectrumTap : TeeAudioProcessor.AudioBufferSink {
         }
     }
 
-    private fun put(v: Float) { ring[write] = v; write = (write + 1) % ring.size }
+    private var listen = false
+    private fun put(v: Float) { ring[write] = v; write = (write + 1) % ring.size; if (listen) beat.feed(v, sampleRate) }
 
     /** The newest [WINDOW] samples, oldest first. */
     fun latest(out: FloatArray) = synchronized(ring) {

@@ -2,6 +2,19 @@
 
 Newest first. Versions follow [semantic versioning](https://semver.org).
 
+## 1.0.0, 28 December 2026
+
+The finished one. Two more apps, two faults fewer.
+
+| Kind | Change |
+|---|---|
+| New | Lights, for the five lights of the Hammer Pro U: nine looks or one of your own, following the picture, Music or the battery |
+| New | Shortcuts: nine jobs each for F1 and F2, in games too, and a night mode on the Fn switch |
+| New | The installer switches the helper behind those two on with `--helper` and off with `--no-helper` |
+| Changed | Printed Buttons gives F1 and F2 a name, so NX Redux Mobile can use them together with MENU |
+| Fixed | In Clock, B takes a paused timer back to zero. Before, it only did that while the timer was running |
+| Fixed | With an older beta in the same folder, the installer takes the newer file. Before, it took the beta |
+
 ## 1.0.0-beta.1, 28 December 2026
 
 The first one for everybody. All seven apps ran on my Hammer Pro U on 27 December 2026, after a longer time on a computer.

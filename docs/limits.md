@@ -2,8 +2,8 @@
 
 ## Limits
 
-1. It has had one day on one console. All seven apps opened and worked, but nobody has gone through every screen there. The details come from an emulator, which knows Android and doesn't know the speaker, the battery or your thumbs.
-2. The apps have no tests that run by themselves. Only the installer's button step has some. Every screen was opened and looked at, once or many times.
+1. It has had two days on one console. All nine apps opened and worked, but nobody has gone through every screen there. The details come from an emulator, which knows Android and doesn't know the speaker, the battery or your thumbs.
+2. Only the installer, Lights and Shortcuts have tests that run by themselves. In the other seven apps, every screen was opened and looked at, once or many times.
 3. Music plays MP3, FLAC, OGG, Opus, WAV, M4A and AAC. AIFF, WMA, APE and WavPack don't show up in the lists. Apple Lossless in an M4A file only plays if the console can decode it. If it can't, the song is skipped.
 4. There's no Spotify, no other streaming account and no video.
 5. Lyrics come from a public collection. For many songs it has none, and now and then it has the wrong ones.
@@ -14,8 +14,12 @@
 10. Reader can't open books with copy protection.
 11. Speed's walk mode and its cleanest numbers need a computer at home that runs the small server.
 12. NX Extras wants a wide screen. On an upright phone it turns itself sideways.
-13. The Hammer Pro U reports A as B and X as Y, and the other way round. NX Extras takes what it's told, as NX Redux Mobile does. The lower button, marked B, opens, and the right one, marked A, goes back. On the day of the test, an earlier build of the [printed buttons](printed-buttons.md) had put them right, so nobody has used the seven apps with swapped buttons for long.
+13. The Hammer Pro U reports A as B and X as Y, and the other way round. NX Extras takes what it's told, as NX Redux Mobile does. The lower button, marked B, opens, and the right one, marked A, goes back. On the day of the test, an earlier build of the [printed buttons](printed-buttons.md) had put them right, so nobody has used the apps with swapped buttons for long.
 14. In the pictures, the lists and menus of Music's NX look have smaller letters than on the Hammer Pro U, by about a quarter. The emulator had finer print than the console.
+15. Lights and Shortcuts are made for the Hammer Pro U. On other consoles Lights finds nothing to light, and Shortcuts needs two buttons that call themselves F1 and F2.
+16. Shortcuts can't press a button for you inside a game. Saving, loading and fast forward go through NX Redux Mobile's own shortcuts, with MENU held.
+17. On the Brick Pro, NX Redux's Fn switch also does contrast, saturation and exposure. Here it doesn't.
+18. The helper has to be switched on by hand or with the installer, and Android warns you about it. That's Android being careful, and it's right to be.
 
 ## Tested where
 
@@ -25,11 +29,13 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 
 | Feature | State | On what | Version and day |
 |---|---|---|---|
-| All seven apps, opened and used | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0 and its A, B, X and Y put right. The details are in the rows below | 1.0.0-beta.1, 27 December 2026 |
+| The first seven apps, opened and used | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0 and its A, B, X and Y put right. The details are in the rows below | 1.0.0-beta.1, 27 December 2026 |
 | The installer from a Mac | Tested | The Hammer Pro U, with NX Redux Mobile 0.8.1, and with the signed apps next to 0.9.0 | 1.0.0-beta.1, 27 and 28 December 2026 |
 | The installer from Linux | Not tested yet | | |
-| Updating, and the installer's options | Bench only | The emulator, next to NX Redux Mobile 0.8.1 | 1.0.0-beta.1, 23 December 2026 |
-| Music: folders, albums, playlists, three looks, bars, lyrics | Bench only | The emulator, with invented songs. Lyrics fetched for one real title | 1.0.0-beta.1, 23 December 2026 |
+| Updating from the beta | Tested | The Hammer Pro U, next to NX Redux Mobile 0.9.0. The settings I compared were the same before and after | 1.0.0, 28 December 2026 |
+| The installer's other options | Bench only | The emulator, next to NX Redux Mobile 0.8.1 | 1.0.0-beta.1, 23 December 2026 |
+| Music: folders, playing, pausing, the next song, the NX look with its bars | Tested | The Hammer Pro U, with invented songs in FLAC | 1.0.0-beta.1, 28 December 2026 |
+| Music: albums, playlists, the other two looks, lyrics | Bench only | The emulator, with invented songs. Lyrics fetched for one real title | 1.0.0-beta.1, 23 December 2026 |
 | Music: MP3, FLAC, OGG, Opus, WAV, M4A, AAC, and skipping broken files | Bench only | The emulator, one file of each | 1.0.0-beta.1, 23 December 2026 |
 | Music plays on behind another app | Bench only | The emulator, behind NX Redux Mobile | 1.0.0-beta.1, 23 December 2026 |
 | An hour of music behind a game | Not tested yet | | |
@@ -37,16 +43,31 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 | Radio: countries, stations, playing | Bench only | The emulator. The directory was the real one, the station an invented one | 1.0.0-beta.1, 23 December 2026 |
 | Podcasts: charts, subscribing, episodes, downloading | Bench only | The emulator. The charts were the real ones, the podcasts invented | 1.0.0-beta.1, 23 December 2026 |
 | Racing: next race, calendar, results, standings, tracks | Bench only | The emulator, with the real seasons 2026 and 1950 and an invented one | 1.0.0-beta.1, 23 December 2026 |
-| Weather: places, four pages | Bench only | The emulator, with real forecasts for three cities | 1.0.0-beta.1, 23 December 2026 |
+| Weather: its four pages | Tested | The Hammer Pro U, with a real forecast | 1.0.0-beta.1, 28 December 2026 |
 | Weather: a key for WeatherAPI.com, typed on a phone | Not tested yet | Somebody with a key has to try it | |
-| Clock, timer, stopwatch, its weather | Bench only | The emulator | 1.0.0-beta.1, 23 December 2026 |
-| Feeds: reading, adding, pictures | Bench only | The emulator, with the six real feeds it brings along and four invented ones | 1.0.0-beta.1, 23 December 2026 |
-| Reader: PDF, EPUB, CBZ, settings, remembering the page | Bench only | The emulator, with files made for the test | 1.0.0-beta.1, 23 December 2026 |
+| Clock, timer, stopwatch, its weather | Tested | The Hammer Pro U | 1.0.0-beta.1, 28 December 2026 |
+| Timer: B while it's paused | Bench only | The emulator | 1.0.0, 28 December 2026 |
+| Feeds: reading, pictures | Tested | The Hammer Pro U, with an invented newspaper | 1.0.0-beta.1, 28 December 2026 |
+| Feeds: adding, and the six it brings along | Bench only | The emulator | 1.0.0-beta.1, 23 December 2026 |
+| Reader: a short PDF, turning pages, zooming | Tested | The Hammer Pro U, with a file made for the test | 1.0.0-beta.1, 28 December 2026 |
+| Reader: EPUB, CBZ, settings, remembering the page | Bench only | The emulator, with files made for the test | 1.0.0-beta.1, 23 December 2026 |
 | Reader with a thick PDF | Not tested yet | | |
-| Speed: over the internet, home server, walk mode, history | Bench only | The emulator, which has no real Wi-Fi | 1.0.0-beta.1, 23 December 2026 |
+| Speed: over the internet | Tested | The Hammer Pro U, over Wi-Fi | 1.0.0-beta.1, 28 December 2026 |
+| Speed: home server, walk mode, history | Bench only | The emulator, which has no real Wi-Fi | 1.0.0-beta.1, 23 December 2026 |
+| Lights: the five lights and their colours, and TrimUI's own look coming back | Tested | The Hammer Pro U. The values before and after were the same | A trial build of 1.0.0, 28 December 2026 |
+| Lights: following the picture | Tested | The Hammer Pro U, behind a PlayStation 2 race | A trial build of 1.0.0, 28 December 2026 |
+| Lights: charging, low battery, screen off, your look after a restart | Tested | The Hammer Pro U, with pretended battery levels, and two restarts, one with the helper and one without | A trial build of 1.0.0, 28 December 2026 |
+| Lights: following Music | Bench only | The emulator, with a folder that stands in for the light driver | 1.0.0, 28 December 2026 |
+| Shortcuts: F1 and F2 pressed, held and pressed twice, Fn | Tested | The Hammer Pro U, with the lights, the next look and opening an app as their jobs. F1 and F2 once more in the finished version | A trial build of 1.0.0, and 1.0.0, 28 December 2026 |
+| Shortcuts: night mode, brighter and darker | Tested | The Hammer Pro U. Volume, brightness, warmth and lights were back where they had been afterwards | A trial build of 1.0.0, 28 December 2026 |
+| Shortcuts: the other jobs, and F1 and F2 together with another button | Bench only | The emulator with pretend buttons | 1.0.0, 28 December 2026 |
+| The helper behind a heavy game | Tested | The Hammer Pro U, with a PlayStation 2 race. As smooth as without, and the accelerator stayed down | A trial build of 1.0.0, 28 December 2026 |
+| Saving with MENU and F1, loading with MENU and F2 | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0 in a game, after a round in the emulator | 1.0.0, 28 December 2026 |
+| The installer's `--helper` | Tested | The Hammer Pro U. It stayed on while the printed buttons were updated | 1.0.0, 28 December 2026 |
+| The installer's `--no-helper` | Bench only | The emulator, next to another app's helper, which stayed on | 1.0.0, 28 December 2026 |
 | All 15 buttons | Tested | The Hammer Pro U, with the button check. All arrive | 1.0.0-beta.1, 27 December 2026 |
 | Printed buttons, switched on | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0: in an app, in TrimUI's settings, in one Game Boy game and in one PlayStation game. [More about it](printed-buttons.md#tested-where) | 1.0.0-beta.1, 28 December 2026 |
-| Printed buttons, switched off again | Bench only | The emulator, with NX Redux Mobile 0.9.0 | 1.0.0-beta.1, 27 December 2026 |
+| Printed buttons, switched off and on again | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0. The settings of the games were back to how they came, and then as before | 1.0.0, 28 December 2026 |
 | Building the app | Tested | macOS 27.3 with the libraries for Reader built before. The full download from nothing hasn't been run in one go | 1.0.0-beta.1, 23 December 2026 |
 | Any other console | Not tested yet | | |
 
@@ -58,8 +79,9 @@ These are the questions for the real Hammer Pro U, and what it has answered so f
 |---|---|
 | Does the installer get through? | Yes, from a Mac |
 | Do all 15 buttons arrive? | Yes. MENU is a button like the others. A and B are swapped, and so are X and Y |
-| Do the printed buttons go on and off with this installer? | On, yes, and they were right in an app, in TrimUI's settings and in two games. Off is Not tested yet |
-| Is the text the right size, in all seven apps? | Not tested yet |
+| Do the printed buttons go on and off with this installer? | Yes, both ways. On, they were right in an app, in TrimUI's settings and in two games |
+| Does a game notice the helper? | No. A PlayStation 2 race ran at 59.8 pictures a second with it and without it |
+| Is the text the right size, in all nine apps? | Not tested yet |
 | Does the music go on for an hour behind a game, and with the screen off? | Not tested yet |
 | Does it pause when the headphones come out? | Not tested yet |
 | Does Speed notice when the console changes to another access point, and does walk mode follow you around? | Not tested yet |

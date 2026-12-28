@@ -2,7 +2,8 @@
 # Installs or updates NX Extras on a TrimUI Brick Hammer Pro U, or any Android 11+ device, over USB.
 #
 #   tools/install.sh [--apk FILE] [--check-buttons] [--nx FILE] [--speed-server http://ADDRESS:8080]
-#                    [--printed-buttons | --factory-buttons] [--nx-home FOLDER] [--no-battery-exempt] [--serial ID]
+#                    [--helper | --no-helper] [--printed-buttons | --factory-buttons] [--nx-home FOLDER]
+#                    [--no-battery-exempt] [--serial ID]
 #
 # Before the first run, on the console: Settings > About > tap "Build number" seven times, then
 # Settings > System > Developer options > USB debugging on. Plug in USB-C and accept the question on its screen.
@@ -17,17 +18,20 @@
 #      skips it. To undo it later: adb shell dumpsys deviceidle whitelist -com.nxextras
 #   5. with --nx, installs or updates NX Redux Mobile from the file you give it
 #   6. with --speed-server, tells Speed where tools/speed-server.py is running
-#   7. with --printed-buttons, on a Hammer Pro U only: A, B, X and Y send what's printed on them, in every app.
+#   7. with --helper, switches on the helper behind Shortcuts and Lights, which Android calls an accessibility service,
+#      and lets it change the screen's brightness and Night Light. docs/privacy.md says what it sees and what it doesn't.
+#      --no-helper takes all of it back
+#   8. with --printed-buttons, on a Hammer Pro U only: A, B, X and Y send what's printed on them, in every app.
 #      docs/printed-buttons.md says what that changes. --factory-buttons takes all of it back. NX Redux Mobile's home
 #      folder is looked for on the card and inside the console; --nx-home names another one
-#   8. with --check-buttons, opens a button test on the console and lists what each button sends
+#   9. with --check-buttons, opens a button test on the console and lists what each button sends
 set -u
 PKG=com.nxextras
 NXPKG=com.nxredux.mobile
 BTNPKG=com.nxextras.printedbuttons
 CONFIRM=persist.vendor.trimui.system.input_confirm_key
 HERE="$(cd "$(dirname "$0")" && pwd)"
-APK=""; SERIAL=""; SPEED=""; EXEMPT=1; NXAPK=""; CHECK=0; BUTTONS=""; NXHOME=""
+APK=""; SERIAL=""; SPEED=""; EXEMPT=1; NXAPK=""; CHECK=0; BUTTONS=""; NXHOME=""; HELPER=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -37,6 +41,8 @@ while [ $# -gt 0 ]; do
     --nx) NXAPK="${2:-}"; shift 2;;
     --no-battery-exempt) EXEMPT=0; shift;;
     --check-buttons) CHECK=1; shift;;
+    --helper) HELPER=on; shift;;
+    --no-helper) HELPER=off; shift;;
     --printed-buttons) BUTTONS=printed; shift;;
     --factory-buttons) BUTTONS=factory; shift;;
     --nx-home) NXHOME="${2:-}"; shift 2;;
@@ -60,9 +66,13 @@ if [ -z "$ADB" ] || [ ! -x "$ADB" ]; then
   exit 1
 fi
 
-if [ -z "$APK" ]; then
-  APK="$(ls "$HERE"/NX-Extras-*.apk ./NX-Extras-*.apk 2>/dev/null | sort -V | tail -1)"
-fi
+# The newest of these files. A beta is older than the version it leads to, and sort alone sees it the other way round.
+# So here a beta's number goes on with a 0, and the number of a finished version with a 1.
+newest() {
+  ls "$@" 2>/dev/null | awk -F/ '{ v = $NF; sub(/^[^0-9]*/, "", v); sub(/\.apk$/, "", v)
+    if (!sub(/-[a-z]+\.?/, ".0.", v)) v = v ".1"; print v "\t" $0 }' | sort -V | tail -1 | cut -f2-
+}
+if [ -z "$APK" ]; then APK="$(newest "$HERE"/NX-Extras-*.apk ./NX-Extras-*.apk)"; fi
 if [ -z "$APK" ]; then
   APK="$(ls "$HERE"/../app/build/outputs/apk/release/app-release.apk "$HERE"/../app/build/outputs/apk/debug/app-debug.apk 2>/dev/null | head -1)"
 fi
@@ -70,7 +80,7 @@ if [ -z "$APK" ] || [ ! -f "$APK" ]; then echo "No app to install. Give it one w
 if [ -n "$NXAPK" ] && [ ! -f "$NXAPK" ]; then echo "There is no file $NXAPK"; exit 1; fi
 BTNAPK=""
 if [ "$BUTTONS" = printed ]; then
-  BTNAPK="$(ls "$HERE"/Printed-Buttons-*.apk ./Printed-Buttons-*.apk 2>/dev/null | sort -V | tail -1)"
+  BTNAPK="$(newest "$HERE"/Printed-Buttons-*.apk ./Printed-Buttons-*.apk)"
   if [ -z "$BTNAPK" ]; then echo "--printed-buttons needs Printed-Buttons-*.apk from the releases page, next to this script"; exit 1; fi
 fi
 
@@ -132,6 +142,26 @@ say "Location, for Speed"
 if A shell cmd location is-location-enabled 2>/dev/null | grep -q true; then ok "Location is on, so Speed can show which access point the console is on"
 else echo "   --  Location is off. Speed still measures, but it can't show which access point the console is on."; fi
 
+# Android keeps the accessibility services that are on in one list. Somebody else's can be in it too, so only our own
+# name goes in or comes out.
+SERVICE=$PKG/com.nxextras.keys.HelperService
+services() { A shell settings get secure enabled_accessibility_services | tr -d '\r' | tr ':' '\n' | grep -v -x -e null -e ''; }
+others() { services | grep -v -x -e "$SERVICE" -e "$PKG/.keys.HelperService" | paste -s -d: -; }
+helper_is_on() { [ "$(services | paste -s -d: -)" != "$(others)" ]; }
+helper_runs() { A shell ps -A -o NAME | tr -d '\r' | grep -q -x "$PKG:helper"; }
+set_services() {
+  A shell "settings put secure enabled_accessibility_services '$1'"
+  if [ -n "$1" ]; then A shell "settings put secure accessibility_enabled 1"; else A shell "settings put secure accessibility_enabled 0"; fi
+}
+# Android also takes a stopped app's name off that list, a moment later. If the helper was on, it goes back on.
+stop_app() {
+  WAS=""; helper_is_on && WAS="$(services | paste -s -d: -)"
+  A shell am force-stop $PKG
+  [ -n "$WAS" ] || return 0
+  for i in 1 2 3 4 5; do helper_is_on || break; sleep 1; done
+  helper_is_on || set_services "$WAS"
+}
+
 if [ -n "$SPEED" ]; then
   say "Speed's home server"
   D=/sdcard/Android/data/$PKG/files/Speed
@@ -145,8 +175,31 @@ if [ -n "$SPEED" ]; then
   TMP="$(mktemp)"; printf 'server=%s\n' "$SPEED" > "$TMP"
   if A shell "[ -d $D ]" && A push "$TMP" "$D/speed.txt" >/dev/null 2>&1; then ok "speed.txt: server=$SPEED"; else bad "Could not write $D/speed.txt"; fi
   rm -f "$TMP"
-  A shell am force-stop $PKG    # Speed reads the file when it starts
+  stop_app    # Speed reads the file when it starts
 fi
+
+helper_on() {
+  A shell pm grant $PKG android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1
+  A shell appops set $PKG WRITE_SETTINGS allow
+  REST="$(others)"; set_services "${REST:+$REST:}$SERVICE"
+  for i in 1 2 3 4 5 6; do helper_runs && break; sleep 1; done
+  if helper_runs; then ok "The helper is on: Shortcuts work everywhere, and Lights can follow the battery, the picture and Music"
+  else bad "The helper did not start. On the console it's under Settings > Accessibility > NX Extras helper."; fi
+  if A shell dumpsys package $PKG | grep -q "android.permission.WRITE_SECURE_SETTINGS: granted=true"; then ok "It may make the screen warmer, and the pages can switch it on and off"
+  else bad "Night Light and the switch on the pages were not allowed"; fi
+  if A shell appops get $PKG WRITE_SETTINGS | grep -q allow; then ok "It may change the screen's brightness"; else bad "The screen's brightness was not allowed"; fi
+}
+helper_off() {
+  if helper_is_on; then
+    set_services "$(others)"
+    sleep 2    # it puts back what Fn changed before it goes
+    ok "The helper is off"
+  else ok "The helper wasn't on"; fi
+  A shell pm revoke $PKG android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1
+  A shell appops set $PKG WRITE_SETTINGS default
+  ok "Its two permissions are gone too"
+}
+if [ -n "$HELPER" ]; then say "Helper, for Shortcuts and Lights"; if [ "$HELPER" = on ]; then helper_on; else helper_off; fi; fi
 
 buttons_say() {   # the letter that arrives when the button marked A is pressed, or nothing after a minute
   A logcat -c
@@ -156,7 +209,7 @@ buttons_say() {   # the letter that arrives when the button marked A is pressed,
     if [ -n "$L" ]; then echo "$L"; break; fi
     sleep 1
   done
-  A shell am force-stop $PKG
+  stop_app
 }
 
 # The part that runs on the console. The letters above are right for the consoles NX Redux Mobile plays by letter. The
@@ -232,8 +285,14 @@ if [ -n "$BUTTONS" ]; then
   if [ "$MODEL" != TG4070 ]; then
     bad "This is for the TrimUI Brick Hammer Pro U only. Nothing was changed."
   elif [ "$BUTTONS" = printed ]; then
-    OUT="$(A install -r "$BTNAPK" 2>&1)"
-    if ! echo "$OUT" | grep -q Success; then echo "$OUT"; bad "$(basename "$BTNAPK") did not install. Nothing was changed."
+    # Android reads a key map when its app is new. After an update the old map stays in force until the next restart, so
+    # an older Printed Buttons goes first. It has no settings to lose.
+    OLDER=""; if A shell pm path $BTNPKG >/dev/null 2>&1; then OLDER=1; A uninstall $BTNPKG >/dev/null 2>&1; fi
+    OUT="$(A install "$BTNAPK" 2>&1)"
+    if ! echo "$OUT" | grep -q Success; then
+      echo "$OUT"
+      if [ -z "$OLDER" ]; then bad "$(basename "$BTNAPK") did not install. Nothing was changed."
+      else bad "$(basename "$BTNAPK") did not install, so the buttons go back to how they came."; factory; fi
     else
       ok "installed $(basename "$BTNAPK")"
       echo "   On the console: press the button marked A once. It waits a minute."
@@ -258,9 +317,10 @@ fi
 say "Done. NX Extras $(A shell dumpsys package $PKG | sed -n 's/.*versionName=//p' | head -1 | tr -d '\r')"
 cat <<'TXT'
    In NX Redux Mobile: Tools > All Apps. On each of these, press Menu, then Add to Tools (or Pin to Home):
-     Music, Reader, Weather, Feeds, Clock, Racing, Speed
+     Music, Reader, Weather, Feeds, Clock, Racing, Speed, Lights, Shortcuts
    The look of the music player is under Music > Settings > Player style.
 TXT
+helper_is_on || echo "   Shortcuts, and most of Lights, need the helper. Switch it on there, or run this again with --helper."
 
 if [ "$CHECK" = 1 ]; then
   say "Button check"
