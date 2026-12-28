@@ -42,7 +42,8 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 | Music: MP3, FLAC, OGG, Opus, WAV, M4A, AAC, and skipping broken files | Bench only | The emulator, one file of each | 1.0.0-beta.1, 23 December 2026 |
 | Music: the page with the looks | Tested | The Hammer Pro U | 1.0.1, and 1.1.0 with the fourth look, 28 December 2026 |
 | Music, the Boombrick look: the library, playing, the quick menu, the settings, the themes, lyrics, the queue, the equaliser, the sleep timer | Tested | The Hammer Pro U, with my own music | 1.1.0, 28 December 2026 |
-| Music, the Boombrick look: its other pages, drawn and missing covers, sweeping | Bench only | The emulator, with invented songs, two real stations and no connection for a while | 1.1.0, 28 December 2026 |
+| Music, the Boombrick look: missing covers | Tested | The Hammer Pro U. It has found one cover so far, while MusicBrainz was busy | 1.1.0, 28 December 2026 |
+| Music, the Boombrick look: its other pages, drawn covers, sweeping | Bench only | The emulator, with invented songs, two real stations and no connection for a while | 1.1.0, 28 December 2026 |
 | Music, the Boombrick look: evening out songs that are too loud or too quiet | Bench only | Measured on a computer | 1.1.0, 28 December 2026 |
 | Music, the Boombrick look: the buttons on Bluetooth headphones | Not tested yet | | |
 | Music plays on behind a game | Tested | The Hammer Pro U, with FLAC files behind a PlayStation 2 race, and the same race without them. I couldn't feel a difference, and the game drew as many new pictures with the music as without | 1.0.0, 28 December 2026 |

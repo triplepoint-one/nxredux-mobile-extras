@@ -64,7 +64,7 @@ Left out on purpose: Spotify and YouTube. Podcasts, playlists and folders live i
 | Try them on before you buy. | Every episode on the card, and how far you got. |
 | ![Two podcasts, The Spare Screw and Warranty Void, each with a mark for one new episode](media/07-podcasts.png) | ![The radio plays the station Radio Workbench and shows the name of the song](media/08-radio.png) |
 
-Tested on my Hammer: folders, playing, pausing, the NX look, the page with the looks, the radio, podcasts with their list of downloads, the pause when the headphones come out, and playing on behind a PlayStation 2 race, for an hour behind a game and with the screen off. In the Boombrick look: the library, playing, the quick menu, the settings, the themes, the lyrics, the queue, the equaliser and the sleep timer. Its sweeping and missing covers are Bench only, checked on a computer, and so is the rest.
+Tested on my Hammer: folders, playing, pausing, the NX look, the page with the looks, the radio, podcasts with their list of downloads, the pause when the headphones come out, and playing on behind a PlayStation 2 race, for an hour behind a game and with the screen off. In the Boombrick look: the library, playing, the quick menu, the settings, the themes, the lyrics, the queue, the equaliser, the sleep timer and missing covers, which has found one so far. Its sweeping is Bench only, checked on a computer, and so is the rest.
 
 ## Racing
 
