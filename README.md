@@ -8,11 +8,11 @@
 I have two handhelds. One runs Linux and has a drawer full of lovely little apps: a music player, a clock made of dots, the weather. The other runs Android and can have every app in the world, except those. I missed them. So I carried them over, one by one, and now both feel like mine when I press power.
 
 > [!IMPORTANT]
-> All nine apps run on my Hammer Pro U, but they've only just moved in. Music has been through a PS2 race and hasn't sat through a whole hour of one, or had its headphones pulled out. [What I tried, and what I didn't](docs/limits.md)
+> All nine apps run on my Hammer Pro U, but they've only just moved in. Music has sat through a PS2 race, a whole hour of gaming and a pulled headphone cable. A few quieter corners have only been tried on a computer. [What I tried, and what I didn't](docs/limits.md)
 
 | Version | Runs on | Needs | Licence | State |
 |---|---|---|---|---|
-| 1.0.1, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
+| 1.1.0, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
 
 https://github.com/user-attachments/assets/570b9931-10bc-4e9c-97ca-844b4c6ab323
 
@@ -30,8 +30,8 @@ Nine apps, one install, no fingerprints on the screen. Every name leads to the l
 
 | | |
 |---|---|
-| ![Pressing F1 opens its page. A press gets Lights on or off, holding it gets Play or pause, and pressing it twice gets Next look](docs/media/17-three-jobs-for-f1.gif) | ![The same song on a turning cassette, on a black screen with lyrics and rainbow bars, and on a small green screen with a progress bar](docs/media/02-one-song-three-looks.gif) |
-| **[Shortcuts](docs/features.md#shortcuts)**. F1 and F2 finally have a job. Up to nine each. | **[Music](docs/features.md#music)**. Same song, three outfits, and it doesn't stop to change. |
+| ![Pressing F1 opens its page. A press gets Lights on or off, holding it gets Play or pause, and pressing it twice gets Next look](docs/media/17-three-jobs-for-f1.gif) | <picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/20-player-styles.png"><img src="docs/media/02-one-song-four-looks.webp" alt="The same song in four looks: on Boombrick's smoky page and in its lyrics, on a turning cassette, on a black screen with rainbow bars, and on a slate screen with a progress bar"></picture> |
+| **[Shortcuts](docs/features.md#shortcuts)**. F1 and F2 finally have a job. Up to nine each. | **[Music](docs/features.md#music)**. Same song, four outfits, and it doesn't stop to change. |
 | ![The racing app goes from the countdown to the next race through the calendar, a track, a result and the standings to one driver](docs/media/03-race-weekend.gif) | ![The speed test counts Mbit/s while dots fill a graph, white for download and blue for upload](docs/media/05-speed-second-by-second.gif) |
 | **[Racing](docs/features.md#racing)**. The season is invented, the tracks are real. The app gets you the real one. | **[Speed](docs/features.md#speed)**. For blaming the Wi-Fi with evidence. |
 | ![The weather app shows Reykjavik now, for three days and by the hour, then sunrise and sunset there, in Lisbon and in Wellington](docs/media/04-weather-in-three-places.gif) | ![The feed reader opens an invented newspaper, then an article about a man who found his 10 mm socket](docs/media/06-feeds-one-article.gif) |
@@ -45,7 +45,7 @@ Nine apps, one install, no fingerprints on the screen. Every name leads to the l
 
 **A job for F1 and F2.** Press them, hold them, press them twice, or press them with another button. Skip a song, open an app, take a screenshot, kill the lights, all without leaving the game. The Fn switch does nights: quieter, darker, warmer, and back to normal when you flip it again.
 
-**One song, three players.** There's the NX one, there's a little one with big letters that you may remember from 2005, and there's a cassette with the album cover on its label. Switch in the middle of a song and the song just carries on.
+**One song, four players.** There's the NX one, there's a little one with big letters that you may remember from 2005, and there's a cassette with the album cover on its label. The fourth is Boombrick, with big covers, words that light up as they're sung, an equaliser and eight colour themes. Switch in the middle of a song and the song just carries on.
 
 **The music stays when you leave.** It plays on behind other apps, and behind a game. Lyrics, internet radio and podcasts live in there as well.
 
@@ -82,7 +82,7 @@ The Brick Pro had the opposite problem. It had all the toys, and some of them wo
 You need a computer for this part, and only once. A Mac or a Linux one, a USB cable that carries data, and [Android's platform tools](https://developer.android.com/tools/releases/platform-tools), the little kit that lets the two talk to each other.
 
 1. On the console, open Settings, About and tap "Build number" seven times. Yes, really. Then switch on USB debugging under System, Developer options.
-2. Download `NX-Extras-1.0.1.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases). Put both in one folder.
+2. Download `NX-Extras-1.1.0.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases). Put both in one folder.
 3. Plug in the cable, run `bash install.sh` in that folder, and say yes when the console asks.
 4. In NX Redux Mobile, open Tools and All Apps. Press Menu on each of the nine, then Add to Tools.
 5. Put some songs into a folder called `Music` on the card, and open Music.
@@ -106,7 +106,7 @@ Playing something heavy? [These settings](docs/heavy-games.md) got two PS2 racin
 
 ## The numbers
 
-Nine apps in one 67 MB download. 77 seasons of racing, seven kinds of music file, 18 shortcuts on two buttons, and no account anywhere. How each of those was counted, along with a few drier ones, is [over here](docs/how-it-works.md#the-numbers).
+Nine apps in one 68 MB download. 77 seasons of racing, seven kinds of music file, 18 shortcuts on two buttons, and no account anywhere. How each of those was counted, along with a few drier ones, is [over here](docs/how-it-works.md#the-numbers).
 
 ## What it can't do
 
@@ -150,6 +150,7 @@ I carried the boxes. These people made what's in them. If you like an app in her
 | [LoveRetro](https://github.com/LoveRetro) and everybody behind [NextUI](https://github.com/LoveRetro/NextUI) | Where it all began, and the home of most of the apps in here |
 | Werewolf Camp ([@tyrannotorus](https://github.com/tyrannotorus)), [Rockbox](https://www.rockbox.org), and Monica G. for the theme [1ST_GEN_REMIX](https://themes.rockbox.org/index.php?themeid=3958) | [Trimpod Classic](https://github.com/tyrannotorus/c-trimui-trimpod-classic-pak), the Classic look of Music |
 | Charlex ([@CharlexH](https://github.com/CharlexH)) | [SideB](https://github.com/CharlexH/SideB), the cassette |
+| [@ujjwal313](https://github.com/ujjwal313) | [Boombrick](https://github.com/ujjwal313/boombrick), the music player I use on my Brick Pro and missed on the Hammer. It's the fourth look of Music |
 | [@Lin0u0](https://github.com/Lin0u0) | [RaceSlate](https://github.com/Lin0u0/nextui-raceslate-pak) and [NothingClock](https://github.com/Lin0u0/NextUI-NothingClock-Pak), which became Racing and Clock |
 | Eric Reinsmidt ([@ericreinsmidt](https://github.com/ericreinsmidt)) | [Nimbus](https://github.com/ericreinsmidt/nextui-nimbus) and [NextFeed](https://github.com/ericreinsmidt/nextui-rss-reader), which became Weather and Feeds |
 | [@evolver79](https://github.com/evolver79) | [Speed](https://github.com/evolver79/nextui-speed-pak), and the way it judges Wi-Fi |

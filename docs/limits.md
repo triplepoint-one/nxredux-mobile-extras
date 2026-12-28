@@ -5,7 +5,7 @@
 1. It has had two days on one console. All nine apps opened and worked, but nobody has gone through every screen there. The details come from an emulator, which knows Android and doesn't know the speaker, the battery or your thumbs.
 2. The installer, Lights, Shortcuts and a few parts of Music have tests that run by themselves. Everywhere else, every screen was opened and looked at, once or many times.
 3. Music plays MP3, FLAC, OGG, Opus, WAV, M4A and AAC. AIFF, WMA, APE and WavPack don't show up in the lists. Apple Lossless in an M4A file only plays if the console can decode it. If it can't, the song is skipped.
-4. There's no Spotify, no other streaming account and no video.
+4. There's no Spotify, no YouTube, no other streaming account and no video.
 5. Lyrics come from a public collection. For many songs it has none, and now and then it has the wrong ones.
 6. Racing has no live timing. Results show up when the archive has them, so don't cancel the evening news. The forecast reaches 16 days ahead. One old track has no drawing: Casablanca, 1958. Sorry, Casablanca.
 7. Weather's sun and moon are calculated or forecast for the place, and the hours are written the American way, 03:30 PM.
@@ -20,6 +20,7 @@
 16. Shortcuts can't press a button for you inside a game. Saving, loading and fast forward go through NX Redux Mobile's own shortcuts, with MENU held.
 17. On the Brick Pro, NX Redux's Fn switch also does contrast, saturation and exposure. Here it doesn't.
 18. The helper has to be switched on by hand or with the installer, and Android warns you about it. That's Android being careful, and it's right to be.
+19. The wait for the memory card after a restart needs the helper too. It stops after 20 seconds, in case the card never comes.
 
 ## Tested where
 
@@ -34,15 +35,21 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 | The installer from Linux | Not tested yet | | |
 | Updating from the beta | Tested | The Hammer Pro U, next to NX Redux Mobile 0.9.0. The settings I compared were the same before and after | 1.0.0, 28 December 2026 |
 | Updating from 1.0.0 | Tested | The Hammer Pro U. It took ten seconds, and the helper and the downloaded episodes were still there | 1.0.1, 28 December 2026 |
+| Updating from 1.0.1 | Tested | The Hammer Pro U. The helper and the permissions were still there | 1.1.0, 28 December 2026 |
 | The installer's other options | Bench only | The emulator, next to NX Redux Mobile 0.8.1 | 1.0.0-beta.1, 23 December 2026 |
 | Music: folders, playing, pausing, the next song, the NX look with its bars | Tested | The Hammer Pro U, with invented songs in FLAC | 1.0.0-beta.1, 28 December 2026 |
-| Music: albums, playlists, the other two looks, lyrics | Bench only | The emulator, with invented songs. Lyrics fetched for one real title | 1.0.0-beta.1, 23 December 2026 |
+| Music: albums, playlists, the Classic and the Cassette look, lyrics | Bench only | The emulator, with invented songs. Lyrics fetched for one real title | 1.0.0-beta.1, 23 December 2026 |
 | Music: MP3, FLAC, OGG, Opus, WAV, M4A, AAC, and skipping broken files | Bench only | The emulator, one file of each | 1.0.0-beta.1, 23 December 2026 |
-| Music: the page with the three looks | Tested | The Hammer Pro U | 1.0.1, 28 December 2026 |
+| Music: the page with the looks | Tested | The Hammer Pro U | 1.0.1, and 1.1.0 with the fourth look, 28 December 2026 |
+| Music, the Boombrick look: the library, playing, the quick menu, the settings, the themes, lyrics, the equaliser, the sleep timer | Tested | The Hammer Pro U, with my own music | 1.1.0, 28 December 2026 |
+| Music, the Boombrick look: its other pages, drawn and missing covers, the queue, sweeping | Bench only | The emulator, with invented songs, two real stations and no connection for a while | 1.1.0, 28 December 2026 |
+| Music, the Boombrick look: evening out songs that are too loud or too quiet | Bench only | Measured on a computer | 1.1.0, 28 December 2026 |
+| Music, the Boombrick look: the buttons on Bluetooth headphones | Not tested yet | | |
 | Music plays on behind a game | Tested | The Hammer Pro U, with FLAC files behind a PlayStation 2 race, and the same race without them. I couldn't feel a difference, and the game drew as many new pictures with the music as without | 1.0.0, 28 December 2026 |
 | Music, and lights that follow something, with less work for the processor | Bench only | The emulator, against 1.0.0 | 1.0.1, 28 December 2026 |
-| An hour of music behind a game | Not tested yet | | |
-| Music pauses when the headphones come out | Not tested yet | | |
+| An hour of music behind a game | Tested | The Hammer Pro U | 28 December 2026 |
+| Music with the screen off | Tested | The Hammer Pro U | 28 December 2026 |
+| Music pauses when the headphones come out | Tested | The Hammer Pro U, with a cable pulled out | 28 December 2026 |
 | Radio: finding a station and playing it | Tested | The Hammer Pro U | 1.0.0, 28 December 2026 |
 | Podcasts: downloading two episodes, and playing them from the page of their show | Tested | The Hammer Pro U | 1.0.0, 28 December 2026 |
 | Podcasts: Downloads, with playing, carrying on and deleting | Tested | The Hammer Pro U | 1.0.1, 28 December 2026 |
@@ -69,6 +76,8 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 | Shortcuts: night mode, brighter and darker | Tested | The Hammer Pro U. Volume, brightness, warmth and lights were back where they had been afterwards | A trial build of 1.0.0, 28 December 2026 |
 | Shortcuts: the other jobs, and F1 and F2 together with another button | Bench only | The emulator with pretend buttons | 1.0.0, 28 December 2026 |
 | The helper behind a heavy game | Tested | The Hammer Pro U, with a PlayStation 2 race. As smooth as without, and the accelerator stayed down | A trial build of 1.0.0, 28 December 2026 |
+| The library after a restart: waiting for the memory card | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0. It was all there after five restarts out of five | 1.1.0, 28 December 2026 |
+| The library after a restart: a slow card, and B to go on without it | Bench only | The emulator, with NX Redux Mobile 0.9.0 and a pretend card | 1.1.0, 28 December 2026 |
 | Saving with MENU and F1, loading with MENU and F2 | Tested | The Hammer Pro U, with NX Redux Mobile 0.9.0 in a game, after a round in the emulator | 1.0.0, 28 December 2026 |
 | The installer's `--helper` | Tested | The Hammer Pro U. It stayed on while the printed buttons were updated | 1.0.0, 28 December 2026 |
 | The installer's `--no-helper` | Bench only | The emulator, next to another app's helper, which stayed on | 1.0.0, 28 December 2026 |
@@ -89,8 +98,8 @@ These are the questions for the real Hammer Pro U, and what it has answered so f
 | Do the printed buttons go on and off with this installer? | Yes, both ways. On, they were right in an app, in TrimUI's settings and in two games |
 | Does a game notice the helper? | No. A PlayStation 2 race ran at 59.8 pictures a second with it and without it |
 | Is the text the right size, in all nine apps? | Yes, it's easy to read everywhere |
-| Does the music go on behind a game? | Yes, behind a PlayStation 2 race. A whole hour of that, and music with the screen off, are Not tested yet |
-| Does it pause when the headphones come out? | Not tested yet |
+| Does the music go on behind a game? | Yes, behind a PlayStation 2 race, for a whole hour behind a game, and with the screen off |
+| Does it pause when the headphones come out? | Yes |
 | Does Speed notice when the console changes to another access point, and does walk mode follow you around? | Not tested yet |
 | How much battery does an hour of music take? | Not tested yet. A mix of music, a PlayStation 2 race, radio and podcasts took it from 100 to 93 percent in 41 minutes |
 | Does Reader open a thick PDF without a break for coffee? | Yes. It works fine |

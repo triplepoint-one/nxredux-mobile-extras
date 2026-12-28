@@ -10,17 +10,31 @@ import org.json.JSONArray
 import java.io.File
 import java.net.URLEncoder
 
-/** One saved station: stations.txt's `Name|URL|Genre|Slogan`. */
-data class Station(val name: String, val url: String, val genre: String = "", val slogan: String = "")
+/** One saved station: stations.txt's `Name|URL|Genre|Slogan`, and `|Country|Logo|ID` after it where the Boombrick look knows them. */
+data class Station(val name: String, val url: String, val genre: String = "", val slogan: String = "",
+                   val country: String = "", val logo: String = "", val id: String = "") {
+    fun line(): String {
+        val more = listOf(country, logo.takeIf { '|' !in it }.orEmpty(), id)
+        return (listOf(name, url, genre, slogan) + if (more.all { it.isEmpty() }) emptyList() else more).joinToString("|")
+    }
+
+    companion object {
+        fun read(line: String): Station? {
+            val p = line.trimEnd('\r').split('|')
+            if (p.size < 2 || p[0].isBlank() || p[1].isBlank()) return null
+            fun at(i: Int) = p.getOrElse(i) { "" }
+            return Station(p[0], p[1].trim(), if (at(2).equals("unknown", true)) "" else at(2), at(3), at(4), at(5), at(6))
+        }
+    }
+}
 data class Country(val code: String, val name: String)
 
 /**
  * NX Redux's Online Radio stations (radio.c, radio_catalog.c): an empty list until the user saves some,
- * stations.txt (re-read when it changes on the card), up to 32 stations, and the radio-browser.info catalogue by
+ * stations.txt (re-read when it changes on the card), and the radio-browser.info catalogue by
  * country with the home country first.
  */
 object Radio {
-    const val MAX = 32
     private const val RB = "https://all.api.radio-browser.info"
     const val UA = "NXExtras/1.0"
 
@@ -57,13 +71,7 @@ object Radio {
     private fun load() {
         val f = file
         if (!f.exists()) return
-        val out = ArrayList<Station>()
-        f.readLines().forEach { line ->
-            if (out.size >= MAX) return@forEach
-            val p = line.trimEnd('\r').split('|')
-            if (p.size >= 2 && p[0].isNotBlank() && p[1].isNotBlank())
-                out += Station(p[0], p[1].trim(), clean(p.getOrElse(2) { "" }), p.getOrElse(3) { "" })
-        }
+        val out = f.readLines().mapNotNull(Station::read)
         stations.clear(); stations += out
         note()
         if (out.isNotEmpty()) userStations = true
@@ -73,17 +81,14 @@ object Radio {
 
     private fun save() {
         dir.mkdirs()
-        file.writeText(stations.joinToString("") { "${it.name}|${it.url}|${it.genre}|${it.slogan}\n" })
+        file.writeText(stations.joinToString("") { it.line() + "\n" })
         note()
         if (stations.isNotEmpty()) userStations = true
     }
 
     fun exists(url: String) = stations.any { it.url == url }
-    /** Radio_addStation + save; false when 32 are saved already. */
-    fun add(s: Station): Boolean {
-        if (stations.size >= MAX) return false
-        stations += s.copy(genre = clean(s.genre)); save(); return true
-    }
+    /** Radio_addStation + save. NX Redux stops at 32, this one doesn't. */
+    fun add(s: Station) { stations += s.copy(genre = clean(s.genre)); save() }
     fun removeAt(i: Int) { if (i in stations.indices) { stations.removeAt(i); save() } }
     fun removeByUrl(url: String) { val i = stations.indexOfFirst { it.url == url }; if (i >= 0) removeAt(i) }
 

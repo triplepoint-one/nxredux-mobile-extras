@@ -9,7 +9,6 @@ import java.io.File
 /** One audio file as MediaStore knows it, plus what the players show (format, bitrate). */
 data class Track(
     val id: Long,
-    val uri: Uri,
     val path: String,
     val title: String,
     val artist: String,
@@ -23,7 +22,11 @@ data class Track(
     val sizeBytes: Long,
     val mime: String,
     val bitrate: Int,          // bits per second; 0 if unknown
+    val genre: String = "",    // as tagged: one, or several with ";" between them
+    val added: Long = 0,       // when Android first saw the file, in seconds
+    val changed: Long = 0,     // when the file was last written, in seconds
 ) {
+    val uri: Uri get() = ContentUris.withAppendedId(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL), id)
     val file: String get() = path.substringAfterLast('/')
     val dir: String get() = path.substringBeforeLast('/', "")
     val ext: String get() = file.substringAfterLast('.', "").lowercase()
@@ -70,6 +73,8 @@ class Library(val tracks: List<Track>) {
 
     companion object {
         const val UNKNOWN_ARTIST = "Unknown Artist"
+        /** What a tag says. Some taggers leave blanks around it, which sort and line up badly. */
+        internal fun said(tag: String?): String = tag.orEmpty().trim().takeIf { it != "<unknown>" }.orEmpty()
         /** What the player can open. AIFF, WMA, WavPack and APE stay off the lists, because Media3 can't read them. */
         private val AUDIO_EXT = setOf("mp3", "flac", "ogg", "oga", "opus", "wav", "m4a", "m4b", "aac", "mp4")
 
@@ -104,7 +109,8 @@ class Library(val tracks: List<Track>) {
                 MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.ALBUM_ID,
                 MediaStore.Audio.Media.ALBUM_ARTIST, MediaStore.Audio.Media.TRACK, MediaStore.Audio.Media.YEAR,
                 MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.SIZE, MediaStore.Audio.Media.MIME_TYPE,
-                MediaStore.Audio.Media.BITRATE, MediaStore.Audio.Media.DISC_NUMBER,
+                MediaStore.Audio.Media.BITRATE, MediaStore.Audio.Media.DISC_NUMBER, MediaStore.Audio.Media.GENRE,
+                MediaStore.Audio.Media.DATE_ADDED, MediaStore.Audio.Media.DATE_MODIFIED,
             )
             val uri = MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
             // Downloaded podcast episodes live in the card's Podcasts folder and only show under Podcasts, as in NX.
@@ -117,14 +123,15 @@ class Library(val tracks: List<Track>) {
                     val id = c.getLong(0)
                     val rawTrack = c.getInt(7)
                     out += Track(
-                        id = id, uri = ContentUris.withAppendedId(uri, id), path = path,
-                        title = c.getString(2)?.takeIf { it.isNotBlank() } ?: File(path).nameWithoutExtension,
-                        artist = c.getString(3)?.takeIf { it.isNotBlank() && it != "<unknown>" } ?: UNKNOWN_ARTIST,
-                        album = c.getString(4) ?: "", albumId = c.getLong(5), albumArtist = c.getString(6) ?: "",
+                        id = id, path = path,
+                        title = said(c.getString(2)).ifEmpty { File(path).nameWithoutExtension },
+                        artist = said(c.getString(3)).ifEmpty { UNKNOWN_ARTIST },
+                        album = said(c.getString(4)), albumId = c.getLong(5), albumArtist = said(c.getString(6)),
                         trackNo = if (rawTrack >= 1000) rawTrack % 1000 else rawTrack, year = c.getInt(8),
                         durationMs = c.getLong(9), sizeBytes = c.getLong(10), mime = c.getString(11) ?: "",
                         bitrate = c.getInt(12),
                         discNo = c.getString(13)?.substringBefore('/')?.toIntOrNull() ?: (if (rawTrack >= 1000) rawTrack / 1000 else 0),
+                        genre = c.getString(14) ?: "", added = c.getLong(15), changed = c.getLong(16),
                     )
                 }
             }

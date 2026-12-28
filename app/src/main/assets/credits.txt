@@ -1,4 +1,4 @@
-NX Extras 1.0.1
+NX Extras 1.1.0
 
 Made by Rohan Vimal at Triple Point.
 Free software under the GNU General Public License, version 3. Reader is under the GNU Affero General Public License, version 3. No warranty of any kind.
@@ -11,6 +11,7 @@ Music, the NX look: NX Redux, whose player it follows screen by screen, and its 
 Music, the Classic look: Trimpod Classic by Werewolf Camp (tyrannotorus), on top of Rockbox. GPL-2.0 or later
 Theme pictures of the Classic look: Monica G. CC BY-SA 3.0
 Music, the Cassette look: SideB by CharlexH. Apache-2.0
+Music, the Boombrick look: Boombrick by ujjwal313, page by page. The colour themes are ours. GPL-3.0
 Reader: SDLReader by Kevin Vranken (Helaas). AGPL-3.0
 Weather: Nimbus by Eric Reinsmidt. MIT
 Feeds: NextFeed by Eric Reinsmidt. MIT
@@ -32,6 +33,7 @@ KOReader's patch that teaches MuPDF WebP. AGPL-3.0
 SDL2 and SDL_ttf by Sam Lantinga and others. zlib
 FreeType, HarfBuzz, libarchive, libwebp, Nuklear, OpenJPEG, Little CMS, Gumbo and zlib
 This software is based in part on the work of the Independent JPEG Group
+The icons of the Boombrick look: Lucide Icons and Contributors, with parts of Feather by Cole Bemis. ISC and MIT
 AndroidX with Compose and Media3, Kotlin and Guava, by Google, JetBrains and others. Apache-2.0
 QR Code generator by Project Nayuki. MIT
 
@@ -39,7 +41,7 @@ QR Code generator by Project Nayuki. MIT
 TYPEFACES
 
 MiSans by Xiaomi. This app uses the MiSans font.
-Rounded M+ 1c, Doto, Geist, Geist Mono, Inter, Barlow, Space Grotesk, Space Mono, JetBrains Mono, Noto, Charis SIL, URW base 35 and PixelMplus. SIL Open Font License or M+ licence
+Rounded M+ 1c, Doto, Geist, Geist Mono, Inter, Barlow, Outfit, Figtree, Space Grotesk, Space Mono, JetBrains Mono, Noto, Charis SIL, URW base 35 and PixelMplus. SIL Open Font License or M+ licence
 Roboto and Droid Sans Fallback. Apache-2.0
 ChicagoFLF by Robin Casady. Public domain
 
@@ -51,6 +53,7 @@ Circuit drawings and history: F1DB, drawings by Jules Roy. CC BY 4.0
 Weather: Open-Meteo, CC BY 4.0. wttr.in for Clock. WeatherAPI.com with your key
 Your town, from your address on the internet: GeoJS
 Lyrics: LRCLIB
+Missing covers: MusicBrainz and the Cover Art Archive
 Radio stations: Radio Browser
 Podcasts: Apple's podcast directory
 Speed test servers: LibreSpeed

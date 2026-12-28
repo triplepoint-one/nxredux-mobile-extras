@@ -20,10 +20,16 @@ class MusicPrefs(ctx: Context) {
         const val SKIN_NX = "nx"
         const val SKIN_CLASSIC = "classic"
         const val SKIN_CASSETTE = "cassette"
+        const val SKIN_BOOMBRICK = "boombrick"
+        /** Volume levelling in the Boombrick style, on unless it's switched off. */
+        const val LEVELLING = "boombrick.levelling"
+        /** Its colour theme, see Look. */
+        const val LOOK = "boombrick.look"
         val STYLES = listOf(
             PlayerStyle(SKIN_NX, "NX", "From NX Redux", "The one with everything in it: your folders, playlists, radio and podcasts."),
             PlayerStyle(SKIN_CLASSIC, "Classic", "From Trimpod Classic", "Big letters, one plain list and a lot of colours. Your thumb will look for the wheel."),
             PlayerStyle(SKIN_CASSETTE, "Cassette", "From SideB", "A tape that turns while it plays, with all your songs on one side. START gets you back to this page."),
+            PlayerStyle(SKIN_BOOMBRICK, "Boombrick", "From Boombrick, by ujjwal313", "Big covers, words that light up as they're sung, an equaliser and eight colour themes. Dressed for the evening."),
         )
         fun styleName(id: String) = STYLES.firstOrNull { it.id == id }?.name ?: id
     }

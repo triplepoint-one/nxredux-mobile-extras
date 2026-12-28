@@ -155,7 +155,7 @@ internal fun radioStationsSpec(nav: Nav, code: String): ListSpec {
         open = { i ->
             val s = list[i]
             if (Radio.exists(s.url)) nav.ov.confirm("Remove Station?", s.name) { Radio.removeByUrl(s.url) }
-            else nav.ov.toast(if (Radio.add(s)) "Added: ${s.name}" else "Maximum 32 stations reached")
+            else { Radio.add(s); nav.ov.toast("Added: ${s.name}") }
         },
         context = { _ -> helpItems(nav) { loadCountry(nav, code, true) } })
 }
@@ -165,7 +165,7 @@ internal fun radioStationsSpec(nav: Nav, code: String): ListSpec {
 internal fun RadioHelp(nav: Nav) {
     val lines = listOf("To add custom radio stations:", "", "1. Create or edit the file:", "   ${Radio.stationsPath}", "",
         "2. Add one station per line:", "   Name|URL|Genre|Slogan", "", "Example:", "   My Radio|http://example.com/stream|Music|Slogan", "",
-        "Notes:", "- MP3, AAC, and M3U8 formats supported", "- Maximum 32 stations", "- Slogan is optional (shown when no song info)", "",
+        "Notes:", "- MP3, AAC, and M3U8 formats supported", "- Slogan is optional (shown when no song info)", "",
         "Find more stations at: fmstream.org")
     TextPage(nav, "Music Player | Add Stations", lines)
 }

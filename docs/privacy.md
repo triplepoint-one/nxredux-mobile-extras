@@ -9,7 +9,8 @@ Everything the apps remember stays on the console. They go online to fetch thing
 | Settings, places, feeds, favourites, looks and shortcuts, the page you're on in a book | In the app's private folder | The app | Remove the app, or Android's settings, Apps, NX Extras, Clear storage |
 | Your key for WeatherAPI.com, if you have one | In the same private folder, as plain text | The app | Weather, Y, or press X where you typed it |
 | Radio stations, subscriptions, how far you got in an episode | `Android/data/com.nxextras/files/music-player` | You, with a computer and a cable | Remove the app |
-| Covers and lyrics it has fetched | The app's cache | The app | Music, Settings, Clear art cache and Clear lyrics cache |
+| Covers and lyrics it has fetched | The app's cache | The app | Music, Settings, Clear art cache and Clear lyrics cache. In the Boombrick look: Settings, Storage, Clear caches |
+| The queue and your place in it | In the app's private folder | The app | Android's settings, Apps, NX Extras, Clear storage |
 | The last 100 speed tests, each with the hardware address of the access point it ran on | `Android/data/com.nxextras/files/Speed` | You, with a computer and a cable | Delete the folder, or remove the app |
 | Podcasts you downloaded | The folder `Podcasts` on the card | Every app that may read the card | Music, Podcasts, Downloads, then X. Or delete the folder. It stays when you remove the app |
 | The log of what you heard, if you switch it on | `.scrobbler.log` on the card | Every app that may read the card | Delete the file. It stays when you remove the app |
@@ -20,8 +21,9 @@ Android can keep a backup of an app's private folder in your Google account. If 
 
 | App | Who gets asked | What for | When |
 |---|---|---|---|
-| Music | lrclib.net | Lyrics. It sends the title, the artist and the length of the song | Only while lyrics are on |
-| Music | Radio Browser, and the station you pick | The list of stations, then the station itself | When you manage stations or listen to one |
+| Music | lrclib.net | Lyrics. It sends the title, the artist and the length of the song | Only while lyrics are on. In the Boombrick look: only for songs without words of their own, once you've switched on Missing lyrics |
+| Music, the Boombrick look | musicbrainz.org and coverartarchive.org | Covers. It sends the artist and the title of the album | Only for albums without a cover, once you've switched on Missing covers |
+| Music | Radio Browser, and the station you pick | The list of stations, then the station itself | When you manage stations or listen to one. In the Boombrick look: also when you open Radio, and for the logos of the stations |
 | Music | Apple's podcast directory, and the hosts of your podcasts | Search, charts, covers, episodes. It sends what you type, and for the charts the country your clock is set to | When you search, and when you open or refresh a podcast |
 | Racing | api.jolpi.ca | Calendar, results and standings | When you open it or press Y |
 | Racing | api.open-meteo.com | The forecast at the track | With the calendar |
@@ -46,7 +48,8 @@ It's the small program behind F1, F2, Fn and the lights that follow something. I
 |---|---|
 | Every button you press, while a shortcut is set | It looks for F1, F2 and what you press together with them. Everything else goes straight on to your game. Nothing is written down |
 | The picture on the screen | Only if you let the lights follow the picture. Then it takes one a few times a second, works out two colours and throws it away. It's never saved |
-| Which app is in front | Only if you keep shortcuts out of your games. It has to know whether you're in one |
+| Which app is in front | Only if you keep shortcuts out of your games, and in the first three minutes after a restart. It has to know whether you're in a game |
+| Whether the memory card is ready | Only in those three minutes, so NX Redux Mobile finds your games |
 | Whether the screen is on, how full the battery is, and how loud Music is playing right now | It needs that for the lights |
 | What's written on the screen | Nothing. It told Android that it doesn't want to know, so it isn't shown |
 
@@ -72,4 +75,4 @@ The location itself is never read. Weather guesses your town from the internet a
 
 ## What it never does
 
-It never sends anything to Triple Point, and there's nobody at the other end who could look at it. It doesn't send your files, your song list or your log to anyone. The lyrics request is the one exception that comes close, which is why lyrics are off at first.
+It never sends anything to Triple Point, and there's nobody at the other end who could look at it. It doesn't send your files, your song list or your log to anyone. The requests for lyrics and missing covers are the two that come close, which is why both are off at first.

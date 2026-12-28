@@ -215,6 +215,17 @@
                 android:resource="@xml/helper" />
         </service>
 
+        <!-- Stands in front of NX Redux after a restart until the memory card is ready; only the helper opens it -->
+        <activity
+            android:name=".keys.CardScreen"
+            android:theme="@style/Theme.NxExtras.Nothing"
+            android:process=":helper"
+            android:taskAffinity="com.nxextras.card"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="false" />
+
         <receiver
             android:name=".lights.BootReceiver"
             android:exported="false">

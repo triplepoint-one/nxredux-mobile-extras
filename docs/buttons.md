@@ -23,7 +23,7 @@ With the screen off, A still plays and pauses. SELECT and A together switch the 
 
 On the radio, Up and Down go through your stations. In a podcast, Left goes back 10 seconds, Right goes forward 30, and Up and Down change the speed. In the list of downloaded episodes, A plays one or carries on with it, X deletes it and asks first, and MENU has the rest.
 
-The page with the player styles is the same in all three looks: Left and Right look through them, A takes the one in front, and B goes back with everything as it was.
+The page with the player styles is the same in all four looks: Left and Right look through them, A takes the one in front, and B goes back with everything as it was.
 
 ## Music, the Classic look
 
@@ -46,9 +46,67 @@ The page with the player styles is the same in all three looks: Left and Right l
 | Up, Down | Louder, quieter |
 | X | Take this song off the tape. It asks once more. Pressed later, it puts the song back |
 | Y | The list of songs on the tape |
-| START | The page with the three looks |
+| START | The page with the four looks |
 | SELECT | Pause and go dark |
 | B twice, or MENU | Leave |
+
+## Music, the Boombrick look
+
+Everywhere:
+
+| Button | What it does |
+|---|---|
+| L1, R1 | Home, Library, Radio, round and round |
+| START | Open the song that's playing, or close it again |
+| SELECT | Open the queue, or close it again |
+| MENU | The quick menu: sleep timer, screen off, play in background, queue, equaliser, settings, quit |
+| B | Back |
+
+While a song plays:
+
+| Button | What it does |
+|---|---|
+| A | Press what's lit. That's play and pause until you move |
+| D-pad | Move between shuffle, previous, play, next, repeat and the lyrics |
+| L1, R1 | Previous song, next song. After three seconds, L1 starts the song again first |
+| L2, R2 | Back or forward 10 seconds |
+| L2, R2 held | Sweep through the song. The music plays on where it was, and jumps when you let go. After two seconds it sweeps faster |
+| Y | The lyrics, and back |
+
+On the pages:
+
+| Page | Button | What it does |
+|---|---|---|
+| Home | A, Y | Play it now, or play it next |
+| Library | L2, R2 | Albums, artists, songs, genres |
+| Library | A | Open, or play |
+| Library | Y | Play it next. If more songs are waiting that you picked this way, it goes behind them |
+| Library | X | Shuffle this artist or this genre |
+| Radio | L2, R2 | Saved, top, countries, genres |
+| Radio | A | Play the station, or open the country or genre |
+| Radio | Y | Save the station, or let it go |
+| Radio | X | Search |
+| Radio, a station plays | L1, R1 | The station before, the station after |
+| Search | A, B, X | Type, delete, space |
+| Search | Y | Over to the results |
+| Search | START | The results on a page of their own |
+| Queue | A | Play this one now |
+| Queue | X | Lift the song. Up and Down carry it, A drops it, B puts it back |
+| Queue | Y | Take it out |
+| Lyrics | A | Play or pause |
+| Lyrics | L1, R1 | Previous song, next song |
+| Lyrics | Left, Right | Back or forward 10 seconds. L2 and R2 do that too, and sweep when you hold them |
+| Lyrics | Up, Down | Scroll, if the words come without times |
+| Lyrics | X | Look for the words on the internet, if you haven't allowed that yet |
+| Quick menu | Left, Right | On the sleep timer: Off, 15, 30, 45 or 60 minutes, the end of the song, the end of the album |
+| Equaliser | Left, Right | The next band |
+| Equaliser | Up, Down | One decibel more or less |
+| Equaliser | L2, R2 | The presets |
+| Theme | D-pad, A | Look through them, and take one |
+
+Do you know Boombrick from a Brick? There, Y adds a song at the end of the queue. Here it plays next.
+
+With the screen off, L1 and R1 skip and A plays or pauses. Any other button switches the screen back on and does nothing else.
 
 ## Racing
 

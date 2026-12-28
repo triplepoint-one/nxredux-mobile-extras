@@ -6,15 +6,16 @@ One part for each app, in the order you'll probably open them. Every button is [
 
 It plays what's in the folder `Music` on the card: MP3, FLAC, OGG, Opus, WAV, M4A and AAC. You can go through it by folder, album, artist, song or playlist. A file it can't read is skipped, and the album carries on.
 
-The player has three looks. Settings, Player style shows you a picture of each, and nothing changes until you press A. The song doesn't notice.
+The player has four looks. Settings, Player style shows you a picture of each, and nothing changes until you press A. The song doesn't notice.
 
-![The same song on a turning cassette, on a black screen with lyrics and rainbow bars, and on a small green screen with a progress bar](media/02-one-song-three-looks.gif)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="media/20-player-styles.png"><img src="media/02-one-song-four-looks.webp" alt="The same song in four looks: on Boombrick's smoky page and in its lyrics, on a turning cassette, on a black screen with rainbow bars, and on a slate screen with a progress bar" width="880"></picture>
 
 | Look | What it's like |
 |---|---|
 | NX | NX Redux's player, screen by screen, with the cover behind the words, the file's format on top and four kinds of dancing bars |
 | Classic | A small screen with big letters, in 36 colour themes. You may have had one of these in 2005 |
 | Cassette | A tape with the album cover on its label. The reels show how much is left, as reels do |
+| Boombrick | The one for people with a proper music collection. It has [a part of its own](#the-boombrick-look) below |
 
 **Lyrics that follow the song.** They're off until you switch them on, because the app has to ask [LRCLIB](https://lrclib.net) for them. Then the line that's being sung stands out.
 
@@ -22,19 +23,48 @@ The player has three looks. Settings, Player style shows you a picture of each, 
 
 **It keeps going behind other apps.** Press START and the song carries on while you do something else. When the headphones come out, it pauses.
 
-**Internet radio.** Pick a country and choose from its hundred most popular stations in the [Radio Browser](https://www.radio-browser.info) directory. The list holds 32. It starts out empty, because everybody's taste in radio is somebody else's nightmare.
+**Internet radio.** Pick a country and choose from its hundred most popular stations in the [Radio Browser](https://www.radio-browser.info) directory. It starts out empty, because everybody's taste in radio is somebody else's nightmare.
 
 **Podcasts.** Search Apple's directory or look at the charts, subscribe to up to 50, and download what you want to hear. Downloads keeps those episodes in one short list, to play, to finish or to delete, so you don't have to dig through a show's other 400. It remembers where you stopped, plays at half to double speed, and marks what's new.
 
 **A log of what you heard.** If you use Last.fm or ListenBrainz, it can write the `.scrobbler.log` their tools understand. It's a file on your card and the app never sends it anywhere.
 
+### The Boombrick look
+
+[Boombrick](https://github.com/ujjwal313/boombrick) is a music player for the TrimUI Brick, made by [@ujjwal313](https://github.com/ujjwal313). I use it on my Brick Pro for my own music, and the Hammer had nothing like it. It can't run on Android, so this is Boombrick written again, page by page. If you own a Brick, get the real one.
+
+**Home, Library and Radio.** Home shows the albums you're halfway through, your stations and what's new on the card. The Library sorts by album, artist, song and genre. L1 and R1 go round. If new songs don't turn up by themselves, Settings has a line called Rescan library.
+
+**Eight colour themes.** Smoke is black, white and a bit of fog, and it's the one you start with. Cover takes its colour from the album that's playing. Then there are Amber, Ember, Moss and Plum, Daylight for outside, and Boombrick for the warm gold of the original. A song without a cover gets a drawn one in the colours of the theme.
+
+**Missing covers.** They're off until you switch them on in Settings, Integrations. Then it looks up the albums on your screen at [MusicBrainz](https://musicbrainz.org) and the [Cover Art Archive](https://coverartarchive.org), and the line under the switch tells you how that's going. Both are free and run on goodwill, so on a busy evening it can take a while.
+
+**Words that light up as they're sung.** They come out of the song file or an `.lrc` file next to it. If there are none, it can ask LRCLIB, once you've allowed that.
+
+**A queue you can rearrange.** Press Y on a song or a whole album, and it plays right after the song that's on. Pick a few, and they play in the order you picked them. The original puts them at the very end, behind the rest of the album. SELECT opens the queue, where you can lift a song, carry it somewhere else and drop it. It's all still there tomorrow, in the same order.
+
+**An equaliser with ten bands.** The speaker, the headphones and Bluetooth each keep a curve of their own, and it switches by itself when you plug something in. Songs that were recorded too quietly or too loudly are evened out, if the file says by how much.
+
+**A sleep timer.** 15 to 60 minutes, the end of the song or the end of the album. It fades out over the last ten seconds, so nothing wakes you by stopping. If you change the look in between, it still counts.
+
+**Sweeping.** Hold L2 or R2 and you run through the song while it keeps playing. Let go and it jumps there.
+
+Left out on purpose: Spotify and YouTube. Podcasts, playlists and folders live in the NX look.
+
 | | |
 |---|---|
-| ![The page with the three looks. The Cassette is in front, large, with NX and Classic beside it](media/20-player-styles.png) | ![Four downloaded episodes from two podcasts, each with its length, how far it's been played and its size](media/21-downloads.png) |
+| ![The song One Left Over with its cover, a progress bar, the buttons and a pill for the lyrics, all in black and white](media/22-boombrick-now-playing.png) | ![Five lines of a song. The one in the middle is large and lit up to its last letter](media/23-boombrick-lyrics.png) |
+| A song from the invented album One Left Over. | It's about a screw, naturally. |
+| ![Eight cards with the colour themes. Smoke is in use, and Daylight is the only light one](media/24-boombrick-themes.png) | ![The queue with the song that plays on top and three more below it](media/25-boombrick-queue.png) |
+| Pick your fog. | Next up, and after that. |
+
+| | |
+|---|---|
+| ![The page with the four looks. Boombrick is large on top, and all four stand in a row below it](media/20-player-styles.png) | ![Four downloaded episodes from two podcasts, each with its length, how far it's been played and its size](media/21-downloads.png) |
 | Try them on before you buy. | Every episode on the card, and how far you got. |
 | ![Two podcasts, The Spare Screw and Warranty Void, each with a mark for one new episode](media/07-podcasts.png) | ![The radio plays the station Radio Workbench and shows the name of the song](media/08-radio.png) |
 
-Tested on my Hammer: folders, playing, pausing, the NX look, the page with the three looks, the radio, podcasts with their list of downloads, and playing on behind a PlayStation 2 race. The rest is Bench only, checked on a computer. The pause when the headphones come out and an hour behind a game are Not tested yet.
+Tested on my Hammer: folders, playing, pausing, the NX look, the page with the looks, the radio, podcasts with their list of downloads, the pause when the headphones come out, and playing on behind a PlayStation 2 race, for an hour behind a game and with the screen off. In the Boombrick look: the library, playing, the quick menu, the settings, the themes, the lyrics, the equaliser and the sleep timer. Its queue, sweeping and missing covers are Bench only, checked on a computer, and so is the rest.
 
 ## Racing
 
@@ -176,6 +206,10 @@ Tested on my Hammer: F1 and F2 pressed, held and pressed twice, Fn, night mode, 
 ## The helper
 
 Shortcuts, and the lights that follow something, need a small program that runs in the background. Android calls it an accessibility service. It's off until you switch it on, at the bottom of Lights or Shortcuts, or with `bash install.sh --helper`. What it sees, and what it does with that, is on [the privacy page](privacy.md#the-helper).
+
+**It also saves your library from a bad morning.** When the Hammer starts, NX Redux Mobile opens a good half second before the memory card is ready. Now and then it then shows an empty library, as if you'd never owned a game. With the helper on, there's a short pause until the card is there, and your games are where you left them. If a card takes longer than a moment, the screen says so, and B goes on without it.
+
+This part does nothing if NX Redux Mobile isn't your home screen, and it changes nothing in NX Redux or on the card. Without the helper, there's a trick: press Power once to switch the screen off, and once more to switch it on. NX Redux looks for the card again, and everything is back.
 
 ## Made for buttons
 

@@ -5,6 +5,7 @@ import android.content.Context
 import android.media.AudioManager
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.os.Bundle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -68,6 +69,8 @@ class Music(private val ctx: Context) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val prefs = ctx.getSharedPreferences("music", Context.MODE_PRIVATE)
+    /** The service writes it, so that it goes on while the page is closed. */
+    val keep = Keep(ctx)
     private var queue: List<Track> = emptyList()
     private var restored = false
 
@@ -97,7 +100,7 @@ class Music(private val ctx: Context) {
         }, ContextCompat.getMainExecutor(ctx))
     }
 
-    fun release() { save(); controller?.release(); controller = null }
+    fun release() { controller?.release(); controller = null }
 
     /** Polled by the skins each frame-ish; cheap. */
     fun tick() {
@@ -139,7 +142,7 @@ class Music(private val ctx: Context) {
             val url = mid!!.removePrefix(RADIO)
             val i = Radio.stations.indexOfFirst { it.url == url }
             stationIndex = i
-            if (i >= 0) station = Radio.stations[i]
+            station = Radio.stations.getOrNull(i) ?: c.currentMediaItem?.station()
             val (a, t) = Radio.splitIcy(c.mediaMetadata.title?.toString())
             radioArtist = a; radioTitle = t
             radioError = c.playerError?.let { e ->
@@ -155,7 +158,6 @@ class Music(private val ctx: Context) {
         val changed = t != current
         if (changed) { current = t; readInfo(t) }
         tick()
-        if (changed || !c.isPlaying) save()   // a new track or a pause: Resume survives the app being killed
     }
 
     private fun readInfo(t: Track?) {
@@ -182,7 +184,7 @@ class Music(private val ctx: Context) {
         val c = controller ?: return
         if (tracks.isEmpty()) return
         queue = tracks
-        queueSource = source
+        note(source)
         c.setPlaybackSpeed(1f)
         c.setMediaItems(tracks.map { it.toItem() }, start.coerceIn(0, tracks.size - 1), 0L)
         if (shuffled) c.shuffleModeEnabled = true
@@ -232,10 +234,11 @@ class Music(private val ctx: Context) {
         queue = queue + tracks
         c.addMediaItems(tracks.map { it.toItem() })
     }
+    private fun note(source: String) { queueSource = source; prefs.edit().putString("source", source).apply() }
     fun stop() { controller?.let { it.stop(); it.clearMediaItems() } }
 
     /** "Stop Playback" / "Clear History" on the main menu: stops and forgets the Resume entry. */
-    fun clearResume() { stop(); prefs.edit().remove("queue").remove("index").remove("pos").remove("source").apply() }
+    fun clearResume() { stop(); keep.forget() }
 
     /** MusicClient_loadRadio: one live item; the ICY title arrives as the item's title. */
     fun playRadio(index: Int) {
@@ -243,15 +246,8 @@ class Music(private val ctx: Context) {
         val s = Radio.stations.getOrNull(index) ?: return
         station = s; stationIndex = index
         radioTitle = ""; radioArtist = ""; radioStarted = false; Live.kbps = 0
-        val item = MediaItem.Builder()
-            .setMediaId(RADIO + s.url)
-            .setUri(s.url)
-            .setMimeType(if (s.url.contains(".m3u8", true)) MimeTypes.APPLICATION_M3U8 else null)
-            .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(Uri.parse(s.url)).build())
-            .setMediaMetadata(MediaMetadata.Builder().setStation(s.name).setGenre(s.genre).setAlbumTitle(s.name).build())
-            .build()
         c.setPlaybackSpeed(1f)
-        c.setMediaItem(item)
+        c.setMediaItem(s.toItem())
         c.prepare()
         c.play()
     }
@@ -286,15 +282,6 @@ class Music(private val ctx: Context) {
         return (0 until c.mediaItemCount).mapNotNull { i -> c.getMediaItemAt(i).mediaId.toLongOrNull()?.let { id -> lib?.byId?.get(id) } }
     }
 
-    private fun save() {
-        val c = controller ?: return
-        if (c.mediaItemCount == 0) return
-        if (c.currentMediaItem?.mediaId?.toLongOrNull() == null) return   // radio and podcasts aren't music resumes
-        val ids = (0 until c.mediaItemCount).joinToString(",") { c.getMediaItemAt(it).mediaId }
-        prefs.edit().putString("queue", ids).putInt("index", c.currentMediaItemIndex)
-            .putLong("pos", c.currentPosition).putString("source", queueSource).apply()
-    }
-
     /** NX Redux's Resume: the last queue comes back paused where it stopped. */
     private fun restore() {
         val c = controller ?: return
@@ -302,14 +289,19 @@ class Music(private val ctx: Context) {
         if (restored) return
         restored = true
         if (c.mediaItemCount > 0) { sync(); return }
-        val ids = prefs.getString("queue", null)?.split(",")?.mapNotNull { it.toLongOrNull() } ?: return
-        val tracks = ids.mapNotNull { lib.byId[it] }
-        if (tracks.isEmpty()) return
+        val kept = keep.read()?.among { it in lib.byId } ?: return
+        val tracks = kept.ids.mapNotNull { lib.byId[it] }
         queue = tracks
         queueSource = prefs.getString("source", "") ?: ""
-        c.setMediaItems(tracks.map { it.toItem() }, prefs.getInt("index", 0).coerceIn(0, tracks.size - 1), prefs.getLong("pos", 0))
-        c.prepare()
+        val reel = Desk.reel
+        if (boombrick() && reel != null) {
+            // This style also goes on in the same order, and repeats what it repeated.
+            reel.put(tracks.mapIndexed { i, t -> t.toItem().let { if (i in kept.added) it.added() else it } }, kept.at, kept.ms)
+            reel.order(kept.order?.toIntArray()); reel.repeat = kept.repeat
+        } else { c.setMediaItems(tracks.map { it.toItem() }, kept.at, kept.ms); c.prepare() }
     }
+
+    private fun boombrick() = ctx.getSharedPreferences("skins", Context.MODE_PRIVATE).getString("skin", null) == MusicPrefs.SKIN_BOOMBRICK
 
     val hasResume: Boolean get() = count > 0
 
@@ -328,3 +320,18 @@ fun Track.toItem(): MediaItem = MediaItem.Builder()
             .setTrackNumber(trackNo).setArtworkUri(Uri.parse("content://media/external/audio/albumart/$albumId")).build()
     )
     .build()
+
+/** A station to play. Everything known about it goes along, because it needn't be a saved one. */
+fun Station.toItem(): MediaItem = MediaItem.Builder()
+    .setMediaId(Music.RADIO + url)
+    .setUri(url)
+    .setMimeType(if (url.contains(".m3u8", true)) MimeTypes.APPLICATION_M3U8 else null)
+    .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(Uri.parse(url)).build())
+    .setMediaMetadata(MediaMetadata.Builder().setStation(name).setGenre(genre).setAlbumTitle(name).setExtras(Bundle().apply { putString(Music.RADIO, line()) }).build())
+    .build()
+
+/** The station an item was made from, or null for a song. */
+fun MediaItem.station(): Station? {
+    if (!mediaId.startsWith(Music.RADIO)) return null
+    return mediaMetadata.extras?.getString(Music.RADIO)?.let(Station::read) ?: Station(mediaMetadata.station?.toString().orEmpty(), mediaId.removePrefix(Music.RADIO), mediaMetadata.genre?.toString().orEmpty())
+}

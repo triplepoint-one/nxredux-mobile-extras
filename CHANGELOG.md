@@ -2,6 +2,18 @@
 
 Newest first. Versions follow [semantic versioning](https://semver.org).
 
+## 1.1.0, 28 December 2026
+
+A fourth look for Music, and a library that's still there after a restart.
+
+| Kind | Change |
+|---|---|
+| New | The Boombrick look, after [Boombrick](https://github.com/ujjwal313/boombrick) by [@ujjwal313](https://github.com/ujjwal313): Home, Library, Radio with search, a queue you can rearrange, lyrics that light up as they're sung, an equaliser, a sleep timer, a search for missing covers and eight colour themes. Y plays a song next, where the original adds it at the end of the queue |
+| New | With the helper on, NX Redux Mobile finds your library after a restart, even when the memory card is late |
+| Changed | Music saves its place every half minute, behind a game too. If Android closes it in between, you lose seconds instead of songs |
+| Changed | The list of radio stations has no limit any more. It used to stop at 32 |
+| Fixed | Blanks in front of a song's name pushed it out of line and to the top of the list |
+
 ## 1.0.1, 28 December 2026
 
 What the first real afternoon on the Hammer turned up.

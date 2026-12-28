@@ -16,10 +16,10 @@ The names and logos of NX Extras, the Roe tools and Triple Point are not
 covered by these licences.
 
 Each app follows a program that somebody else made: NX Redux's music player,
-Trimpod Classic, SideB, RaceSlate, Nimbus, NextFeed, NothingClock, Speed and
-SDLReader. Lights and Shortcuts are modelled on NX Redux's pages for the
-Brick Pro. The details, and the licences of the fonts, pictures and libraries,
-are in THIRD_PARTY_NOTICES.md.
+Trimpod Classic, SideB, Boombrick, RaceSlate, Nimbus, NextFeed, NothingClock,
+Speed and SDLReader. Lights and Shortcuts are modelled on NX Redux's pages for
+the Brick Pro. The details, and the licences of the fonts, pictures and
+libraries, are in THIRD_PARTY_NOTICES.md.
 
 This software is based in part on the work of the Independent JPEG Group.
 Portions of this software are copyright The FreeType Project

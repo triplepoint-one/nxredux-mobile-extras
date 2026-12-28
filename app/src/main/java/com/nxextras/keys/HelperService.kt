@@ -14,6 +14,8 @@ import android.os.HandlerThread
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
+import android.os.storage.StorageManager
+import android.os.storage.StorageVolume
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
@@ -34,7 +36,8 @@ class HelperService : AccessibilityService() {
     private lateinit var work: Work
     private var keys = KeysConfig()
     private var watchUntil = 0L
-    private var outside = false
+    private var front = Front.HOME
+    private val outside get() = front == Front.GAME
     private val receivers = ArrayList<BroadcastReceiver>()
     private val presses = Presses { g -> watching || !leaving && g in keys.jobs }
     /** The buttons aren't wanted any more, but one is still held. Until it's let go they all pass by untouched. */
@@ -70,7 +73,34 @@ class HelperService : AccessibilityService() {
         lights.reload(force = true)
         // After a restart TrimUI sets its own lights at some point, so ours are written again a few times.
         if (SystemClock.elapsedRealtime() < 3 * 60_000) for (s in listOf(5L, 15L, 30L, 60L)) main.postDelayed({ if (up) lights.reload(force = true) }, s * 1000)
+        waitForCard()
         filter()
+    }
+
+    private var waiting = false
+    private val cards = object : StorageManager.StorageVolumeCallback() { override fun onStateChanged(v: StorageVolume) = nudgeSoon() }
+    private val nudge = Runnable { if (CardWait.nudge(CardScreen.card(this), front)) CardScreen.show(this) }
+    private val waited = Runnable { stopWaiting(); filter() }
+
+    /** After a restart NX Redux may be quicker than the memory card, see [CardWait]. */
+    private fun waitForCard() {
+        val sinceBoot = SystemClock.elapsedRealtime()
+        if (!CardWait.cares(sinceBoot, home())) return
+        waiting = true
+        getSystemService(StorageManager::class.java).registerStorageVolumeCallback(mainExecutor, cards)
+        main.postDelayed(waited, CardWait.WATCH_MS - sinceBoot)
+        hold()
+        nudgeSoon()
+    }
+
+    private fun hold() { if (waiting && CardWait.hold(CardScreen.card(this), front, CardScreen.over)) CardScreen.show(this) }
+
+    private fun nudgeSoon() { main.removeCallbacks(nudge); main.postDelayed(nudge, CardWait.NUDGE_MS) }
+
+    private fun stopWaiting() {
+        if (!waiting) return
+        waiting = false
+        getSystemService(StorageManager::class.java).unregisterStorageVolumeCallback(cards)
     }
 
     private fun battery(i: Intent) {
@@ -110,8 +140,8 @@ class HelperService : AccessibilityService() {
         val listen = listen(want, now, presses.held)
         leaving = listen && !want
         val flags = if (listen) AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS else 0
-        // Which app is in front only matters when shortcuts stay out of games.
-        val events = if (keys.inGames || keys.jobs.isEmpty()) 0 else AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+        // Which app is in front only matters when shortcuts stay out of games, and for the memory card after a restart.
+        val events = if (!waiting && (keys.inGames || keys.jobs.isEmpty())) 0 else AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         if (info.flags != flags || info.eventTypes != events) { info.flags = flags; info.eventTypes = events; serviceInfo = info; presses.reset() }
         main.removeCallbacks(filterAgain)
         if (watching) main.postAtTime(filterAgain, watchUntil + 20)
@@ -120,18 +150,23 @@ class HelperService : AccessibilityService() {
 
     override fun onAccessibilityEvent(e: AccessibilityEvent) {
         val pkg = e.packageName?.toString() ?: return
-        val now = outside(pkg, e.className?.toString() ?: return) ?: return
-        if (now != outside) { outside = now; filter() }
+        val now = front(pkg, e.className?.toString() ?: return) ?: return
+        val was = outside
+        front = now
+        if (was != outside) filter()
+        // The helper often starts first, and then NX Redux opens on top of the screen that should cover it.
+        hold()
     }
 
-    private val known = HashMap<String, Boolean?>()
-    /** True for games and other apps, false for the home screen, its menus and our own tools, null for panels and pop-ups. */
-    private fun outside(pkg: String, cls: String): Boolean? = known.getOrPut("$pkg/$cls") {
+    private val known = HashMap<String, Front?>()
+    /** Null for panels, pop-ups and the see-through screen that waits for the card. */
+    private fun front(pkg: String, cls: String): Front? = known.getOrPut("$pkg/$cls") {
+        if (cls == CardScreen::class.java.name) return@getOrPut null
         try { packageManager.getActivityInfo(ComponentName(pkg, cls), 0) } catch (e: PackageManager.NameNotFoundException) { return@getOrPut null }
-        val home = packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)?.activityInfo?.packageName
-        // NX Redux is the home screen and plays games itself, on a screen called GameActivity.
-        !(pkg == packageName || pkg == "com.android.settings" || pkg == home && !cls.endsWith("GameActivity"))
+        Front.of(pkg, cls, packageName, home())
     }
+
+    private fun home(): String? = packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)?.activityInfo?.packageName
 
     override fun onInterrupt() {}
 
@@ -141,6 +176,7 @@ class HelperService : AccessibilityService() {
     private fun down() {
         if (!up) return
         up = false
+        stopWaiting()
         receivers.forEach { try { unregisterReceiver(it) } catch (e: IllegalArgumentException) {} }
         receivers.clear()
         main.removeCallbacksAndMessages(null)

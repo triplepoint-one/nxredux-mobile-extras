@@ -17,7 +17,7 @@ No computer at hand? [It works without one](#without-a-computer), with more tapp
 
 1. On the console, open Settings, then About, and tap "Build number" seven times. Android says that you are a developer now. Congratulations.
 2. Go to Settings, System, Developer options and switch on USB debugging.
-3. On the computer, download `NX-Extras-1.0.1.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases) into the same folder.
+3. On the computer, download `NX-Extras-1.1.0.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases) into the same folder.
 4. Plug in the cable. Open a terminal in that folder. On a Mac, that's the app called Terminal: type `cd` and a space, drag the folder into its window and press Return. Then run:
 
 ```bash
@@ -52,7 +52,7 @@ Both apps are signed by Triple Point, so an update only goes on if it comes from
 
 ## Without a computer
 
-1. Copy `NX-Extras-1.0.1.apk` onto the card, or download it on the console.
+1. Copy `NX-Extras-1.1.0.apk` onto the card, or download it on the console.
 2. Open it with the console's file manager. Android asks whether that app may install others. Allow it, and go back once.
 3. Open Music and allow it to read your music. Open Reader and allow all files.
 4. To keep the music going behind a game, open Settings, Apps, NX Extras, Battery and choose Unrestricted.
@@ -126,6 +126,7 @@ Download the new app and the new `install.sh`, put both in one folder and run th
 | Music is empty, or new songs are missing | Android hasn't noticed the files yet, or the app may not read them | In Music, open Settings, Rescan library. If it still says 0 songs, allow music in Settings, Apps, NX Extras, Permissions and rescan. Songs that came over the cable may need [one more push](#songs-that-came-over-the-cable) |
 | The music stops behind a game | Android's battery saver stopped it | Settings, Apps, NX Extras, Battery, Unrestricted |
 | F1, F2 or Fn do nothing | The helper is off, or that button has no job yet | Open Shortcuts. The helper is the last line, and each button has a page |
+| NX Redux Mobile shows an empty library after a restart | It opened before the memory card was ready | Press Power twice, so the screen goes off and on. The games come back, and nothing has to be scanned. [The helper](features.md#the-helper) keeps it from happening |
 | The lights don't follow the picture or the battery | The same helper is off | Switch it on at the bottom of Lights |
 | Reader asks for "All files access" every time | It's still off | Switch it on for NX Extras and open Reader again |
 | Speed shows a dash behind "Wi-Fi" | Location is switched off on the console, so Android won't say which access point it's on | Switch it on, or live with the dash |

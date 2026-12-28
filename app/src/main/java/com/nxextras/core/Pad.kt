@@ -43,6 +43,9 @@ class PadRouter {
     /** See every event before the handlers (and can't consume it): e.g. the music player's idle timer. */
     val observers = ArrayList<(PadEvent) -> Unit>()
     private val downAt = LongArray(Pad.entries.size)
+    private val down = BooleanArray(Pad.entries.size)
+    /** Whether a button is down right now. */
+    fun held(p: Pad) = down[p.ordinal]
 
     fun push(h: (PadEvent) -> Boolean) { handlers.add(h) }
     fun remove(h: (PadEvent) -> Boolean) { handlers.remove(h) }
@@ -50,6 +53,7 @@ class PadRouter {
     fun onKey(e: KeyEvent): Boolean {
         val pad = Pad.from(e.keyCode) ?: return false
         val now = e.eventTime
+        down[pad.ordinal] = e.action == KeyEvent.ACTION_DOWN
         val ev = when (e.action) {
             KeyEvent.ACTION_DOWN -> {
                 if (e.repeatCount == 0) downAt[pad.ordinal] = now

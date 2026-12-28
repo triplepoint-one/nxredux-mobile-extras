@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import com.nxextras.core.ToolActivity
+import com.nxextras.music.boombrick.BoombrickSkin
 import com.nxextras.music.cassette.CassetteSkin
 import com.nxextras.music.classic.ClassicSkin
 import com.nxextras.music.nx.NxSkin
@@ -60,6 +61,7 @@ class MusicActivity : ToolActivity() {
         when (prefs.skin) {
             MusicPrefs.SKIN_CLASSIC -> ClassicSkin(music, prefs, playlists, exit = ::leave, pick = pick, onSong = taken)
             MusicPrefs.SKIN_CASSETTE -> CassetteSkin(music, prefs, exit = ::leave, pick = pick)
+            MusicPrefs.SKIN_BOOMBRICK -> BoombrickSkin(music, prefs, exit = ::leave, pick = pick, onSong = taken)
             else -> NxSkin(music, prefs, playlists, exit = ::leave, pick = pick, onSong = taken)
         }
         if (picking) StylePage(MusicPrefs.STYLES, prefs.skin, take = { taken = true; prefs.skin = it }, close = { picking = false })

@@ -10,6 +10,7 @@ NX Extras stands on these. "Yes" in the last column means it's in this repositor
 | [Trimpod Classic](https://github.com/tyrannotorus/c-trimui-trimpod-classic-pak) by Werewolf Camp (tyrannotorus), on top of [Rockbox](https://www.rockbox.org) | 1.1.1 | GPL-2.0 or later | The Classic look of Music | Yes, rewritten. Five small pictures and three fonts are the originals |
 | The theme [1ST_GEN_REMIX](https://themes.rockbox.org/index.php?themeid=3958) by Monica G. | | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | The pictures of the Classic look | Yes, unchanged |
 | [SideB](https://github.com/CharlexH/SideB) by CharlexH | 1.2.2 | [Apache-2.0](app/src/main/assets/cassette/LICENSE-SideB-Apache-2.0.txt) | The Cassette look of Music | Yes, rewritten. The pictures are the originals. [What was changed](app/src/main/assets/cassette/NOTICE.txt) |
+| [Boombrick](https://github.com/ujjwal313/boombrick) by ujjwal313. Copyright (C) 2026 The Boombrick authors | 0.7.1, commit c32bc61 | [GPL-3.0](LICENSE) | The Boombrick look of Music | Yes, rewritten in Kotlin. Seven of the eight colour themes are new, its Spotify and YouTube parts are left out, and songs added with Y play next |
 | [RaceSlate](https://github.com/Lin0u0/nextui-raceslate-pak) by Lin0u0 | 0.1.0 | [GPL-3.0](app/src/main/assets/racing/LICENSE-RaceSlate.txt) | Racing. It has another name and icon here, as RaceSlate asks | Yes, rewritten |
 | [Nimbus](https://github.com/ericreinsmidt/nextui-nimbus) by Eric Reinsmidt | 1.2.0 | [MIT](app/src/main/assets/weather/LICENSE-Nimbus.txt) | Weather | Yes, rewritten |
 | [NextFeed](https://github.com/ericreinsmidt/nextui-rss-reader) by Eric Reinsmidt | 1.3.0 | [MIT](app/src/main/assets/feeds/LICENSE-NextFeed.txt) | Feeds | Yes, rewritten |
@@ -25,6 +26,7 @@ NX Extras stands on these. "Yes" in the last column means it's in this repositor
 | [PakKit](https://github.com/ericreinsmidt/pakkit) by Eric Reinsmidt | | [MIT](app/src/main/assets/weather/LICENSE-Nimbus.txt) | The look of Weather and Feeds | Yes, rewritten |
 | [Apostrophe](https://github.com/Helaas/Apostrophe) by Kevin Vranken | | [MIT](app/src/main/assets/weather/LICENSE-Nimbus.txt) | The same | Yes, rewritten |
 | [Dot](https://github.com/evolver79/nextui-dotui) by evolver79 | commit b1c4d06 | [MIT](app/src/main/assets/speed/LICENSE-Speed.txt) | The look of Speed | Yes, rewritten |
+| [Lucide](https://github.com/lucide-icons/lucide) by Lucide Icons and Contributors, with parts of Feather by Cole Bemis | | [ISC and MIT](app/src/main/assets/licences/Lucide-ISC.txt) | The icons of the Boombrick look | Yes |
 | [SunCalc](https://github.com/mourner/suncalc) by Volodymyr Agafonkin | | [BSD-2-Clause](app/src/main/assets/licences/SunCalc-BSD-2-Clause.txt) | The moon in Weather | Yes, rewritten |
 
 ## The libraries
@@ -51,6 +53,7 @@ NX Extras stands on these. "Yes" in the last column means it's in this repositor
 | [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) by Alfredo Marco Pradil | SIL OFL 1.1 | The lettering in the banner | No, only the picture |
 | Doto, Geist, Geist Mono | SIL OFL 1.1: [Doto](app/src/main/assets/fonts/LICENSE-Doto.txt), [Geist](app/src/main/assets/fonts/LICENSE-Geist.txt) | Clock, Speed | Yes |
 | Space Grotesk, Space Mono | SIL OFL 1.1: [Grotesk](app/src/main/assets/licences/SpaceGrotesk-OFL-1.1.txt), [Mono](app/src/main/assets/licences/SpaceMono-OFL-1.1.txt) | Clock | Yes |
+| [Outfit](https://github.com/Outfitio/Outfit-Fonts), [Figtree](https://github.com/erikdkennedy/figtree) | SIL OFL 1.1: [Outfit](app/src/main/assets/licences/Outfit-OFL-1.1.txt), [Figtree](app/src/main/assets/licences/Figtree-OFL-1.1.txt) | Music, the Boombrick look | Yes |
 | Barlow Condensed | [SIL OFL 1.1](app/src/main/assets/racing/licenses/OFL-Barlow.txt) | Racing | Yes |
 | Inter, JetBrains Mono, Noto Serif Condensed, Roboto | [SIL OFL 1.1 and Apache-2.0](app/src/main/assets/reader/fonts/LICENSES.txt) | Reader, Music's Cassette look | Yes |
 | ChicagoFLF by Robin Casady, PixelMplus, Schumacher Clean | [Public domain and free licences](app/src/main/assets/classic/FONTS-COPYING.txt) | Music, the Classic look | Yes |
@@ -64,4 +67,5 @@ NX Extras stands on these. "Yes" in the last column means it's in this repositor
 | [Jolpica](https://github.com/jolpica/jolpica-f1) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Seasons, results, standings | No. The app asks for it when you open Racing |
 | [Open-Meteo](https://open-meteo.com) | [CC BY 4.0](app/src/main/assets/racing/licenses/CC-BY-4.0.txt) | Forecasts | No. The app asks for them |
 | [wttr.in](https://wttr.in), [WeatherAPI.com](https://www.weatherapi.com), [GeoJS](https://www.geojs.io) | Each service's terms | Clock's weather, the little weather pictures, the first guess at your town | No |
+| [MusicBrainz](https://musicbrainz.org) and the [Cover Art Archive](https://coverartarchive.org) | Each service's terms | Missing covers in the Boombrick look | No. The app asks them when you allow it |
 | [LRCLIB](https://lrclib.net), [Radio Browser](https://www.radio-browser.info), Apple's podcast directory, [LibreSpeed](https://librespeed.org) | Each service's terms | Lyrics, stations, podcasts, test servers | No |
