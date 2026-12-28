@@ -45,7 +45,7 @@ import kotlin.math.roundToInt
  * out (the official Spotify app covers streaming); the FAV LIST holds the music on the card, as SideB's imports do.
  *
  * Playing: ←/→ previous/next track · ↑/↓ volume · A play/pause · X favourite (twice to remove) · Y FAV LIST ·
- * B twice to exit · MENU exit · SELECT lock (any button wakes; SideB's power-key lock) · START next player style.
+ * B twice to exit · MENU exit · SELECT lock (any button wakes; SideB's power-key lock) · START the player styles.
  * FAV LIST: ↑/↓ move (wraps, hold repeats) · A play · X twice to remove · B/Y back.
  */
 
@@ -165,7 +165,7 @@ private fun truncate(s: String, max: Int): String {
 private class Confirm(val kind: String, val until: Long)
 
 @Composable
-fun CassetteSkin(music: Music, prefs: MusicPrefs, exit: () -> Unit) {
+fun CassetteSkin(music: Music, prefs: MusicPrefs, exit: () -> Unit, pick: () -> Unit) {
     val ctx = LocalContext.current
     val a = remember { Assets.get(ctx) }
     val audio = remember { ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
@@ -266,11 +266,7 @@ fun CassetteSkin(music: Music, prefs: MusicPrefs, exit: () -> Unit) {
             Pad.UP -> audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, 0)
             Pad.DOWN -> audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_LOWER, 0)
             Pad.SELECT -> { if (music.playing) music.toggle(); confirm = null; locked = true }   // InputAction::LockScreen
-            Pad.START -> {
-                val skins = MusicPrefs.SKINS
-                val k = skins.indexOfFirst { it.first == prefs.skin }
-                prefs.skin = skins[(k + 1) % skins.size].first
-            }
+            Pad.START -> pick()
             else -> {}
         }
         true

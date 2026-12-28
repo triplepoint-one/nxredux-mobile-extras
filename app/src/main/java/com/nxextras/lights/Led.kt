@@ -3,6 +3,9 @@ package com.nxextras.lights
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
+import java.nio.file.StandardOpenOption
 
 /** Lights that share one brightness. [cap] is the most TrimUI's own light page ever sets, so nothing here runs brighter. */
 enum class Group(val file: String, val cap: Int) {
@@ -32,15 +35,31 @@ enum class Effect(val code: Int, val label: String) {
 }
 
 /**
+ * Puts values into the driver's files. In time with the music that's up to 150 colours and starts a second, so their
+ * files stay open. Both always have the same number of letters, so nothing of the last value can be left behind.
+ */
+class LedFiles(
+    private val root: File,
+    private val open: (File) -> FileChannel = { FileChannel.open(it.toPath(), StandardOpenOption.WRITE) },
+) : (String, String) -> Unit {
+    private val files = HashMap<String, FileChannel>()
+
+    override fun invoke(name: String, value: String) {
+        val bytes = value.toByteArray()
+        if (name !in LedDriver.STARTS && !name.startsWith("effect_rgb_hex_")) { FileOutputStream(File(root, name)).use { it.write(bytes) }; return }
+        try { files.getOrPut(name) { open(File(root, name)) }.write(ByteBuffer.wrap(bytes), 0) }
+        catch (e: IOException) { files.remove(name)?.close(); throw e }
+    }
+}
+
+/**
  * The console's lights, through the files TrimUI's light driver leaves open to every app (the Brick Pro has the same
  * ones). The driver runs the effects by itself, so nothing has to stay awake for them. On a device without these files
  * every call does nothing.
  */
 class LedDriver(
     private val root: File = File("/sys/class/led_anim"),
-    private val write: (String, String) -> Unit = { name, value ->
-        FileOutputStream(File(root, name)).use { it.write(value.toByteArray()) }
-    },
+    private val write: (String, String) -> Unit = LedFiles(root),
 ) {
     private val names: Set<String> by lazy { root.list()?.filter { it in OURS }?.toSet() ?: emptySet() }
     val available: Boolean get() = "effect_m" in names && File(root, "effect_m").canWrite()
@@ -122,13 +141,14 @@ class LedDriver(
 
     private fun starts(name: String) = STARTS.any { it == name }
 
-    private fun hex(rgb: Int) = "%06X ".format(rgb and 0xFFFFFF)
+    /** By hand, because String.format would take longer than writing it. */
+    private fun hex(rgb: Int) = String(CharArray(7) { if (it == 6) ' ' else "0123456789ABCDEF"[rgb shr (20 - 4 * it) and 15] })
 
-    private companion object {
-        const val FOREVER = -1
-        const val STOP = 0
+    internal companion object {
+        private const val FOREVER = -1
+        private const val STOP = 0
         val STARTS = Zone.entries.map { "effect_${it.id}" }
-        val OURS = Group.entries.map { it.file }.toSet() + "effect_enable" +
+        private val OURS = Group.entries.map { it.file }.toSet() + "effect_enable" +
             Zone.entries.flatMap { listOf("effect_${it.id}", "effect_rgb_hex_${it.id}", "effect_duration_${it.id}", "effect_cycles_${it.id}") }
     }
 }

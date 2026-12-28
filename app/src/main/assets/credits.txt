@@ -1,4 +1,4 @@
-NX Extras 1.0.0
+NX Extras 1.0.1
 
 Made by Rohan Vimal at Triple Point.
 Free software under the GNU General Public License, version 3. Reader is under the GNU Affero General Public License, version 3. No warranty of any kind.

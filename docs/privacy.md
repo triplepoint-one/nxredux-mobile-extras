@@ -11,7 +11,7 @@ Everything the apps remember stays on the console. They go online to fetch thing
 | Radio stations, subscriptions, how far you got in an episode | `Android/data/com.nxextras/files/music-player` | You, with a computer and a cable | Remove the app |
 | Covers and lyrics it has fetched | The app's cache | The app | Music, Settings, Clear art cache and Clear lyrics cache |
 | The last 100 speed tests, each with the hardware address of the access point it ran on | `Android/data/com.nxextras/files/Speed` | You, with a computer and a cable | Delete the folder, or remove the app |
-| Podcasts you downloaded | The folder `Podcasts` on the card | Every app that may read the card | Delete the folder. It stays when you remove the app |
+| Podcasts you downloaded | The folder `Podcasts` on the card | Every app that may read the card | Music, Podcasts, Downloads, then X. Or delete the folder. It stays when you remove the app |
 | The log of what you heard, if you switch it on | `.scrobbler.log` on the card | Every app that may read the card | Delete the file. It stays when you remove the app |
 
 Android can keep a backup of an app's private folder in your Google account. If yours does that, NX Extras is part of it, like every other app.

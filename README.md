@@ -8,11 +8,11 @@
 I have two handhelds. One runs Linux and has a drawer full of lovely little apps: a music player, a clock made of dots, the weather. The other runs Android and can have every app in the world, except those. I missed them. So I carried them over, one by one, and now both feel like mine when I press power.
 
 > [!IMPORTANT]
-> All nine apps run on my Hammer Pro U, but they've only just moved in. Music hasn't sat through an hour of a real game yet, or had its headphones pulled out. Racing, radio and podcasts have only run in an emulator, and nobody has thrown a thick PDF at Reader. [What I tried, and what I didn't](docs/limits.md)
+> All nine apps run on my Hammer Pro U, but they've only just moved in. Music has been through a PS2 race and hasn't sat through a whole hour of one, or had its headphones pulled out. [What I tried, and what I didn't](docs/limits.md)
 
 | Version | Runs on | Needs | Licence | State |
 |---|---|---|---|---|
-| 1.0.0, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
+| 1.0.1, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
 
 https://github.com/user-attachments/assets/570b9931-10bc-4e9c-97ca-844b4c6ab323
 
@@ -45,9 +45,9 @@ Nine apps, one install, no fingerprints on the screen. Every name leads to the l
 
 **A job for F1 and F2.** Press them, hold them, press them twice, or press them with another button. Skip a song, open an app, take a screenshot, kill the lights, all without leaving the game. The Fn switch does nights: quieter, darker, warmer, and back to normal when you flip it again.
 
-**One song, three players.** There's the NX one, there's a little green one you may remember from 2005, and there's a cassette with the album cover on its label. Switch in the middle of a song and the song just carries on.
+**One song, three players.** There's the NX one, there's a little one with big letters that you may remember from 2005, and there's a cassette with the album cover on its label. Switch in the middle of a song and the song just carries on.
 
-**The music stays when you leave.** It plays on behind other apps. It should do that behind a game too, but ask me again after a long evening. Lyrics, internet radio and podcasts live in there as well.
+**The music stays when you leave.** It plays on behind other apps, and behind a game. Lyrics, internet radio and podcasts live in there as well.
 
 **Racing, all of it.** It counts down to the next session in your time zone and tells you if it's going to rain at the track. Behind that sits every season since 1950, for settling arguments.
 
@@ -82,7 +82,7 @@ The Brick Pro had the opposite problem. It had all the toys, and some of them wo
 You need a computer for this part, and only once. A Mac or a Linux one, a USB cable that carries data, and [Android's platform tools](https://developer.android.com/tools/releases/platform-tools), the little kit that lets the two talk to each other.
 
 1. On the console, open Settings, About and tap "Build number" seven times. Yes, really. Then switch on USB debugging under System, Developer options.
-2. Download `NX-Extras-1.0.0.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases). Put both in one folder.
+2. Download `NX-Extras-1.0.1.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases). Put both in one folder.
 3. Plug in the cable, run `bash install.sh` in that folder, and say yes when the console asks.
 4. In NX Redux Mobile, open Tools and All Apps. Press Menu on each of the nine, then Add to Tools.
 5. Put some songs into a folder called `Music` on the card, and open Music.
@@ -98,7 +98,7 @@ Playing something heavy? [These settings](docs/heavy-games.md) got two PS2 racin
 
 | Do this | What you get |
 |---|---|
-| Start a song, then Settings, Player style, Cassette | The same song on a turning tape. It didn't skip a beat |
+| Start a song, then Settings, Player style, and pick Cassette | The same song on a turning tape. It didn't skip a beat |
 | Press SELECT while it plays | The screen goes to sleep and the music doesn't. SELECT and A together wake it |
 | Open Lights, switch on My lights, then go left and right on Look | Nine moods. One of them is a traffic light |
 | In Shortcuts, give F1 the job "Next song", then go and lose a race | A better soundtrack for it, without pausing |

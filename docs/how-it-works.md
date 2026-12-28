@@ -46,7 +46,7 @@ flowchart LR
 5. Racing downloads its data. The original brings all seasons along. Their licence rules out commercial use and this one's doesn't, so the two can't share a package. The first start needs Wi-Fi, and after that the last download is kept.
 6. Speed looks at the slowest second. An average hides the gaps, and the gaps are what make a film stop.
 7. Every press goes through one translator. Consoles send different codes for the same button. If one is wrong, there's one file to change, and the button check shows which.
-8. The console's light driver does the breathing and the blinking by itself. Lights only tells it what to do, so nothing has to stay awake for a glow. Only following something keeps the helper busy. For the picture, it took about 2 percent of one processor core on my Hammer.
+8. The console's light driver does the breathing and the blinking by itself. Lights only tells it what to do, so nothing has to stay awake for a glow. Only following something keeps the helper busy. For the picture, version 1.0.0 took about 2 percent of one processor core on my Hammer. Now the graphics chip shrinks the picture to 64 by 48 dots first, and in the emulator the helper gets by with half.
 9. The helper asks Android for the buttons only while there's a shortcut to listen for. Android lets go of every held button when an app starts or stops listening. In a race that's the accelerator, which is how I found out. So the helper never stops while you're holding something.
 10. Lights never goes brighter than TrimUI's own settings do. They're small lights, and I'd like to keep them.
 
@@ -63,12 +63,12 @@ flowchart LR
 | What the helper adds to a press | About 1 ms | 40 presses on the Hammer Pro U arrived after 1.6 to 1.8 ms without it and after 2.5 to 2.6 ms with it, 28 December 2026 |
 | A PlayStation 2 race with the helper | 59.8 pictures a second | The same as without. Three rounds of 40 seconds each way on the Hammer Pro U, 28 December 2026 |
 | Size of the download | 67 MB | The release build. Reader and its fonts take 27 of them |
-| Code | About 14,100 lines of Kotlin | Counted. Reader's C++ comes on top and is SDLReader's |
+| Code | About 14,500 lines of Kotlin | Counted. Reader's C++ comes on top and is SDLReader's |
 
 ## Run the tests
 
-`bash tests/test-install.sh` tries the installer on a pretend console, 49 checks in all: which file it takes, what it does with the printed buttons, and whether it switches the helper on and off and otherwise leaves it alone.
+`bash tests/test-install.sh` tries the installer on a pretend console, 51 checks in all: which file it takes, what it does with the printed buttons, whether it has the app translated for the processor, and whether it switches the helper on and off and otherwise leaves it alone.
 
-`./gradlew testDebugUnitTest` runs 102 tests for Lights and Shortcuts. A wrong colour is a matter of taste, but a button that stays stuck in a game isn't.
+`./gradlew testDebugUnitTest` runs 135 tests, for Lights, Shortcuts and the parts of Music that have to do sums. A wrong colour is a matter of taste, but a button that stays stuck in a game isn't.
 
-The other seven apps have none that run by themselves yet. They were checked by hand and by scripts that press the buttons in an emulator and take pictures. [Limits](limits.md) says what was looked at and what wasn't.
+Everything else has none that run by themselves yet. It was checked by hand and by scripts that press the buttons in an emulator and take pictures. [Limits](limits.md) says what was looked at and what wasn't.

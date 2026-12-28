@@ -65,8 +65,15 @@ class Levels(private val b: ByteBuffer) {
     }
 }
 
-/** Listens for the beat: keeps only the low notes and compares each moment with how loud the song has been lately. */
+/**
+ * Listens for the beat: keeps only the low notes and compares each moment with how loud the song has been lately. Low
+ * notes need no fine resolution, so it takes a few samples at once, more of them the finer the file is.
+ */
 class Beat(private val out: (level: Float, ms: Float) -> Unit) {
+    private var rate = 0
+    private var few = 1
+    private var k = 0f
+    private var sum = 0f; private var inSum = 0
     private var low1 = 0f; private var low2 = 0f
     private var peak = 0f
     private var n = 0
@@ -74,10 +81,16 @@ class Beat(private val out: (level: Float, ms: Float) -> Unit) {
     private var level = 0f
 
     fun feed(sample: Float, rate: Int) {
-        val k = (2 * PI * 140 / rate).toFloat()
-        low1 += k * (sample - low1); low2 += k * (low1 - low2)
+        if (rate != this.rate) {
+            this.rate = rate; few = max(1, rate / ENOUGH); k = (2 * PI * 140 * few / rate).toFloat()
+            sum = 0f; inSum = 0
+        }
+        sum += sample
+        if (++inSum < few) return
+        low1 += k * (sum / few - low1); low2 += k * (low1 - low2)
+        n += few; sum = 0f; inSum = 0
         peak = max(peak, abs(low2))
-        if (++n < rate / CHUNKS) return
+        if (n < rate / CHUNKS) return
         val ms = n * 1000f / rate
         // The loudest bass of the last seconds counts as full. Below a whisper it isn't music.
         ref = max(peak, ref * .994f)
@@ -87,5 +100,5 @@ class Beat(private val out: (level: Float, ms: Float) -> Unit) {
         n = 0; peak = 0f
     }
 
-    private companion object { const val CHUNKS = 40 }
+    private companion object { const val CHUNKS = 40; const val ENOUGH = 8000 }
 }

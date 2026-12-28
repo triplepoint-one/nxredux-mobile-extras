@@ -116,11 +116,11 @@ private sealed interface Page {
 private class Entry(val p: Page) { var sel by mutableIntStateOf(0); var first by mutableIntStateOf(0) }
 
 @Composable
-fun ClassicSkin(music: Music, prefs: MusicPrefs, playlists: Playlists, exit: () -> Unit) {
+fun ClassicSkin(music: Music, prefs: MusicPrefs, playlists: Playlists, exit: () -> Unit, pick: () -> Unit, onSong: Boolean) {
     val ctx = LocalContext.current
     val assets = remember { Assets.get(ctx) }
     val audio = remember { ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
-    val stack = remember { mutableStateListOf(Entry(Page.Root)) }
+    val stack = remember { mutableStateListOf(Entry(Page.Root)).also { if (onSong && music.hasResume) it.add(Entry(Page.Wps)) } }
     val top = stack.last()
     var frame by remember { mutableLongStateOf(0L) }
     var selectHeld by remember { mutableStateOf(false) }
@@ -214,7 +214,7 @@ fun ClassicSkin(music: Music, prefs: MusicPrefs, playlists: Playlists, exit: () 
             Item("Power", true) { push(Page.Power) },
             Item("Controls", true) { push(Page.Message("Controls", listOf("B - Back/Cancel", "A - Play/Enter", "Hold A - Context Menus", "L1/R1 - Seek 10s"))) },
             Item("About", true) { push(Page.About) },
-            Item("Player Style", value = "Classic", change = { d -> cycleSkin(prefs, d) }) { cycleSkin(prefs, 1) },
+            Item("Player Style", true, value = "Classic", change = { pick() }) { pick() },
         )
         Page.MenuSet -> ROOT_OPTIONS.map { r ->
             val on = r in roots
@@ -337,11 +337,6 @@ fun ClassicSkin(music: Music, prefs: MusicPrefs, playlists: Playlists, exit: () 
             cv.nativeCanvas.drawBitmap(frameBmp, null, RectF(ox, oy, ox + w, oy + h), SCALE_PAINT)
         }
     }
-}
-
-private fun cycleSkin(prefs: MusicPrefs, d: Int) {
-    val s = MusicPrefs.SKINS; val k = s.indexOfFirst { it.first == prefs.skin }
-    prefs.skin = s[((k + d) % s.size + s.size) % s.size].first
 }
 
 private val SCALE_PAINT = Paint().apply { isFilterBitmap = true }

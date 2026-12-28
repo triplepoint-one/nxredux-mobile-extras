@@ -6,7 +6,7 @@ One part for each app, in the order you'll probably open them. Every button is [
 
 It plays what's in the folder `Music` on the card: MP3, FLAC, OGG, Opus, WAV, M4A and AAC. You can go through it by folder, album, artist, song or playlist. A file it can't read is skipped, and the album carries on.
 
-The player has three looks, under Settings, Player style. The song doesn't notice the change.
+The player has three looks. Settings, Player style shows you a picture of each, and nothing changes until you press A. The song doesn't notice.
 
 ![The same song on a turning cassette, on a black screen with lyrics and rainbow bars, and on a small green screen with a progress bar](media/02-one-song-three-looks.gif)
 
@@ -24,15 +24,17 @@ The player has three looks, under Settings, Player style. The song doesn't notic
 
 **Internet radio.** Pick a country and choose from its hundred most popular stations in the [Radio Browser](https://www.radio-browser.info) directory. The list holds 32. It starts out empty, because everybody's taste in radio is somebody else's nightmare.
 
-**Podcasts.** Search Apple's directory or look at the charts, subscribe to up to 50, stream or download. It remembers where you stopped, plays at half to double speed, and marks what's new.
+**Podcasts.** Search Apple's directory or look at the charts, subscribe to up to 50, and download what you want to hear. Downloads keeps those episodes in one short list, to play, to finish or to delete, so you don't have to dig through a show's other 400. It remembers where you stopped, plays at half to double speed, and marks what's new.
 
 **A log of what you heard.** If you use Last.fm or ListenBrainz, it can write the `.scrobbler.log` their tools understand. It's a file on your card and the app never sends it anywhere.
 
 | | |
 |---|---|
+| ![The page with the three looks. The Cassette is in front, large, with NX and Classic beside it](media/20-player-styles.png) | ![Four downloaded episodes from two podcasts, each with its length, how far it's been played and its size](media/21-downloads.png) |
+| Try them on before you buy. | Every episode on the card, and how far you got. |
 | ![Two podcasts, The Spare Screw and Warranty Void, each with a mark for one new episode](media/07-podcasts.png) | ![The radio plays the station Radio Workbench and shows the name of the song](media/08-radio.png) |
 
-Tested on my Hammer: folders, playing, pausing and the NX look. The rest is Bench only, checked on a computer. The pause when the headphones come out and an hour behind a game are Not tested yet.
+Tested on my Hammer: folders, playing, pausing, the NX look, the radio, podcasts from the page of their show, and playing on behind a PlayStation 2 race. The page with the three looks, the list of downloads and the rest are Bench only, checked on a computer. The pause when the headphones come out and an hour behind a game are Not tested yet.
 
 ## Racing
 
@@ -46,7 +48,7 @@ Open a race and you get the result, qualifying and the sprint. Open a track and 
 
 It keeps the last download, so the calendar also works on a train. It has no live timing. The season in the pictures is invented, the tracks and their history are real.
 
-It runs on my Hammer. The details are Bench only, checked on a computer, with the real seasons of 2026 and 1950.
+Tested on my Hammer. The season was over by then, so the countdown to a next race is Bench only, checked on a computer.
 
 ## Weather
 

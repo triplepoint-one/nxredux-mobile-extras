@@ -124,7 +124,7 @@ private val SPECTRUM_NAMES = listOf("Vertical", "White", "Rainbow", "Magnitude",
 private val SCREEN_OFF = listOf(60, 90, 120, 0)
 
 /** Everything a page needs: the engine, settings, the page stack and the shared modals. */
-internal class Nav(val ctx: Context, val music: Music, val prefs: MusicPrefs, val playlists: Playlists, val exit: () -> Unit) {
+internal class Nav(val ctx: Context, val music: Music, val prefs: MusicPrefs, val playlists: Playlists, val exit: () -> Unit, val pick: () -> Unit) {
     val stack = mutableStateListOf(Entry(Scr.Menu))
     val top: Entry get() = stack.last()
     val ov = NxOverlay()
@@ -161,18 +161,20 @@ internal class Nav(val ctx: Context, val music: Music, val prefs: MusicPrefs, va
     /** The first menu row and the Now Playing route by what is playing (Background_getActive). */
     fun openNowPlaying() {
         if (!music.playing) music.toggle()
-        when (music.source) {
-            Source.RADIO -> push(Scr.RadioPlaying)
-            Source.PODCAST -> push(Scr.PodPlaying)
-            else -> push(Scr.Player)
-        }
+        pushSong()
+    }
+    /** The page of whatever is on, playing or paused. */
+    fun pushSong() = when (music.source) {
+        Source.RADIO -> push(Scr.RadioPlaying)
+        Source.PODCAST -> push(Scr.PodPlaying)
+        else -> push(Scr.Player)
     }
 }
 
 @Composable
-fun NxSkin(music: Music, prefs: MusicPrefs, playlists: Playlists, exit: () -> Unit) {
+fun NxSkin(music: Music, prefs: MusicPrefs, playlists: Playlists, exit: () -> Unit, pick: () -> Unit, onSong: Boolean) {
     val ctx = LocalContext.current
-    val nav = remember { Radio.init(ctx); Podcasts.init(ctx); Nav(ctx, music, prefs, playlists, exit) }
+    val nav = remember { Radio.init(ctx); Podcasts.init(ctx); Nav(ctx, music, prefs, playlists, exit, pick).also { if (onSong && music.hasResume) it.pushSong() } }
     val top = nav.top
     Box(Modifier.fillMaxSize()) {
         when (val s = top.s) {
@@ -509,10 +511,9 @@ private fun FormatIcon(tag: String?, on: Boolean) {
 @Composable
 private fun NxSettings(nav: Nav, entry: Entry) {
     val music = nav.music; val prefs = nav.prefs
-    val skins = MusicPrefs.SKINS
     val so = prefs.int("nx.screenoff", 60)
     val rows = listOf(
-        NxRow("Player style", MusicPrefs.skinName(prefs.skin)),
+        NxRow("Player style", MusicPrefs.styleName(prefs.skin)),
         NxRow("Visualizer", SPECTRUM_NAMES[prefs.int("nx.spectrum", 0)]),
         NxRow("Lyrics", if (prefs.int("nx.lyrics", 0) == 1) "On" else "Off"),
         NxRow("Auto Screen Off", if (so == 0) "Off" else "${so}s"),
@@ -524,7 +525,7 @@ private fun NxSettings(nav: Nav, entry: Entry) {
     )
     fun change(i: Int, d: Int) {
         when (i) {
-            0 -> { val k = skins.indexOfFirst { it.first == prefs.skin }; prefs.skin = skins[((k + d) % skins.size + skins.size) % skins.size].first }
+            0 -> nav.pick()
             1 -> prefs.setInt("nx.spectrum", ((prefs.int("nx.spectrum", 0) + d) % 5 + 5) % 5)
             2 -> prefs.setInt("nx.lyrics", 1 - prefs.int("nx.lyrics", 0))
             3 -> { val k = SCREEN_OFF.indexOf(so).coerceAtLeast(0); prefs.setInt("nx.screenoff", SCREEN_OFF[((k + d) % 4 + 4) % 4]) }
@@ -549,7 +550,7 @@ private fun NxSettings(nav: Nav, entry: Entry) {
         true
     }
     NxPage("Music Player | Settings", listOf("B" to "Back", "←→" to "Change", "A" to "Select")) {
-        NxList(rows.mapIndexed { i, r -> if (i == entry.sel && i < 5) r.copy(secondary = "‹ ${r.secondary} ›") else r }, entry.sel)
+        NxList(rows.mapIndexed { i, r -> if (i == entry.sel && i in 1..4) r.copy(secondary = "‹ ${r.secondary} ›") else r }, entry.sel)
     }
 }
 

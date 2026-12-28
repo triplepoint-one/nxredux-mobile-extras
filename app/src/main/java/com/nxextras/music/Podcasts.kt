@@ -73,6 +73,8 @@ object Podcasts {
     var version by mutableIntStateOf(0); private set
     val subs = mutableStateListOf<Feed>()
     val queue = mutableStateListOf<Dl>()
+    /** The finished downloads on the card, the newest first, as [findSaved] last saw them. */
+    val saved = mutableStateListOf<SavedEpisode>()
     val cl = mutableStateListOf<Cl>()
     var refreshing by mutableStateOf(false); private set
 
@@ -86,6 +88,7 @@ object Podcasts {
     private val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val main = Handler(Looper.getMainLooper())
     private var pump: Job? = null
+    private var finding: Job? = null
     private var autoRefreshed = false
 
     private fun bump() { version++ }
@@ -109,6 +112,7 @@ object Podcasts {
             }
         }
         if (queue.isNotEmpty()) startPump()
+        findSaved()
     }
 
     /* ------------------------------------------------------------------ files */
@@ -187,20 +191,13 @@ object Podcasts {
         return e
     }
 
-    fun feed(id: String): Feed? = subs.firstOrNull { it.id == id }
+    fun feed(id: String): Feed? = subs.firstOrNull { it.id == id } ?: saved.firstOrNull { it.feed.id == id }?.feed
 
-    /** podcast.c sanitize_for_filename. */
-    private fun safe(s: String): String {
-        val bad = "/\\:*?\"<>|'`$!&;(){}[]#~"
-        val out = s.map { if (it in bad) '_' else it }.joinToString("").take(200)
-        return if (out.isEmpty() || out == "." || out == "..") "_" else out
-    }
-
-    fun localPath(feed: Feed, ep: Episode): File = File(downloadDir, "${safe(feed.title)}/${fileName(ep)}")
-    fun fileName(ep: Episode) = "${safe(ep.title)}.mp3"
+    fun localPath(feed: Feed, ep: Episode): File = File(downloadDir, "${PodcastFiles.folderOf(feed)}/${fileName(ep)}")
+    fun fileName(ep: Episode) = PodcastFiles.nameOf(ep)
     /** The finished downloads of a feed, by file name: one folder listing instead of a check per episode. */
     fun downloadedNames(feed: Feed): Set<String> =
-        File(downloadDir, safe(feed.title)).listFiles()?.filter { it.isFile && it.length() > 0 && !it.name.endsWith(".part") }?.map { it.name }?.toSet() ?: emptySet()
+        File(downloadDir, PodcastFiles.folderOf(feed)).listFiles()?.filter { it.isFile && it.length() > 0 && !it.name.endsWith(".part") }?.map { it.name }?.toSet() ?: emptySet()
     fun downloaded(feed: Feed, ep: Episode): Boolean = localPath(feed, ep).let { it.exists() && it.length() > 0 }
 
     private fun key(feedId: String, guid: String) = "$feedId\n$guid"
@@ -231,8 +228,9 @@ object Podcasts {
         if (cl.removeAll { it.feedId == feedId && it.guid == guid }) { saveCl(); bump() }
     }
 
-    fun clearNew(feed: Feed, index: Int) {
+    fun clearNew(feed: Feed, guid: String) {
         val eps = episodes[feed.id] ?: return
+        val index = eps.indexOfFirst { it.guid == guid }
         val e = eps.getOrNull(index) ?: return
         if (!e.isNew) return
         val updated = eps.toMutableList().also { it[index] = Episode(e.guid, e.title, e.url, e.description, e.durationSec, e.pubDate, false) }
@@ -363,7 +361,7 @@ object Podcasts {
         cl.removeAll { it.feedId == f.id }
         progress.keys.removeAll { it.startsWith("${f.id}\n") }
         saveSubs(); saveCl(); saveProgress(); saveQueue(); bump()
-        io.launch { File(dir, f.id).deleteRecursively(); File(downloadDir, safe(f.title)).deleteRecursively() }
+        io.launch { File(dir, f.id).deleteRecursively(); File(downloadDir, PodcastFiles.folderOf(f)).deleteRecursively(); onMain { findSaved() } }
     }
 
     /** Refreshes one feed; returns how many episodes are flagged New afterwards, or -1 on a network error. */
@@ -376,6 +374,7 @@ object Podcasts {
         val nc = merged.count { it.isNew }
         replaceFeed(feed.id) { it.copy(episodeCount = merged.size, newCount = nc, title = parsed.title.ifEmpty { it.title },
             author = parsed.author.ifEmpty { it.author }, description = parsed.description.ifEmpty { it.description }) }
+        if (saved.any { it.feed.id == feed.id }) findSaved()
         return nc
     }
 
@@ -479,6 +478,47 @@ object Podcasts {
         saveQueue(); bump()
     }
 
+    /** A failed download gets another chance, at the end of the queue. */
+    fun retry(d: Dl) {
+        if (d.status != FAILED) return
+        queue.remove(d)
+        queue += Dl(d.feedId, d.feedTitle, d.guid, d.title, d.url, d.path)
+        saveQueue(); bump(); startPump()
+    }
+
+    fun fileOf(s: SavedEpisode) = File(downloadDir, "${s.file.folder}/${s.file.name}")
+
+    /** Looks through the card's Podcasts folder. A download that has just finished moves from [queue] to [saved] here. */
+    private fun findSaved() {
+        finding?.cancel()
+        val feeds = subs.toList(); val known = HashMap(episodes)
+        finding = io.launch {
+            val files = downloadDir.listFiles().orEmpty().filter { it.isDirectory }.flatMap { d ->
+                d.listFiles().orEmpty().filter { it.isFile }.map { PodFile(d.name, it.name, it.length(), it.lastModified()) }
+            }
+            val l = PodcastFiles.list(files, feeds) { known[it.id] ?: readEpisodes(it.id) }
+            withContext(Dispatchers.Main) {
+                saved.clear(); saved.addAll(l)
+                queue.removeAll { it.status == COMPLETE }
+                bump()
+            }
+        }
+    }
+
+    /** Takes a finished download off the card and says whether that worked. How far you got is kept, in case you fetch it again. */
+    fun delete(s: SavedEpisode, done: (Boolean) -> Unit) {
+        saved.remove(s)
+        removeCl(s.feed.id, s.ep.guid)
+        bump()
+        val f = fileOf(s)
+        io.launch {
+            f.delete()
+            f.parentFile?.let { d -> if (d.list()?.isEmpty() == true) d.delete() }
+            val gone = !f.exists()
+            onMain { findSaved(); done(gone) }
+        }
+    }
+
     private fun startPump() {
         if (pump?.isActive == true) return
         pump = io.launch {
@@ -495,6 +535,7 @@ object Podcasts {
                     if (ok) d.pct = 100
                     if (d.retries > 3) d.retries = 3
                     saveQueue(); bump()
+                    if (ok) findSaved()
                 }
             }
         }
@@ -531,7 +572,7 @@ object Podcasts {
                         }
                     }
                 } }
-                if (total > 0 && got < total) return false
+                if (got == 0L || total > 0 && got < total) return false
                 if (out.exists()) out.delete()
                 return part.renameTo(out)
             } finally { c.disconnect() }
@@ -539,15 +580,13 @@ object Podcasts {
         return false
     }
 
-    val completedCount: Int get() = queue.count { it.status == COMPLETE }
     val activeCount: Int get() = queue.count { it.status == PENDING || it.status == DOWNLOADING }
 
     /* ------------------------------------------------------------------ formatting (ui_podcast.c) */
 
-    private fun hms(sec: Int) = if (sec >= 3600) "%d:%02d:%02d".format(sec / 3600, sec / 60 % 60, sec % 60) else "%02d:%02d".format(sec / 60, sec % 60)
-    fun fmtDuration(sec: Int): String = if (sec <= 0) "--:--" else hms(sec)
+    fun fmtDuration(sec: Int): String = if (sec <= 0) "--:--" else PodcastFiles.hms(sec)
     /** format_duration_pair: "12:05/58:40". */
-    fun fmtPair(progress: Int, duration: Int): String = "${hms(progress)}/${hms(duration)}"
+    fun fmtPair(progress: Int, duration: Int): String = "${PodcastFiles.hms(progress)}/${PodcastFiles.hms(duration)}"
 
     fun fmtDate(ts: Long): String {
         if (ts <= 0) return ""
@@ -556,6 +595,7 @@ object Podcasts {
             days == 0L -> "Today"
             days == 1L -> "Yesterday"
             days < 7 -> "$days days ago"
+            days < 14 -> "1 week ago"
             days < 30 -> "${days / 7} weeks ago"
             else -> SimpleDateFormat("MMM dd", Locale.US).format(java.util.Date(ts * 1000))
         }

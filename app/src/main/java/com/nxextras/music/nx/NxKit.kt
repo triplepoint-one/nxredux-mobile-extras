@@ -425,14 +425,13 @@ class RichRow(val title: String, val subtitle: String?, val art: ImageBitmap? = 
  * Section headers ("Continue Listening", "Subscriptions") go above their first row.
  */
 @Composable
-fun RichList(rows: List<RichRow>, selected: Int, modifier: Modifier = Modifier, top: (@Composable () -> Unit)? = null) {
+fun RichList(rows: List<RichRow>, selected: Int, modifier: Modifier = Modifier, topH: Dp = 0.dp, top: (@Composable () -> Unit)? = null) {
     BoxWithConstraints(modifier.fillMaxSize().clipToBounds()) {
         val rowH: Dp = NxListPitch * 1.5f
         val headerH = 22.dp
         // content y of each row (headers add space before the first row of a section)
         val ys = ArrayList<Dp>(rows.size)
         var y = 0.dp
-        val topH = if (top != null) maxHeight - rowH else 0.dp
         y += topH
         rows.forEachIndexed { i, r ->
             if (i > 0 && (r.header != null || r.gap)) y += 18.dp

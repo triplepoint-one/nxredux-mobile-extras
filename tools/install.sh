@@ -124,6 +124,12 @@ elif echo "$OUT" | grep -q INSTALL_FAILED_UPDATE_INCOMPATIBLE; then
   echo "      If that's fine: $ADB -s $SERIAL uninstall $PKG   and run this again."; exit 1
 else echo "$OUT"; bad "it did not install"; exit 1; fi
 
+# A new app comes in a language every Android understands, and the console translates it again and again while it runs.
+# Done once for all of it, the pages open quicker and music needs less of the processor behind a game.
+say "Translate it for this processor (a minute at most)"
+if A shell cmd package compile -m speed -f $PKG 2>/dev/null | grep -q Success; then ok "done, so it starts quicker and needs less"
+else echo "   --  This console doesn't do that on request. Android does it by itself, a little every night."; fi
+
 say "Permissions"
 for p in POST_NOTIFICATIONS READ_MEDIA_AUDIO ACCESS_FINE_LOCATION; do
   A shell pm grant $PKG android.permission.$p >/dev/null 2>&1

@@ -3,7 +3,7 @@
 ## Limits
 
 1. It has had two days on one console. All nine apps opened and worked, but nobody has gone through every screen there. The details come from an emulator, which knows Android and doesn't know the speaker, the battery or your thumbs.
-2. Only the installer, Lights and Shortcuts have tests that run by themselves. In the other seven apps, every screen was opened and looked at, once or many times.
+2. The installer, Lights, Shortcuts and a few parts of Music have tests that run by themselves. Everywhere else, every screen was opened and looked at, once or many times.
 3. Music plays MP3, FLAC, OGG, Opus, WAV, M4A and AAC. AIFF, WMA, APE and WavPack don't show up in the lists. Apple Lossless in an M4A file only plays if the console can decode it. If it can't, the song is skipped.
 4. There's no Spotify, no other streaming account and no video.
 5. Lyrics come from a public collection. For many songs it has none, and now and then it has the wrong ones.
@@ -33,16 +33,21 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 | The installer from a Mac | Tested | The Hammer Pro U, with NX Redux Mobile 0.8.1, and with the signed apps next to 0.9.0 | 1.0.0-beta.1, 27 and 28 December 2026 |
 | The installer from Linux | Not tested yet | | |
 | Updating from the beta | Tested | The Hammer Pro U, next to NX Redux Mobile 0.9.0. The settings I compared were the same before and after | 1.0.0, 28 December 2026 |
+| Updating from 1.0.0 | Tested | The Hammer Pro U. It took ten seconds, and the helper and the downloaded episodes were still there | 1.0.1, 28 December 2026 |
 | The installer's other options | Bench only | The emulator, next to NX Redux Mobile 0.8.1 | 1.0.0-beta.1, 23 December 2026 |
 | Music: folders, playing, pausing, the next song, the NX look with its bars | Tested | The Hammer Pro U, with invented songs in FLAC | 1.0.0-beta.1, 28 December 2026 |
 | Music: albums, playlists, the other two looks, lyrics | Bench only | The emulator, with invented songs. Lyrics fetched for one real title | 1.0.0-beta.1, 23 December 2026 |
 | Music: MP3, FLAC, OGG, Opus, WAV, M4A, AAC, and skipping broken files | Bench only | The emulator, one file of each | 1.0.0-beta.1, 23 December 2026 |
-| Music plays on behind another app | Bench only | The emulator, behind NX Redux Mobile | 1.0.0-beta.1, 23 December 2026 |
+| Music: the page with the three looks | Bench only | The emulator, opened from each of them while a song played | 1.0.1, 28 December 2026 |
+| Music plays on behind a game | Tested | The Hammer Pro U, with FLAC files behind a PlayStation 2 race, and the same race without them. I couldn't feel a difference, and the game drew as many new pictures with the music as without | 1.0.0, 28 December 2026 |
+| Music, and lights that follow something, with less work for the processor | Bench only | The emulator, against 1.0.0 | 1.0.1, 28 December 2026 |
 | An hour of music behind a game | Not tested yet | | |
 | Music pauses when the headphones come out | Not tested yet | | |
-| Radio: countries, stations, playing | Bench only | The emulator. The directory was the real one, the station an invented one | 1.0.0-beta.1, 23 December 2026 |
-| Podcasts: charts, subscribing, episodes, downloading | Bench only | The emulator. The charts were the real ones, the podcasts invented | 1.0.0-beta.1, 23 December 2026 |
-| Racing: next race, calendar, results, standings, tracks | Bench only | The emulator, with the real seasons 2026 and 1950 and an invented one | 1.0.0-beta.1, 23 December 2026 |
+| Radio: finding a station and playing it | Tested | The Hammer Pro U | 1.0.0, 28 December 2026 |
+| Podcasts: downloading two episodes, and playing them from the page of their show | Tested | The Hammer Pro U | 1.0.0, 28 December 2026 |
+| Podcasts: the charts, and Downloads with playing, carrying on and deleting | Bench only | The emulator. The charts were the real ones, the podcasts invented | 1.0.0-beta.1, 23 December, and 1.0.1, 28 December 2026 |
+| Racing: calendar, results, standings, tracks | Tested | The Hammer Pro U, with the real seasons | 1.0.0, 28 December 2026 |
+| Racing: the countdown to the next race | Bench only | The emulator, with an invented season. The real one was over | 1.0.0-beta.1, 23 December 2026 |
 | Weather: its four pages | Tested | The Hammer Pro U, with a real forecast | 1.0.0-beta.1, 28 December 2026 |
 | Weather: a key for WeatherAPI.com, typed on a phone | Not tested yet | Somebody with a key has to try it | |
 | Clock, timer, stopwatch, its weather | Tested | The Hammer Pro U | 1.0.0-beta.1, 28 December 2026 |
@@ -51,11 +56,12 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 | Feeds: adding, and the six it brings along | Bench only | The emulator | 1.0.0-beta.1, 23 December 2026 |
 | Reader: a short PDF, turning pages, zooming | Tested | The Hammer Pro U, with a file made for the test | 1.0.0-beta.1, 28 December 2026 |
 | Reader: EPUB, CBZ, settings, remembering the page | Bench only | The emulator, with files made for the test | 1.0.0-beta.1, 23 December 2026 |
-| Reader with a thick PDF | Not tested yet | | |
+| Reader with a thick PDF | Tested | The Hammer Pro U | 1.0.0, 28 December 2026 |
 | Speed: over the internet | Tested | The Hammer Pro U, over Wi-Fi | 1.0.0-beta.1, 28 December 2026 |
 | Speed: home server, walk mode, history | Bench only | The emulator, which has no real Wi-Fi | 1.0.0-beta.1, 23 December 2026 |
 | Lights: the five lights and their colours, and TrimUI's own look coming back | Tested | The Hammer Pro U. The values before and after were the same | A trial build of 1.0.0, 28 December 2026 |
-| Lights: following the picture | Tested | The Hammer Pro U, behind a PlayStation 2 race | A trial build of 1.0.0, 28 December 2026 |
+| Lights: following the picture | Tested | The Hammer Pro U, behind a PlayStation 2 race | 1.0.0, 28 December 2026 |
+| Lights: following the picture on after Android has lost a screenshot | Bench only | The emulator, where I could make it lose one | 1.0.1, 28 December 2026 |
 | Lights: charging, low battery, screen off, your look after a restart | Tested | The Hammer Pro U, with pretended battery levels, and two restarts, one with the helper and one without | A trial build of 1.0.0, 28 December 2026 |
 | Lights: following Music | Bench only | The emulator, with a folder that stands in for the light driver | 1.0.0, 28 December 2026 |
 | Shortcuts: F1 and F2 pressed, held and pressed twice, Fn | Tested | The Hammer Pro U, with the lights, the next look and opening an app as their jobs. F1 and F2 once more in the finished version | A trial build of 1.0.0, and 1.0.0, 28 December 2026 |
@@ -81,9 +87,9 @@ These are the questions for the real Hammer Pro U, and what it has answered so f
 | Do all 15 buttons arrive? | Yes. MENU is a button like the others. A and B are swapped, and so are X and Y |
 | Do the printed buttons go on and off with this installer? | Yes, both ways. On, they were right in an app, in TrimUI's settings and in two games |
 | Does a game notice the helper? | No. A PlayStation 2 race ran at 59.8 pictures a second with it and without it |
-| Is the text the right size, in all nine apps? | Not tested yet |
-| Does the music go on for an hour behind a game, and with the screen off? | Not tested yet |
+| Is the text the right size, in all nine apps? | Yes, it's easy to read everywhere |
+| Does the music go on behind a game? | Yes, behind a PlayStation 2 race. A whole hour of that, and music with the screen off, are Not tested yet |
 | Does it pause when the headphones come out? | Not tested yet |
 | Does Speed notice when the console changes to another access point, and does walk mode follow you around? | Not tested yet |
-| How much battery does an hour of music take? | Not tested yet |
-| Does Reader open a thick PDF without a break for coffee? | Not tested yet |
+| How much battery does an hour of music take? | Not tested yet. A mix of music, a PlayStation 2 race, radio and podcasts took it from 100 to 93 percent in 41 minutes |
+| Does Reader open a thick PDF without a break for coffee? | Yes. It works fine |

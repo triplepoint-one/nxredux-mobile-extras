@@ -21,7 +21,9 @@ The D-pad moves, A opens, B goes back. The rest is here, one table for each app.
 
 With the screen off, A still plays and pauses. SELECT and A together switch the screen back on.
 
-On the radio, Up and Down go through your stations. In a podcast, Left goes back 10 seconds, Right goes forward 30, and Up and Down change the speed.
+On the radio, Up and Down go through your stations. In a podcast, Left goes back 10 seconds, Right goes forward 30, and Up and Down change the speed. In the list of downloaded episodes, A plays one or carries on with it, X deletes it and asks first, and MENU has the rest.
+
+The page with the player styles is the same in all three looks: Left and Right look through them, A takes the one in front, and B goes back with everything as it was.
 
 ## Music, the Classic look
 
@@ -44,7 +46,7 @@ On the radio, Up and Down go through your stations. In a podcast, Left goes back
 | Up, Down | Louder, quieter |
 | X | Take this song off the tape. It asks once more. Pressed later, it puts the song back |
 | Y | The list of songs on the tape |
-| START | The next of the three looks |
+| START | The page with the three looks |
 | SELECT | Pause and go dark |
 | B twice, or MENU | Leave |
 

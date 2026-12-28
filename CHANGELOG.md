@@ -2,6 +2,21 @@
 
 Newest first. Versions follow [semantic versioning](https://semver.org).
 
+## 1.0.1, 28 December 2026
+
+What the first real afternoon on the Hammer turned up.
+
+| Kind | Change |
+|---|---|
+| New | In Podcasts, Downloads lists every episode on the card. You can play one, carry on with it or delete it right there |
+| New | Player style has a page of its own, with a picture of each look. Nothing changes until you press A |
+| Changed | The page of a podcast shows four episodes under its picture. It used to show one and a lot of black |
+| Changed | Music, and lights that follow the picture or the music, need less of the processor, so a game gets more of it |
+| Changed | The installer has Android translate the app for the console's processor right away |
+| Fixed | Downloads forgot the finished episodes when Music was closed |
+| Fixed | Lights that follow the picture could freeze. Android sometimes loses a screenshot, and they went on waiting for it. Now they wait two seconds and ask again |
+| Fixed | Left and Right on Player style went to the next look at once, without showing what there is |
+
 ## 1.0.0, 28 December 2026
 
 The finished one. Two more apps, two faults fewer.

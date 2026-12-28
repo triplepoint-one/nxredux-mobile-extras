@@ -64,6 +64,12 @@ class LedTest {
         assertEquals(listOf("effect_cycles_l=1\n", "effect_duration_l=300\n", "effect_rgb_hex_l=123456 \n", "effect_l=1\n"), log)
     }
 
+    @Test fun aColourKeepsAllItsZeros() {
+        val d = driver()
+        for (rgb in listOf(0x00000A, 0, 0xFFFFFF, 0xF00BA4)) d.paint(Zone.BAR, rgb, 66)
+        assertEquals(listOf("00000A ", "000000 ", "FFFFFF ", "F00BA4 "), log.filter { "rgb" in it }.map { it.substringAfter('=').trimEnd('\n') })
+    }
+
     @Test fun lightsThatWereSwitchedOffElsewhereComeOn() {
         File(root, "effect_enable").writeText("0\n")
         driver().show(Zone.BAR, Effect.STATIC, 0xFFFFFF, 500, 100)

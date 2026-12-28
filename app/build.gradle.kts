@@ -23,8 +23,8 @@ android {
         applicationId = "com.nxextras"
         minSdk = 30
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.0.0"
+        versionCode = 6
+        versionName = "1.0.1"
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild {
             cmake {

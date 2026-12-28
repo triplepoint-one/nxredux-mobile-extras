@@ -19,22 +19,28 @@ import kotlin.math.sqrt
 
 /**
  * The PCM tap: ExoPlayer hands every decoded buffer here on its way to the speaker (TeeAudioProcessor), so the
- * visualisers need no microphone permission. Keeps the latest window of mono samples.
+ * visualisers need no microphone permission. Keeps the latest window of mono samples, as long as a page looks at them.
+ * Behind a game nobody does, and at 192 kHz that would be a lot of work for nobody.
  */
 @OptIn(UnstableApi::class)
 object SpectrumTap : TeeAudioProcessor.AudioBufferSink {
     const val WINDOW = 512
+    private const val LOOKING = 1000L
     private val ring = FloatArray(WINDOW * 4)
     private var write = 0
     @Volatile var sampleRate = 48000; private set
     private var channels = 2
     private var encoding = C.ENCODING_PCM_16BIT
     @Volatile var stamp = 0L; private set
+    private var pcm = ShortArray(0)
+    private var looked = -LOOKING
+    private var keep = false
 
     /** For lights that follow the music: gets the bass while the helper asks for it. [aheadMs]: how much sound waits in front of the speaker. */
     @Volatile var lights: Levels? = null
     @Volatile var aheadMs = 500
-    private val beat = Beat { level, ms -> lights?.write(level, ms, SystemClock.uptimeMillis(), aheadMs) }
+    private val beat = Beat { level, ms -> lights?.write(level, ms, clock(), aheadMs) }
+    internal var clock: () -> Long = SystemClock::uptimeMillis
 
     override fun flush(sampleRateHz: Int, channelCount: Int, encoding: Int) {
         sampleRate = sampleRateHz; channels = maxOf(1, channelCount); this.encoding = encoding
@@ -42,27 +48,41 @@ object SpectrumTap : TeeAudioProcessor.AudioBufferSink {
     }
 
     override fun handleBuffer(buffer: ByteBuffer) {
-        val b = buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN)
-        listen = lights?.wanted(SystemClock.uptimeMillis()) == true
+        if (encoding != C.ENCODING_PCM_FLOAT && encoding != C.ENCODING_PCM_16BIT) return
+        val now = clock()
+        stamp = System.nanoTime()
+        listen = lights?.wanted(now) == true
         synchronized(ring) {
+            val look = now - looked < LOOKING
+            if (look && !keep) ring.fill(0f)
+            keep = look
+            if (!keep && !listen) return
+            val b = buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN)
             when (encoding) {
                 C.ENCODING_PCM_FLOAT -> while (b.remaining() >= 4 * channels) {
                     var s = 0f; repeat(channels) { s += b.float }; put(s / channels)
                 }
-                C.ENCODING_PCM_16BIT -> while (b.remaining() >= 2 * channels) {
-                    var s = 0f; repeat(channels) { s += b.short / 32768f }; put(s / channels)
+                else -> {
+                    val n = b.remaining() / 2; val scale = 1 / (32768f * channels)
+                    if (pcm.size < n) pcm = ShortArray(n)
+                    b.asShortBuffer().get(pcm, 0, n)      // quicker than one by one
+                    var i = 0
+                    while (i + channels <= n) { var s = 0; for (c in 0 until channels) s += pcm[i++]; put(s * scale) }
                 }
-                else -> return
             }
-            stamp = System.nanoTime()
         }
     }
 
     private var listen = false
-    private fun put(v: Float) { ring[write] = v; write = (write + 1) % ring.size; if (listen) beat.feed(v, sampleRate) }
+    private fun put(v: Float) {
+        if (keep) { ring[write] = v; write = (write + 1) % ring.size }
+        if (listen) beat.feed(v, sampleRate)
+    }
 
-    /** The newest [WINDOW] samples, oldest first. */
-    fun latest(out: FloatArray) = synchronized(ring) {
+    /** The newest [WINDOW] samples, oldest first. A page that has just opened sees silence until the next piece of sound. */
+    fun latest(out: FloatArray): Unit = synchronized(ring) {
+        looked = clock()
+        if (!keep) { out.fill(0f); return }
         var r = (write - WINDOW + ring.size) % ring.size
         for (i in 0 until WINDOW) { out[i] = ring[r]; r = (r + 1) % ring.size }
     }

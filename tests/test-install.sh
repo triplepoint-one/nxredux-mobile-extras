@@ -20,7 +20,7 @@ case "$1" in
   start-server) ;;
   devices) printf 'List of devices attached\nPRETEND\tdevice\n';;
   # Android reads a key map when its app is new. After an update the old one stays in force until the next start.
-  install) F="$*"
+  install) F="$*"; echo "install ${F##*/}" >> "$ROOT/log"
     case "$F" in *Printed-Buttons*)
       [ "$(cat "$ROOT/takes")" = yes ] || { echo Failure; exit 1; }
       have com.nxextras.printedbuttons || { echo com.nxextras.printedbuttons >> "$ROOT/packages"; echo "${F##*Printed-Buttons-}" > "$ROOT/map"; };;
@@ -37,6 +37,7 @@ case "$1" in
       "getprop persist.vendor.trimui.system.input_confirm_key") cat "$ROOT/confirm";;
       "setprop persist.vendor.trimui.system.input_confirm_key "*) echo "${C##* }" > "$ROOT/confirm";;
       "pm path "*) have "${C##* }";;
+      "cmd package compile "*) echo "$C" >> "$ROOT/log"; if [ "$(cat "$ROOT/compiles")" = yes ]; then echo Success; else echo 'Failure: no such command'; exit 1; fi;;
       "pm grant "*) grep -qx "${C##* }" "$ROOT/granted" || echo "${C##* }" >> "$ROOT/granted";;
       "pm revoke "*) grep -vx "${C##* }" "$ROOT/granted" > "$ROOT/p"; mv "$ROOT/p" "$ROOT/granted";;
       "dumpsys package com.nxextras") sed 's/$/: granted=true/' "$ROOT/granted";;
@@ -59,7 +60,7 @@ printf '#!/bin/bash\nexit 0\n' > "$T/sleep"; chmod +x "$T/sleep"   # nobody has 
 fresh() {
   rm -rf "$ROOT"; CARD="$ROOT/storage/1234-ABCD/NXRedux"; SET="$CARD/.userdata/android"; mkdir -p "$SET"
   echo com.nxredux.mobile > "$ROOT/packages"; echo 1 > "$ROOT/confirm"; echo TG4070 > "$ROOT/model"
-  echo yes > "$ROOT/presses"; echo yes > "$ROOT/knows"; echo yes > "$ROOT/takes"
+  echo yes > "$ROOT/presses"; echo yes > "$ROOT/knows"; echo yes > "$ROOT/takes"; echo yes > "$ROOT/compiles"
   : > "$ROOT/granted"; echo default > "$ROOT/writes"; echo null > "$ROOT/services"; echo 0 > "$ROOT/access"
 }
 run() { OUT="$(cd "$T/kit" && PATH="$T:$PATH" ADB="$T/adb" bash install.sh "$@" 2>&1)"; }
@@ -128,6 +129,13 @@ fresh; echo no > "$ROOT/takes"; mkdir -p "$SET/PS2-armsx2"; echo "$LINES" > "$SE
 is "it doesn't go on the first time: nothing is changed" "$BEFORE 1" "$(state) $(cat "$ROOT/confirm")"
 fresh; rm "$T/kit/Printed-Buttons-1.0.0.apk"; run --printed-buttons
 is "without the small app beside it, it stops first" 1 "$(echo "$OUT" | grep -c 'needs Printed-Buttons')"
+
+# Android can translate the whole app for the console's processor right away, or bit by bit while it's being used
+fresh; run
+is "the new app is translated as soon as it's there" "install NX-Extras-1.0.0.apk
+cmd package compile -m speed -f com.nxextras" "$(cat "$ROOT/log")"
+fresh; echo no > "$ROOT/compiles"; run; CODE=$?
+is "a console that can't do that has the app all the same: said, and it goes on" "0 1 1 0" "$CODE $(echo "$OUT" | grep -c 'by itself') $(echo "$OUT" | grep -c '^== Done') $(echo "$OUT" | grep -A3 'Translate' | grep -c '!!')"
 
 # The helper behind Lights and Shortcuts, which Android calls an accessibility service
 OURS=com.nxextras/com.nxextras.keys.HelperService

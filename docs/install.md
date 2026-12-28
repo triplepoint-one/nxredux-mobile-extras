@@ -17,7 +17,7 @@ No computer at hand? [It works without one](#without-a-computer), with more tapp
 
 1. On the console, open Settings, then About, and tap "Build number" seven times. Android says that you are a developer now. Congratulations.
 2. Go to Settings, System, Developer options and switch on USB debugging.
-3. On the computer, download `NX-Extras-1.0.0.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases) into the same folder.
+3. On the computer, download `NX-Extras-1.0.1.apk` and `install.sh` from the [releases page](https://github.com/triplepoint-one/nxredux-mobile-extras/releases) into the same folder.
 4. Plug in the cable. Open a terminal in that folder. On a Mac, that's the app called Terminal: type `cd` and a space, drag the folder into its window and press Return. Then run:
 
 ```bash
@@ -37,7 +37,7 @@ The names in step 6 are the ones in NX Redux Mobile 0.8.1 and 0.9.0. Its develop
 
 On a Hammer Pro U, press the button marked B where this page says A, or [put the buttons right](printed-buttons.md) first.
 
-The installer deletes nothing, and you can run it as often as you want. It prints a line for everything it does, and it has a few extras:
+The installer deletes nothing, and you can run it as often as you want. It prints a line for everything it does. One of them says that the app is being translated for the console's processor. Android would do that by itself, a little every night. This way it's quicker from the first evening. There are a few extras too:
 
 | Add this | And it also |
 |---|---|
@@ -52,7 +52,7 @@ Both apps are signed by Triple Point, so an update only goes on if it comes from
 
 ## Without a computer
 
-1. Copy `NX-Extras-1.0.0.apk` onto the card, or download it on the console.
+1. Copy `NX-Extras-1.0.1.apk` onto the card, or download it on the console.
 2. Open it with the console's file manager. Android asks whether that app may install others. Allow it, and go back once.
 3. Open Music and allow it to read your music. Open Reader and allow all files.
 4. To keep the music going behind a game, open Settings, Apps, NX Extras, Battery and choose Unrestricted.

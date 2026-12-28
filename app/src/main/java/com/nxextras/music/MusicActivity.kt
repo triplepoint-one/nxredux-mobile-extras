@@ -16,13 +16,17 @@ import com.nxextras.music.nx.NxSkin
 
 /**
  * NX Extras > Music: one engine, several player skins. Each skin keeps its original's screens, buttons and features;
- * switching skin (Settings > Player style) keeps the song playing.
+ * switching skin (Settings > Player style, a page over whatever skin is on) keeps the song playing.
  */
 class MusicActivity : ToolActivity() {
     private lateinit var music: Music
     private lateinit var prefs: MusicPrefs
     private lateinit var playlists: Playlists
     private var granted by mutableStateOf(false)
+    /** The page with the player styles is open, on top of the one in use. */
+    private var picking by mutableStateOf(false)
+    /** A style was just taken: it opens on the song instead of on its first page. */
+    private var taken = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         music = Music(this)
@@ -52,10 +56,12 @@ class MusicActivity : ToolActivity() {
 
     @Composable
     override fun Content() {
+        val pick = { picking = true }
         when (prefs.skin) {
-            MusicPrefs.SKIN_CLASSIC -> ClassicSkin(music, prefs, playlists, exit = ::leave)
-            MusicPrefs.SKIN_CASSETTE -> CassetteSkin(music, prefs, exit = ::leave)
-            else -> NxSkin(music, prefs, playlists, exit = ::leave)
+            MusicPrefs.SKIN_CLASSIC -> ClassicSkin(music, prefs, playlists, exit = ::leave, pick = pick, onSong = taken)
+            MusicPrefs.SKIN_CASSETTE -> CassetteSkin(music, prefs, exit = ::leave, pick = pick)
+            else -> NxSkin(music, prefs, playlists, exit = ::leave, pick = pick, onSong = taken)
         }
+        if (picking) StylePage(MusicPrefs.STYLES, prefs.skin, take = { taken = true; prefs.skin = it }, close = { picking = false })
     }
 }

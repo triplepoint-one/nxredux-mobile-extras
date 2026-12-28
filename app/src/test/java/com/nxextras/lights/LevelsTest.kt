@@ -6,6 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.nio.ByteBuffer
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.sin
 
 class LevelsTest {
@@ -93,6 +94,31 @@ class LevelsTest {
     @Test fun aQuietSongPulsesToo() {
         val (hi, lo) = beats(.06f)
         assertTrue("high $hi, low $lo", hi > .8f && lo < .25f)
+    }
+
+    /** The same six seconds as [beats], in the quality of the file. */
+    private fun levels(rate: Int): Pair<List<Float>, Float> {
+        val got = ArrayList<Float>(); var time = 0f
+        val b = Beat { level, ms -> got += level; time += ms }
+        for (i in 0 until rate * 6) {
+            val t = i / rate.toDouble(); val hit = t % .5
+            val drum = if (hit < .12) sin(2 * PI * 70 * t) * (1 - hit / .12) else 0.0
+            b.feed(((drum + sin(2 * PI * 6000 * t) * .1) * .8).toFloat(), rate)
+        }
+        return got to time
+    }
+
+    @Test fun aSongMovesTheLightsTheSameWayInAnyQuality() {
+        val (cd, _) = levels(48000)
+        for (rate in listOf(22050, 44100, 96000, 192000)) {
+            val (got, time) = levels(rate)
+            assertEquals("$rate Hz: every moment has its level", 6000f, time, 30f)
+            // The moments don't line up to the millisecond, so the one before and the one after count too.
+            for (i in cd.indices) {
+                val near = (i * 25 / (time / got.size)).toInt().let { got.subList((it - 1).coerceAtLeast(0), (it + 2).coerceAtMost(got.size)) }
+                assertEquals("$rate Hz after ${i * 25} ms", cd[i], near.minBy { abs(it - cd[i]) }, .12f)
+            }
+        }
     }
 
     @Test fun silenceStaysDark() {

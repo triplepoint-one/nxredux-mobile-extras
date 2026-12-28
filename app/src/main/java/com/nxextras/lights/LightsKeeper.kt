@@ -24,7 +24,9 @@ class LightsKeeper(private val service: AccessibilityService) {
     private var draft: Look? = null
     private var previewUntil = 0L
     private var heard = -MUSIC_GONE
-    private var looking = false
+    private val looks = OneAtATime(patience = 2000)
+    private var thumb: Thumb? = null
+    private var misses = 0
 
     /** [force] writes everything again, for when TrimUI may have set its own lights in between. */
     fun reload(force: Boolean = false) { h.post { c = Shared.lights(service); update(force) } }
@@ -37,13 +39,14 @@ class LightsKeeper(private val service: AccessibilityService) {
 
     /** The helper is being switched off: the look stays, everything that needs the helper ends. */
     fun stop() {
-        h.post { h.removeCallbacksAndMessages(null); c = Shared.lights(service); engine.show(alone(c), c.look, c.info); thread.quitSafely() }
+        h.post { h.removeCallbacksAndMessages(null); forgetThumb(); c = Shared.lights(service); engine.show(alone(c), c.look, c.info); thread.quitSafely() }
     }
 
     private fun showing() = decide(c, s.copy(preview = previewUntil > 0))
 
     private fun update(force: Boolean = false) {
         engine.show(showing(), draft ?: c.look, c.info, force)
+        if (showing() != Show.Picture) forgetThumb()
         h.removeCallbacks(tick)
         tick.run()
     }
@@ -77,25 +80,55 @@ class LightsKeeper(private val service: AccessibilityService) {
 
     /** Takes the colours of the screen. The picture itself is gone again a moment later, it's never stored. */
     private fun look() {
-        if (looking) return
-        looking = true
+        val ask = looks.ask(SystemClock.uptimeMillis()) ?: return
         service.takeScreenshot(Display.DEFAULT_DISPLAY, { h.post(it) }, object : AccessibilityService.TakeScreenshotCallback {
-            override fun onFailure(errorCode: Int) { looking = false }
+            override fun onFailure(errorCode: Int) { looks.answered(ask) }
             override fun onSuccess(r: AccessibilityService.ScreenshotResult) {
-                looking = false
-                val small = r.hardwareBuffer.use { b ->
+                val px = r.hardwareBuffer.use { b ->
+                    if (!looks.answered(ask) || showing() != Show.Picture) return
                     val hw = Bitmap.wrapHardwareBuffer(b, r.colorSpace) ?: return
-                    val sw = hw.copy(Bitmap.Config.ARGB_8888, false) ?: return
-                    hw.recycle()
-                    Bitmap.createScaledBitmap(sw, W, H, true).also { if (it !== sw) sw.recycle() }
-                }
-                val px = IntArray(W * H)
-                small.getPixels(px, 0, W, 0, 0, W, H)
-                small.recycle()
+                    (small(hw) ?: whole(hw)).also { hw.recycle() }
+                } ?: return
                 engine.picture(colourOf(px, W, H, 0f, .5f), colourOf(px, W, H, .5f, 1f))
             }
         })
     }
 
+    private fun small(hw: Bitmap): IntArray? {
+        if (misses >= 3) return null
+        val px = try { (thumb ?: Thumb(W, H).also { thumb = it }).of(hw) } catch (e: RuntimeException) { null }
+        if (px == null) { misses++; forgetThumb() } else misses = 0
+        return px
+    }
+
+    private fun forgetThumb() { thumb?.close(); thumb = null }
+
+    /** The long way round, for a graphics chip that can't do the short one: fetch all of it and shrink it here. */
+    private fun whole(hw: Bitmap): IntArray? {
+        val sw = hw.copy(Bitmap.Config.ARGB_8888, false) ?: return null
+        val small = Bitmap.createScaledBitmap(sw, W, H, true)
+        return IntArray(W * H).also { small.getPixels(it, 0, W, 0, 0, W, H); if (small !== sw) sw.recycle(); small.recycle() }
+    }
+
     private companion object { const val W = 64; const val H = 48; const val MUSIC_GONE = 1500L }
+}
+
+/**
+ * One question at a time, for answers that may never come: Android sometimes loses a screenshot on the way. After
+ * [patience] milliseconds it may be asked again, and the old answer doesn't count any more.
+ */
+class OneAtATime(private val patience: Long) {
+    private var number = 0
+    private var since = 0L
+    private var open = false
+
+    /** The number of the question, or null while the last one can still be answered. */
+    fun ask(now: Long): Int? {
+        if (open && now - since < patience) return null
+        open = true; since = now
+        return ++number
+    }
+
+    /** Whether this is the answer that's being waited for. */
+    fun answered(ask: Int): Boolean = (open && ask == number).also { if (it) open = false }
 }

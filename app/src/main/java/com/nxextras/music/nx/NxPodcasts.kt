@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -39,7 +40,9 @@ import androidx.compose.ui.unit.sp
 import com.nxextras.core.LocalPad
 import com.nxextras.core.Pad
 import com.nxextras.core.PadHandler
+import com.nxextras.music.PodcastFiles
 import com.nxextras.music.Podcasts
+import com.nxextras.music.SavedEpisode
 import com.nxextras.music.Source
 import com.nxextras.ui.LogicalCanvas
 import com.nxextras.ui.NxColors
@@ -52,6 +55,7 @@ import com.nxextras.ui.strW
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 /*
  * NX Redux's Podcasts (module_podcast.c, ui_podcast.c): Continue Listening and Subscriptions, Manage Podcasts
@@ -61,17 +65,30 @@ import kotlinx.coroutines.withContext
 
 private fun stepSel(sel: Int, n: Int, d: Int) = if (n == 0) 0 else ((sel + d) % n + n) % n
 
+/** Where B leads from an episode: back to Downloads if that's where it was started, otherwise to its podcast, as in NX Redux. */
+internal fun afterEpisode(stack: List<Scr>, feedId: String?): Scr? = when {
+    Scr.PodDownloads in stack -> Scr.PodDownloads
+    feedId == null -> null
+    PodcastFiles.orphan(feedId) -> Scr.PodDownloads
+    else -> Scr.PodEpisodes(feedId)
+}
+
 /** Starts a downloaded episode where it was left ("Resuming at m:ss..."). */
-private fun playEpisode(nav: Nav, feed: Podcasts.Feed, eps: List<Podcasts.Episode>, index: Int) {
-    val ep = eps[index]
-    val file = Podcasts.localPath(feed, ep)
+private fun playEpisode(nav: Nav, feed: Podcasts.Feed, ep: Podcasts.Episode, file: File = Podcasts.localPath(feed, ep)) {
     if (!file.exists()) { nav.ov.toast("Episode not available"); return }
-    Podcasts.clearNew(feed, index)
+    Podcasts.clearNew(feed, ep.guid)
     Podcasts.touchCl(feed, ep)
     val p = Podcasts.progressSec(feed.id, ep.guid)
     if (p > 0) nav.ov.toast("Resuming at %d:%02d...".format(p / 60, p % 60))
     nav.music.playPodcast(feed, ep, file, if (p > 0) p * 1000L else 0L, nav.prefs.str("podcast.speed", "1.0").toFloatOrNull() ?: 1f)
     nav.push(Scr.PodPlaying)
+}
+
+/** Asks first, then takes the download off the card. If it's the one playing, it stops. */
+private fun deleteDownload(nav: Nav, s: SavedEpisode) = nav.ov.confirm("Delete Download?", s.ep.title) {
+    val m = nav.music
+    if (m.source == Source.PODCAST && m.podcastFeedId == s.feed.id && m.podcastGuid == s.ep.guid) m.stop()
+    Podcasts.delete(s) { gone -> nav.ov.toast(if (gone) "Download deleted" else "Couldn't delete the file") }
 }
 
 /* ---------------------------------------------------------------- main page */
@@ -81,7 +98,8 @@ internal fun PodMain(nav: Nav, top: Entry) {
     @Suppress("UNUSED_VARIABLE") val v = Podcasts.version
     val cl = Podcasts.cl.take(Podcasts.CL_SHOWN)
     val subs = Podcasts.subs
-    val hasDl = Podcasts.queue.isNotEmpty()
+    val done = Podcasts.saved.size; val busy = Podcasts.activeCount
+    val hasDl = done > 0 || Podcasts.queue.isNotEmpty()
     val total = cl.size + subs.size + (if (hasDl) 1 else 0)
     val sel = top.sel.coerceIn(0, maxOf(0, total - 1))
     val rows = buildList {
@@ -95,7 +113,8 @@ internal fun PodMain(nav: Nav, top: Entry) {
                 badge = if (f.newCount > 0) "${f.newCount} New" else null, badgeAfter = true,
                 header = if (i == 0) "Subscriptions" else null))
         }
-        if (hasDl) add(RichRow("Downloads", "${Podcasts.queue.size} Episode${if (Podcasts.queue.size != 1) "s" else ""}", gap = true))
+        if (hasDl) add(RichRow("Downloads", listOfNotNull(if (done > 0 || busy == 0) "$done Episode${if (done != 1) "s" else ""}" else null,
+            if (busy > 0) "$busy downloading" else null).joinToString(" | "), gap = true))
     }
     fun open(i: Int) {
         when {
@@ -105,7 +124,7 @@ internal fun PodMain(nav: Nav, top: Entry) {
                 nav.scope.launch {
                     val eps = Podcasts.episodes(f)
                     val k = eps.indexOfFirst { it.guid == c.guid }
-                    if (k < 0 || !Podcasts.downloaded(f, eps[k])) nav.ov.toast("Episode not available") else playEpisode(nav, f, eps, k)
+                    if (k < 0 || !Podcasts.downloaded(f, eps[k])) nav.ov.toast("Episode not available") else playEpisode(nav, f, eps[k])
                 }
             }
             i < cl.size + subs.size -> nav.push(Scr.PodEpisodes(subs[i - cl.size].id))
@@ -259,6 +278,7 @@ internal fun PodEpisodes(nav: Nav, top: Entry, feedId: String) {
                         Podcasts.setPlayed(feed.id, ep.guid, played)
                         nav.ov.toast(if (played) "Marked as played" else "Marked as unplayed")
                     })
+                    Podcasts.saved.firstOrNull { it.feed.id == feed.id && it.ep.guid == ep.guid }?.let { s -> add(NxOverlay.Item("Delete Download") { deleteDownload(nav, s) }) }
                 }
                 add(nav.quitItem)
             })
@@ -275,7 +295,7 @@ internal fun PodEpisodes(nav: Nav, top: Entry, feedId: String) {
                 val d = Podcasts.download(feed.id, ep.guid)
                 when {
                     d != null && (d.status == Podcasts.PENDING || d.status == Podcasts.DOWNLOADING) -> { Podcasts.cancel(d); nav.ov.toast("Download cancelled") }
-                    isDown(ep) -> playEpisode(nav, feed, list, sel)
+                    isDown(ep) -> playEpisode(nav, feed, ep)
                     !nav.online() -> nav.ov.toast("No network connection")
                     Podcasts.queueDownload(feed, ep) -> nav.ov.toast("Downloading...")
                     else -> nav.ov.toast("Download failed")
@@ -297,9 +317,10 @@ internal fun PodEpisodes(nav: Nav, top: Entry, feedId: String) {
             else -> "Download"
         }
     }
+    // ui_podcast.c's info area: 4.5 pill heights less the title band, about a third of the screen. There, the first episode
+    // lies at the bottom of the screen. This screen has room for more of them, so they start right below it.
+    val h = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.30f).dp
     val header: @Composable () -> Unit = {
-        // ui_podcast.c's info area: 4.5 pill heights less the title band, about a third of the screen
-        val h = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.30f).dp
         Row(Modifier.fillMaxWidth().height(h).padding(horizontal = 14.dp, vertical = 4.dp)) {
             if (art != null) {
                 Image(art, null, Modifier.fillMaxHeight().aspectRatio(1f), contentScale = ContentScale.Crop)
@@ -331,45 +352,87 @@ internal fun PodEpisodes(nav: Nav, top: Entry, feedId: String) {
             RichRow(ep.title, sub, badge = if (ep.isNew) "New" else null,
                 progress = if (d?.status == Podcasts.DOWNLOADING) d.pct else -1,
                 icons = listOfNotNull(if (prog == -1) "✓" else null, if (!downloaded) "↓" else null))
-        }, sel, top = header)
+        }, sel, topH = h + 8.dp, top = header)
     }
 }
 
 /* ---------------------------------------------------------------- Downloads */
 
+/**
+ * NX Redux shows only what is being fetched here. This one also has what's on the card, ready to play or to delete, so
+ * nobody has to look for an episode in a podcast that has hundreds of them.
+ */
 @Composable
 internal fun PodDownloads(nav: Nav, top: Entry) {
     @Suppress("UNUSED_VARIABLE") val v = Podcasts.version
-    val q = Podcasts.queue
-    val sel = top.sel.coerceIn(0, maxOf(0, q.size - 1))
+    val busy = Podcasts.queue
+    val saved = Podcasts.saved
+    val keys = busy.map { it.path } + saved.map { Podcasts.fileOf(it).path }
+    val on = remember { arrayOfNulls<String>(1) }
+    val sel = PodcastFiles.row(keys, on[0], top.sel)
+    SideEffect { on[0] = keys.getOrNull(sel); top.sel = sel }
+    fun go(i: Int) { on[0] = keys.getOrNull(i); top.sel = i }
+    val dl = busy.getOrNull(sel); val ep = saved.getOrNull(sel - busy.size)
+    fun played(s: SavedEpisode) = Podcasts.progressSec(s.feed.id, s.ep.guid) == -1
+
     PadHandler(LocalPad.current) { e ->
         if (e.pad == Pad.MENU) {
             if (e.down && !e.repeat) nav.ov.menu(buildList {
-                q.getOrNull(sel)?.let { d -> add(NxOverlay.Item("Remove Download") { Podcasts.cancel(d); nav.ov.toast("Download removed") }) }
+                if (dl != null) add(NxOverlay.Item("Remove Download") { Podcasts.cancel(dl); nav.ov.toast("Download removed") })
+                if (ep != null) {
+                    add(NxOverlay.Item("Mark Played/Unplayed") {
+                        val now = !played(ep)
+                        Podcasts.setPlayed(ep.feed.id, ep.ep.guid, now)
+                        nav.ov.toast(if (now) "Marked as played" else "Marked as unplayed")
+                    })
+                    add(NxOverlay.Item("Delete Download") { deleteDownload(nav, ep) })
+                }
                 add(nav.quitItem)
             })
             return@PadHandler true
         }
         if (!e.down) return@PadHandler false
         when (e.pad) {
-            Pad.UP -> top.sel = stepSel(sel, q.size, -1)
-            Pad.DOWN -> top.sel = stepSel(sel, q.size, 1)
+            Pad.UP -> go(stepSel(sel, keys.size, -1))
+            Pad.DOWN -> go(stepSel(sel, keys.size, 1))
+            Pad.LEFT, Pad.L1 -> go((sel - 5).coerceAtLeast(0))
+            Pad.RIGHT, Pad.R1 -> go((sel + 5).coerceAtMost(maxOf(0, keys.size - 1)))
+            Pad.A -> if (!e.repeat) {
+                if (ep != null) playEpisode(nav, ep.feed, ep.ep, Podcasts.fileOf(ep))
+                else if (dl?.status == Podcasts.FAILED) { if (nav.online()) Podcasts.retry(dl) else nav.ov.toast("No network connection") }
+            }
+            Pad.X -> if (!e.repeat) {
+                if (ep != null) deleteDownload(nav, ep)
+                else if (dl != null) { Podcasts.cancel(dl); nav.ov.toast("Download removed") }
+            }
             Pad.B -> if (!e.repeat) nav.pop()
+            Pad.START -> if (!e.repeat && nav.music.hasResume) nav.openNowPlaying()
+            Pad.SELECT -> if (!e.repeat && nav.music.playing) nav.dark.start()
             else -> return@PadHandler false
         }
         true
     }
-    val count = if (q.isNotEmpty()) " (${Podcasts.completedCount}/${q.size})" else ""
-    NxPage("Music Player | Downloads$count", listOf("B" to "Back")) {
-        if (q.isEmpty()) CenterMessage("No downloads")
-        else RichList(q.map { d ->
+    val hints = when {
+        keys.isEmpty() -> emptyList()
+        ep != null -> listOf("B" to "Back", "X" to "Delete", "A" to if (Podcasts.progressSec(ep.feed.id, ep.ep.guid) > 0) "Resume" else "Play")
+        dl?.status == Podcasts.FAILED -> listOf("B" to "Back", "X" to "Remove", "A" to "Retry")
+        else -> listOf("B" to "Back", "X" to "Cancel")
+    }
+    NxPage("Music Player | Downloads", hints, right = if (saved.isEmpty()) null else PodcastFiles.size(saved.sumOf { it.file.bytes })) {
+        if (keys.isEmpty()) EmptyState("No downloads", "Press A on an episode to download it", listOf("B" to "Back"))
+        else RichList(busy.mapIndexed { i, d ->
+            val header = if (i > 0) null else if (Podcasts.activeCount > 0) "Downloading" else "Failed"
             when (d.status) {
                 Podcasts.DOWNLOADING -> RichRow(d.title, listOf("${d.pct}%", Podcasts.fmtSpeed(d.bps), Podcasts.fmtEta(d.eta).let { if (it.isEmpty()) "" else "ETA $it" })
-                    .filter { it.isNotEmpty() }.joinToString("  "), progress = d.pct)
-                Podcasts.PENDING -> RichRow(d.title, "Queued")
-                Podcasts.FAILED -> RichRow(d.title, if (d.retries > 0) "[Failed after ${d.retries} retries]" else "[Failed]", subtitleColor = Color(200, 80, 80))
-                else -> RichRow(d.title, "Complete", subtitleColor = Color(80, 200, 80))
+                    .filter { it.isNotEmpty() }.joinToString("  "), progress = d.pct, header = header)
+                Podcasts.PENDING -> RichRow(d.title, "Queued", header = header)
+                Podcasts.COMPLETE -> RichRow(d.title, "Complete", subtitleColor = Color(80, 200, 80), header = header)
+                else -> RichRow(d.title, if (d.retries > 0) "[Failed after ${d.retries} retries]" else "[Failed]", subtitleColor = Color(200, 80, 80), header = header)
             }
+        } + saved.mapIndexed { i, s ->
+            RichRow(s.ep.title, PodcastFiles.line(s.feed.title, Podcasts.progressSec(s.feed.id, s.ep.guid), s.ep.durationSec, s.file.bytes),
+                art = Podcasts.thumb(s.feed.id, s.feed.artworkUrl), icons = if (played(s)) listOf("✓") else emptyList(),
+                header = if (i == 0 && busy.isNotEmpty()) "On the card" else null)
         }, sel)
     }
 }
@@ -390,8 +453,10 @@ internal fun PodPlaying(nav: Nav) {
     var eps by remember(feed?.id) { mutableStateOf(feed?.let { Podcasts.cachedEpisodes(it) }.orEmpty()) }
     LaunchedEffect(feed?.id) { if (feed != null) eps = Podcasts.episodes(feed) }
     val idx = eps.indexOfFirst { it.guid == music.podcastGuid }
-    val ep = eps.getOrNull(idx)
-    val dl = remember(eps, feed?.id) { feed?.let { f -> Podcasts.downloadedNames(f).let { have -> eps.filter { Podcasts.fileName(it) in have } } }.orEmpty() }
+    val mine = Podcasts.saved.filter { it.feed.id == feed?.id }.map { it.ep }
+    val ep = eps.getOrNull(idx) ?: mine.firstOrNull { it.guid == music.podcastGuid }
+    // The podcast's order first, then what it no longer lists.
+    val dl = remember(eps, mine.size) { eps.filter { e -> mine.any { it.guid == e.guid } } + mine.filter { m -> eps.none { it.guid == m.guid } } }
     LaunchedEffect(Unit) { while (true) withFrameNanos { music.tick(); frame++ } }
     LaunchedEffect(feed?.id, Podcasts.version) {
         if (bg == null && feed != null) {
@@ -400,15 +465,16 @@ internal fun PodPlaying(nav: Nav) {
         }
     }
     LaunchedEffect(ep?.guid) { titleStart = System.nanoTime() / 1e9f }
-    // A finished episode, or playback moved elsewhere: back to the episode list.
+    fun leave() { afterEpisode(nav.stack.map { it.s }, feed?.id)?.let { nav.backTo(it) } ?: nav.pop() }
+    // A finished episode, or playback moved elsewhere: back to where it came from.
     var was by remember { mutableStateOf(false) }
     LaunchedEffect(music.source, music.ended) {
         if (music.source == Source.PODCAST && !music.ended) was = true
-        else if (was) { if (feed != null) nav.backTo(Scr.PodEpisodes(feed.id)) else nav.pop() }
+        else if (was) leave()
     }
     fun back() {
         if (!music.playing) music.stop()
-        if (feed != null) nav.backTo(Scr.PodEpisodes(feed.id)) else nav.pop()
+        leave()
     }
     PadHandler(LocalPad.current) { e ->
         if (e.pad == Pad.MENU) {
