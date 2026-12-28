@@ -34,7 +34,7 @@ The player has three looks. Settings, Player style shows you a picture of each, 
 | Try them on before you buy. | Every episode on the card, and how far you got. |
 | ![Two podcasts, The Spare Screw and Warranty Void, each with a mark for one new episode](media/07-podcasts.png) | ![The radio plays the station Radio Workbench and shows the name of the song](media/08-radio.png) |
 
-Tested on my Hammer: folders, playing, pausing, the NX look, the radio, podcasts from the page of their show, and playing on behind a PlayStation 2 race. The page with the three looks, the list of downloads and the rest are Bench only, checked on a computer. The pause when the headphones come out and an hour behind a game are Not tested yet.
+Tested on my Hammer: folders, playing, pausing, the NX look, the page with the three looks, the radio, podcasts with their list of downloads, and playing on behind a PlayStation 2 race. The rest is Bench only, checked on a computer. The pause when the headphones come out and an hour behind a game are Not tested yet.
 
 ## Racing
 

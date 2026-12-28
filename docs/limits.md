@@ -38,14 +38,15 @@ The console was a TrimUI Brick Hammer Pro U with Android 15, firmware `TG4070_B1
 | Music: folders, playing, pausing, the next song, the NX look with its bars | Tested | The Hammer Pro U, with invented songs in FLAC | 1.0.0-beta.1, 28 December 2026 |
 | Music: albums, playlists, the other two looks, lyrics | Bench only | The emulator, with invented songs. Lyrics fetched for one real title | 1.0.0-beta.1, 23 December 2026 |
 | Music: MP3, FLAC, OGG, Opus, WAV, M4A, AAC, and skipping broken files | Bench only | The emulator, one file of each | 1.0.0-beta.1, 23 December 2026 |
-| Music: the page with the three looks | Bench only | The emulator, opened from each of them while a song played | 1.0.1, 28 December 2026 |
+| Music: the page with the three looks | Tested | The Hammer Pro U | 1.0.1, 28 December 2026 |
 | Music plays on behind a game | Tested | The Hammer Pro U, with FLAC files behind a PlayStation 2 race, and the same race without them. I couldn't feel a difference, and the game drew as many new pictures with the music as without | 1.0.0, 28 December 2026 |
 | Music, and lights that follow something, with less work for the processor | Bench only | The emulator, against 1.0.0 | 1.0.1, 28 December 2026 |
 | An hour of music behind a game | Not tested yet | | |
 | Music pauses when the headphones come out | Not tested yet | | |
 | Radio: finding a station and playing it | Tested | The Hammer Pro U | 1.0.0, 28 December 2026 |
 | Podcasts: downloading two episodes, and playing them from the page of their show | Tested | The Hammer Pro U | 1.0.0, 28 December 2026 |
-| Podcasts: the charts, and Downloads with playing, carrying on and deleting | Bench only | The emulator. The charts were the real ones, the podcasts invented | 1.0.0-beta.1, 23 December, and 1.0.1, 28 December 2026 |
+| Podcasts: Downloads, with playing, carrying on and deleting | Tested | The Hammer Pro U | 1.0.1, 28 December 2026 |
+| Podcasts: the charts | Bench only | The emulator, with the real charts | 1.0.0-beta.1, 23 December 2026 |
 | Racing: calendar, results, standings, tracks | Tested | The Hammer Pro U, with the real seasons | 1.0.0, 28 December 2026 |
 | Racing: the countdown to the next race | Bench only | The emulator, with an invented season. The real one was over | 1.0.0-beta.1, 23 December 2026 |
 | Weather: its four pages | Tested | The Hammer Pro U, with a real forecast | 1.0.0-beta.1, 28 December 2026 |
