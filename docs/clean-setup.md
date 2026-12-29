@@ -6,7 +6,7 @@ It feels like a different system. It isn't one. Underneath is the same Android t
 
 This is mine, from the start animation to the last tool:
 
-https://github.com/user-attachments/assets/570b9931-10bc-4e9c-97ca-844b4c6ab323
+https://github.com/user-attachments/assets/6665c322-bbf0-4e81-8f8a-a24604305c50
 
 Set aside an evening. Most of it is copying games.
 

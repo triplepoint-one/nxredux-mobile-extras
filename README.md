@@ -14,7 +14,7 @@ I have two handhelds. One runs Linux and has a drawer full of lovely little apps
 |---|---|---|---|---|
 | 1.1.0, 28 December 2026 | TrimUI Brick Hammer Pro U. Should start on most handhelds with Android 11 or newer | A Mac or Linux computer and a USB cable, once | [GPL-3.0](LICENSE), and AGPL-3.0 for Reader | Tested on my Hammer Pro U, with gaps |
 
-https://github.com/user-attachments/assets/570b9931-10bc-4e9c-97ca-844b4c6ab323
+https://github.com/user-attachments/assets/6665c322-bbf0-4e81-8f8a-a24604305c50
 
 ## Marquee features
 
